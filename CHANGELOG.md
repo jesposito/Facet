@@ -3,6 +3,19 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.8.15 - November 28, 2026
+
+**Other Changes:**
+- Clarify the hosted option and refresh the self-hosted setup guide
+- Update the audience guide with hosted course sales and Stripe setup
+- Update Unraid mount defaults and first-login instructions in the self-hosting guide
+- Update the docs index with a verified portfolio and résumé walkthrough
+
+**Pull Requests:** [#544](https://github.com/jesposito/Facet/pull/544),
+
+---
+
+
 ## v3.8.14 - November 28, 2026
 
 **Bugs Fixed:**
