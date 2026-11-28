@@ -34,7 +34,9 @@ Newer areas, notably payments, courses and the newsletter, have limits worth rea
 
 ## Try it
 
-You need Docker. This runs Facet on your own computer only:
+**On Unraid**, open **Apps** and search for **Facet**. See the [Community Applications listing](https://ca.unraid.net/apps/facet-11zmq0c0es5y3k) and [Unraid setup guide](docs/SETUP.md#option-4-unraid).
+
+**On other Docker hosts**, run Facet locally:
 
 ```bash
 docker run -d --name facet -p 127.0.0.1:8080:8080 \

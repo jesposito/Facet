@@ -138,7 +138,7 @@ The repository's [`docker-compose.yml`](../docker-compose.yml) passes through mo
 
 ## Option 4: Unraid
 
-Facet is listed in Unraid Community Applications. Open **Apps**, search for **Facet**, and install it. The template is maintained in [jesposito/unraid_templates](https://github.com/jesposito/unraid_templates); see [unraid/README.md](../unraid/README.md) for the direct template URL.
+Facet is listed in [Unraid Community Applications](https://ca.unraid.net/apps/facet-11zmq0c0es5y3k). Open **Apps**, search for **Facet**, and install it. The template is maintained in [jesposito/unraid_templates](https://github.com/jesposito/unraid_templates); see [unraid/README.md](../unraid/README.md) for the direct template URL.
 
 When you fill in the template:
 
