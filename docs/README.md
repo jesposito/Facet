@@ -20,6 +20,7 @@ Pages are grouped by who usually needs them. Owners can stop after the first two
 | Page | What it covers |
 |------|----------------|
 | [Ways to use Facets](FACETS.md) | Build a résumé, proposal, resource page or pages for your site, and share or connect the same page later |
+| [Portfolio and résumé walkthrough](PORTFOLIO-WALKTHROUGH.md) | Reuse the same project in a public portfolio and an unlisted résumé |
 | [Facet glossary](../GLOSSARY.md) | Understand page uses, access, navigation, content selection and overrides |
 | [Features guide](FEATURES.md) | Profile and content types, views, visibility, share links, homepage, testimonials, comments, analytics, import and export, feeds and SEO, languages, demo mode |
 | [Project experiences](experiences/README.md) | Case studies, video courses and code walkthroughs inside a project page |
@@ -49,7 +50,7 @@ Older page names still work. [AI_WRITING_ASSISTANT.md](AI_WRITING_ASSISTANT.md) 
 
 ## Facet Cloud is a separate service
 
-Facet Cloud ([get-facet.com](https://get-facet.com)) is a hosted service related to this project. It runs its own code, with its own features, billing, data handling and support, and none of that is described here. If you use Facet Cloud, follow its documentation. If you run the code from this repository, these pages are the ones to trust.
+[Facet Cloud](https://get-facet.com) is the managed option for hosting your site, courses and newsletter. Studio and Creator let you sell courses and memberships through a Stripe account you own. See the [Facet Cloud Help Centre](https://get-facet.com/help) for hosted setup, plans and selling.
 
 Self-hosted Facet has no account with, and sends no data to, Facet Cloud. The outbound connections it can make are listed in [Security, ownership and privacy](SECURITY.md#what-leaves-your-server).
 

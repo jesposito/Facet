@@ -107,7 +107,7 @@ Under **Commerce** in the sidebar you'll find:
 - **Bulk Pricing**: prices on posts, talks and projects.
 - **Coupons**: percentage or fixed-amount codes with usage limits.
 
-Selling courses is only available on Facet Cloud. Self-hosted sites can publish courses for free ([below](#courses)), and other paid content works as described here.
+Self-hosted sites can publish [free courses](#courses) and sell posts, talks and projects as described here. To charge for a course, use [Facet Cloud](https://get-facet.com) on Studio or Creator and [connect your own Stripe account](https://get-facet.com/help/en/connect-stripe).
 
 Point Stripe's webhook at `<APP_URL>/api/content/webhook`.
 
@@ -138,6 +138,8 @@ Use the switch to stop taking new learners for a while. Use the variable when yo
 In **Courses** in the sidebar you build courses from modules and lessons, add quizzes, issue completion certificates, and see enrolments and progress.
 
 ### Course sales are Facet Cloud-only
+
+The [Facet Cloud course sales guide](https://get-facet.com/help/en/sell-a-course) covers pricing and setup for the hosted service.
 
 Self-hosted Facet has courses, free authoring and the free learner experience, but it doesn't sell courses. The server refuses every course checkout with `403` and `"reason": "course_sales_unavailable"` before any coupon is claimed, purchase is stored or Stripe is called. That includes 100% coupons and forged requests, and no environment variable (`FACET_MANAGED` or `FACET_FEATURE_*`) turns it on. Coupons can't be scoped to courses, and a course can't be created paid, switched to paid or repriced. `GET /api/plan` reports `features.course_sales: false`, and course API responses carry `sales_available: false`.
 

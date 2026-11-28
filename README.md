@@ -13,7 +13,9 @@
 
 Facet is a personal website you host yourself: your profile, work history, projects, writing and talks in one place, with a different **view** for each audience. A recruiter sees your employment history. A conference organiser sees your talks. A client sees case studies and testimonials. You write everything once.
 
-Everything lives in a SQLite database and an uploads folder on your own machine. There's no Facet account and no telemetry.
+Your content lives in a SQLite database and an uploads folder on your own machine. You can run Facet without a cloud account. See [Security and privacy](docs/SECURITY.md#what-leaves-your-server) for what optional integrations send out.
+
+**Prefer managed hosting?** [Facet Cloud at get-facet.com](https://get-facet.com) hosts your portfolio, courses and newsletter. On Studio and Creator, you can sell courses, downloads and memberships through your own Stripe account.
 
 ## What it does
 
@@ -40,13 +42,13 @@ docker run -d --name facet -p 127.0.0.1:8080:8080 \
   ghcr.io/jesposito/facet:3
 ```
 
-Facet creates an `admin@example.com` account with a random password in `/data/.admin-credentials` (mode `0600`), not in the log. Read it with `docker exec facet cat /data/.admin-credentials`, then open http://localhost:8080/admin and sign in. Change the password under **Settings**, then delete the handoff file with `docker exec facet rm /data/.admin-credentials`. The demo toggle in the admin header loads a complete sample site to explore.
+Facet creates an `admin@example.com` account with a random password in `/data/.admin-credentials` (mode `0600`), not in the log. Read it with `docker exec -u facet facet cat /data/.admin-credentials`, then open http://localhost:8080/admin and sign in. Change the password under **Settings**, then delete the handoff file with `docker exec -u facet facet rm /data/.admin-credentials`. The demo toggle in the admin header loads a complete sample site to explore.
 
 To keep Facet running properly, with your own email as the login, a domain and backups, follow the [install guide](docs/SETUP.md).
 
 ## Self-hosted Facet and Facet Cloud
 
-This repository is **self-hosted Facet**, free and MIT-licensed, and you run it. [Facet Cloud](https://get-facet.com) is a separate hosted service. It's related to this project but runs its own code, with its own features, pricing and data handling, and it isn't covered by the documentation here.
+This repository contains **self-hosted Facet**, the free MIT-licensed app you run on your own server. [Facet Cloud](https://get-facet.com) is a separate managed service with its own features, plans and help centre. If you want to charge for courses, see [how to sell a course on Facet Cloud](https://get-facet.com/help/en/sell-a-course) and [compare plans](https://get-facet.com/pricing).
 
 ## Documentation
 
