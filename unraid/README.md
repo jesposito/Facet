@@ -1,6 +1,6 @@
 # Unraid
 
-Facet is available in Unraid Community Applications. Open **Apps**, search for **Facet**, and install it.
+Facet is available in [Unraid Community Applications](https://ca.unraid.net/apps/facet-11zmq0c0es5y3k). Open **Apps**, search for **Facet**, and install it.
 
 To add it by hand instead, go to **Docker → Add Container** and use this template URL:
 
