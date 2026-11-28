@@ -107,10 +107,10 @@ The `:3` tag follows the latest 3.x release. You can pin an exact release (for e
 
 ## Option 2: a single `docker run`
 
-For a quick look on your own computer:
+For a quick look from the Docker host:
 
 ```bash
-docker run -d --name facet -p 8080:8080 \
+docker run -d --name facet -p 127.0.0.1:8080:8080 \
   -v facet-data:/data \
   -v facet-uploads:/uploads \
   -e APP_URL=http://localhost:8080 \
@@ -142,12 +142,12 @@ Facet is listed in [Unraid Community Applications](https://ca.unraid.net/apps/fa
 
 When you fill in the template:
 
-- Map `/data` to `/mnt/user/appdata/facet` and `/uploads` to wherever you keep larger files, for example `/mnt/user/appdata/facet/uploads`.
-- Set **ADMIN_EMAILS** to your email address.
-- Set **APP_URL** to the address you'll use, such as `http://tower.local:8080` on your network or `https://facet.example.com` behind a tunnel.
-- Keep **TRUST_PROXY** set to `true`. If traffic reaches Facet through a reverse proxy or tunnel, also set `TRUSTED_PROXIES`. See [Configuration](CONFIGURATION.md#trust_proxy).
+- **App Data** maps to `/data` and defaults to `/mnt/user/appdata/facet/data`. **Uploads Storage** maps to `/uploads` and defaults to `/mnt/user/appdata/facet/uploads`. Keep both paths in your backups.
+- Set **Admin Emails** (`ADMIN_EMAILS`) to your email address before anyone else can reach the instance.
+- Set **Public URL** (`APP_URL`) to the address you'll use, such as `http://tower.local:8080` or `https://facet.example.com`.
+- Set **Behind Proxy** (`TRUST_PROXY`) to `true` so the backend uses the client address supplied by Caddy inside the container. If you have a reverse proxy or tunnel in front of Facet, also add a `TRUSTED_PROXIES` environment variable with the connector's source IP or network. See [Configuration](CONFIGURATION.md#trust_proxy).
 
-The container honours `PUID` and `PGID` (both default to `1000`) so files in your appdata share are owned by the user you choose. To include Facet in Unraid's appdata backups, make sure both mapped folders are covered. [Backups](UPGRADE.md#back-up-your-data) explains what each folder contains.
+The Unraid template defaults to `PUID=99` and `PGID=100`. Adjust them if your mapped folders use different ownership. Follow [First login](#first-login) and substitute your Unraid container name if it differs from `facet`. See [Backups](UPGRADE.md#back-up-your-data) for what each folder contains.
 
 ## First login
 
