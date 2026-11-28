@@ -3,6 +3,19 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.8.14 - November 28, 2026
+
+**Bugs Fixed:**
+- Update Debian runtime security packages for PAM and Zstandard
+
+**New Features:**
+- Link the README and setup guides to Unraid Community Applications
+
+**Pull Requests:** [#543](https://github.com/jesposito/Facet/pull/543),
+
+---
+
+
 ## v3.8.13 - November 16, 2026
 
 **Bugs Fixed:**
