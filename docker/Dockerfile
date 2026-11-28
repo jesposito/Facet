@@ -68,9 +68,14 @@ RUN CGO_ENABLED=0 go build -trimpath -o /caddy .
 # ============================================
 FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
 
-# Upgrade APT and its libapt dependency inherited from the pinned base.
+# Refresh inherited packages with Debian security fixes newer than the base image.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     apt \
+    libpam-modules \
+    libpam-modules-bin \
+    libpam-runtime \
+    libpam0g \
+    libzstd1 \
     ca-certificates \
     tzdata \
     curl \
