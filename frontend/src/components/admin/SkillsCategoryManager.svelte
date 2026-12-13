@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions, type DragTriggers } from '$lib/admin/drag';
 	/**
 	 * SkillsCategoryManager - Hybrid category/skill management for skills section
 	 *
@@ -16,8 +17,8 @@
 	let reorderAnnouncer = $state<ReorderAnnouncer | undefined>(undefined);
 
 	// Import DnD safely - only in browser
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
-	let TRIGGERS: any = $state({});
+	let dndzone = $state.raw(inactiveZone);
+	let TRIGGERS = $state.raw<DragTriggers | null>(null);
 	let SHADOW_PLACEHOLDER_ITEM_ID: string = $state('');
 	let dndLoaded = $state(false);
 
@@ -27,7 +28,7 @@
 				dndzone: dnd,
 				TRIGGERS: trig,
 				SHADOW_PLACEHOLDER_ITEM_ID: shadow
-			} = await import('svelte-dnd-action');
+			} = await loadDragActions();
 			dndzone = dnd;
 			TRIGGERS = trig;
 			SHADOW_PLACEHOLDER_ITEM_ID = shadow;
@@ -189,7 +190,8 @@
 	function updateCategoryDisplayMode(category: string, mode: string) {
 		if (mode === '') {
 			// Remove custom mode, use section default
-			const { [category]: _, ...rest } = _categoryDisplayModes;
+			const rest = { ..._categoryDisplayModes };
+			delete rest[category];
 			categoryDisplayModes = rest;
 		} else {
 			categoryDisplayModes = { ..._categoryDisplayModes, [category]: mode };
@@ -299,7 +301,7 @@
 		items = [...otherCategorySkills, ...finalSkills];
 
 		// Update selected items order to match display order
-		if (trigger === TRIGGERS.DROPPED_INTO_ZONE || trigger === TRIGGERS.DROPPED_INTO_ANOTHER) {
+		if (trigger === TRIGGERS?.DROPPED_INTO_ZONE || trigger === TRIGGERS?.DROPPED_INTO_ANOTHER) {
 			const displayOrder = finalSkills.map((s) => s.id);
 			const selectedSet = new Set(_selectedItems);
 			const categorySelectedInOrder = displayOrder.filter((id) => selectedSet.has(id));
@@ -363,11 +365,6 @@
 			const opposite = direction === 'up' ? 'down' : 'up';
 			btn.parentElement?.querySelector<HTMLButtonElement>(`[data-move="${opposite}"]`)?.focus();
 		}
-	}
-
-	// Get skills for a specific category (for display in expanded view)
-	function getCategorySkills(category: string): SkillItem[] {
-		return groupedSkills[category] || [];
 	}
 
 	// Get selectable skills for a category (filtered by visibility unless showAllVisibilities is true)
@@ -602,8 +599,10 @@
 										dragDisabled: false,
 										dropFromOthersDisabled: true
 									}}
-									onconsider={(e: any) => handleSkillDndConsider(category, e)}
-									onfinalize={(e: any) => handleSkillDndFinalize(category, e)}
+									onconsider={(e: Parameters<typeof handleSkillDndConsider>[1]) =>
+										handleSkillDndConsider(category, e)}
+									onfinalize={(e: Parameters<typeof handleSkillDndFinalize>[1]) =>
+										handleSkillDndFinalize(category, e)}
 								>
 									{#each categorySkills as skill, skillIdx (skill.id)}
 										{@const isSelected = _selectedItems.includes(skill.id)}

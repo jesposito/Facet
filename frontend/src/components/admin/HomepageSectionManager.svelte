@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions, type DragTriggers } from '$lib/admin/drag';
 	/**
 	 * HomepageSectionManager - Identical to ViewSectionManager but for the homepage
 	 *
@@ -28,8 +29,8 @@
 	let reorderAnnouncer = $state<ReorderAnnouncer | undefined>(undefined);
 
 	// Import DnD safely - only in browser
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
-	let TRIGGERS: any = $state({});
+	let dndzone = $state.raw(inactiveZone);
+	let TRIGGERS = $state.raw<DragTriggers | null>(null);
 	let SHADOW_PLACEHOLDER_ITEM_ID: string = $state('');
 	let dndLoaded = $state(false);
 
@@ -39,7 +40,7 @@
 				dndzone: dnd,
 				TRIGGERS: trig,
 				SHADOW_PLACEHOLDER_ITEM_ID: shadow
-			} = await import('svelte-dnd-action');
+			} = await loadDragActions();
 			dndzone = dnd;
 			TRIGGERS = trig;
 			SHADOW_PLACEHOLDER_ITEM_ID = shadow;
@@ -319,7 +320,7 @@
 		sectionItems[sectionKey] = [...finalPublicItems, ...nonPublicItems];
 		updateSectionItems();
 
-		if (trigger === TRIGGERS.DROPPED_INTO_ZONE || trigger === TRIGGERS.DROPPED_INTO_ANOTHER) {
+		if (trigger === TRIGGERS?.DROPPED_INTO_ZONE || trigger === TRIGGERS?.DROPPED_INTO_ANOTHER) {
 			updateItemsOrderFromDisplay(sectionKey);
 			// Announce the dropped item's new position for screen-reader users.
 			const droppedId = e.detail.info?.id;
@@ -775,8 +776,10 @@
 											dragDisabled: false,
 											dropFromOthersDisabled: true
 										}}
-										onconsider={(e: any) => handleItemDndConsider(sectionKey, e)}
-										onfinalize={(e: any) => handleItemDndFinalize(sectionKey, e)}
+										onconsider={(e: Parameters<typeof handleItemDndConsider>[1]) =>
+											handleItemDndConsider(sectionKey, e)}
+										onfinalize={(e: Parameters<typeof handleItemDndFinalize>[1]) =>
+											handleItemDndFinalize(sectionKey, e)}
 									>
 										{#each publicItems as item, itemIdx (item.id)}
 											{@const isSelected = sectionConfig.items.includes(item.id)}

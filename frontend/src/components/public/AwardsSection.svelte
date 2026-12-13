@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from 'svelte-i18n';
 	import type { Award } from '$lib/pocketbase';
-	import { formatCalendarDate, truncate, parseMarkdown } from '$lib/utils';
+	import { formatCalendarDate, parseMarkdown } from '$lib/utils';
 
 	interface Props {
 		items: Award[];

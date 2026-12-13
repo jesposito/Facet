@@ -8,6 +8,7 @@
  * Those must be accessed via /<slug> with proper tokens.
  */
 
+import type { CustomContent } from '$lib/pocketbase';
 import type { PageServerLoad } from './$types';
 import { logger } from '$lib/logger';
 import { internalApiHeaders } from '$lib/server/public-api';
@@ -58,7 +59,7 @@ export const load: PageServerLoad = async ({ fetch, parent, request, locals }) =
 				testimonials: [],
 				contacts: [],
 				view: emptyView,
-				sections: {} as Record<string, any[]>,
+				sections: {} as Record<string, unknown[]>,
 				sectionOrder: [],
 				sectionLayouts: {} as Record<string, string>,
 				sectionWidths: {} as Record<string, string>,
@@ -169,7 +170,7 @@ export const load: PageServerLoad = async ({ fetch, parent, request, locals }) =
 			talksTotalCount: data.talks_total_count ?? 0,
 			testimonials: data.testimonials || [],
 			contacts: data.contacts || [],
-			customContent: data.custom_content || [],
+			customContent: (data.custom_content || []) as CustomContent[],
 			homepageCustomContentConfig: data.homepage_custom_content || [],
 			homepageSectionOrder: data.homepage_section_order || [],
 			homepageSections: data.homepage_sections || {},

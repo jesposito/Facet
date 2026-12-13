@@ -22,13 +22,11 @@
 	// Turnstile
 	let turnstileContainer: HTMLDivElement | undefined = $state();
 	let turnstileToken = $state('');
-	let scriptLoaded = $state(false);
 	const siteKey = PUBLIC_TURNSTILE_SITE_KEY || '';
 
 	function loadTurnstileScript(): Promise<void> {
 		return new Promise((resolve, reject) => {
-			if (typeof window !== 'undefined' && (window as any).turnstile) {
-				scriptLoaded = true;
+			if (typeof window !== 'undefined' && window.turnstile) {
 				resolve();
 				return;
 			}
@@ -36,11 +34,9 @@
 			const existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
 			if (existing) {
 				existing.addEventListener('load', () => {
-					scriptLoaded = true;
 					resolve();
 				});
-				if ((window as any).turnstile) {
-					scriptLoaded = true;
+				if (window.turnstile) {
 					resolve();
 				}
 				return;
@@ -50,7 +46,6 @@
 			script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 			script.async = true;
 			script.onload = () => {
-				scriptLoaded = true;
 				resolve();
 			};
 			script.onerror = () => reject(new Error('Failed to load Turnstile'));
@@ -62,8 +57,8 @@
 		if (browser && siteKey) {
 			loadTurnstileScript()
 				.then(() => {
-					if (turnstileContainer && (window as any).turnstile) {
-						(window as any).turnstile.render(turnstileContainer, {
+					if (turnstileContainer && window.turnstile) {
+						window.turnstile.render(turnstileContainer, {
 							sitekey: siteKey,
 							size: 'invisible',
 							callback: (token: string) => {

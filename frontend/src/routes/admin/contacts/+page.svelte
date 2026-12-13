@@ -68,7 +68,9 @@
 	let isPrimary = $state(false);
 	let sortOrder = $state(0);
 
-	const autosave = createAutosave('admin-contacts', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-contacts', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -104,7 +106,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		type = data.type || 'email';
 		value = data.value || '';
 		label = data.label || '';

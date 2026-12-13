@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions } from '$lib/admin/drag';
 	import { preventDefault } from 'svelte/legacy';
 	import { onMount, tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
@@ -73,7 +74,7 @@
 	// Shared screen-reader announcer for keyboard + drag reorder (DRY).
 	let reorderAnnouncer = $state<ReorderAnnouncer | undefined>(undefined);
 
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
+	let dndzone = $state.raw(inactiveZone);
 	let dndLoaded = $state(false);
 
 	const filterStore = createFilterState({
@@ -86,7 +87,9 @@
 	let availableTags: Array<{ id: string; name: string; color: string }> = $state([]);
 	let showAdvancedFilters = $state(false);
 
-	const autosave = createAutosave('admin-custom-content', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-custom-content', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -94,7 +97,7 @@
 		return { title, content, visibility, isDraft, sortOrder, mediaRefs, coverImageLibraryUrl };
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		title = data.title || '';
 		content = data.content || '';
 		visibility = data.visibility || 'public';
@@ -143,7 +146,7 @@
 	onMount(loadAvailableTags);
 	onMount(async () => {
 		if (browser) {
-			const { dndzone: dnd } = await import('svelte-dnd-action');
+			const { dndzone: dnd } = await loadDragActions();
 			dndzone = dnd;
 			dndLoaded = true;
 		}
@@ -174,7 +177,7 @@
 			(item) => `${item.title} ${item.content || ''}`,
 			(item) => item.visibility,
 			(item) => item.is_draft,
-			(item) => (item as any).admin_tags || []
+			(item) => item.admin_tags || []
 		)
 	);
 
@@ -240,9 +243,9 @@
 		sortOrder = item.sort_order;
 		adminTagIds = item.admin_tags || [];
 		coverImageFile = null;
-		coverImageLibraryUrl = (item as any).cover_image_library_url || '';
+		coverImageLibraryUrl = item.cover_image_library_url || '';
 		clearCoverImage = false;
-		mediaRefs = (item as any).media_refs || [];
+		mediaRefs = item.media_refs || [];
 		showForm = true;
 	}
 
@@ -457,7 +460,7 @@
 
 	function getCoverImageUrl(item: CustomContent): string {
 		// Prefer library URL over direct upload
-		const libraryUrl = (item as any).cover_image_library_url;
+		const libraryUrl = item.cover_image_library_url;
 		if (libraryUrl) return libraryUrl;
 		if (!item.cover_image) return '';
 		return getFileUrl({ id: item.id, collectionName: 'custom_content' }, item.cover_image);

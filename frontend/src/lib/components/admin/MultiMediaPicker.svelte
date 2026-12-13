@@ -4,7 +4,6 @@
 	import { t } from 'svelte-i18n';
 	import { toasts } from '$lib/stores';
 	import {
-		MEDIA_UPLOAD_LIMIT_BYTES,
 		isOversizedMediaUpload,
 		oversizedMediaUploadMessageKey
 	} from '$lib/media-upload-guidance';
@@ -47,7 +46,6 @@
 	let loadingMedia = $state(false);
 	let showPicker = $state(false);
 	let uploading = $state(false);
-	let uploadingFileName = $state('');
 	// Working selection while modal is open
 	let workingSelection: string[] = $state([]);
 
@@ -382,8 +380,6 @@
 		const failedFiles: string[] = [];
 
 		for (const file of files) {
-			uploadingFileName = file.name;
-
 			// Validate file size
 			if (isOversizedMediaUpload(file)) {
 				console.warn(`File ${file.name} exceeds 20MB limit`);
@@ -447,7 +443,6 @@
 		}
 
 		uploading = false;
-		uploadingFileName = '';
 	}
 
 	function isImage(option: MediaOption): boolean {

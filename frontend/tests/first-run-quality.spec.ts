@@ -135,7 +135,11 @@ async function storedFacets(request: APIRequestContext, token: string, slug: str
 		params: { filter: `slug="${slug}"` }
 	});
 	expect(response.ok(), await response.text()).toBe(true);
-	return (await response.json()).items as Record<string, any>[];
+	return (await response.json()).items as {
+		id: string;
+		name: string;
+		sections: { itemSelection: string }[];
+	}[];
 }
 
 async function removeFacets(request: APIRequestContext, token: string, slug: string) {

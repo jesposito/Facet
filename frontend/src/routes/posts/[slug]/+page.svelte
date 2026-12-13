@@ -206,11 +206,8 @@
 				<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
 					{data.post.title}
 				</h1>
-				{#if (data as any).isAuthenticated && ((data.post as any).visibility !== 'public' || (data.post as any).is_draft)}
-					<VisibilityBadge
-						visibility={(data.post as any).visibility}
-						isDraft={(data.post as any).is_draft}
-					/>
+				{#if data.isAuthenticated && (data.post.visibility !== 'public' || data.post.is_draft)}
+					<VisibilityBadge visibility={data.post.visibility} isDraft={data.post.is_draft} />
 				{/if}
 			</div>
 

@@ -6,6 +6,19 @@ import type PocketBase from 'pocketbase';
 declare global {
 	const __APP_VERSION__: string;
 
+	interface Window {
+		turnstile?: {
+			render(
+				element: HTMLElement,
+				options: {
+					sitekey: string;
+					size: 'invisible';
+					callback: (token: string) => void;
+					'expired-callback': () => void;
+				}
+			): string;
+		};
+	}
 	namespace App {
 		interface SiteSettings {
 			faviconUrl: string | null;

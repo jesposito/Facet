@@ -30,6 +30,7 @@
 	import { getFontPack, DEFAULT_FONT_PACK } from '$lib/fonts';
 	import {
 		currentUser,
+		type CustomContent,
 		performLogout,
 		getSectionLayout as getDefaultSectionLayout
 	} from '$lib/pocketbase';
@@ -38,10 +39,8 @@
 		generateWebSiteJsonLd,
 		serializeJsonLd,
 		getCanonicalUrl,
-		generateOpenGraphTags,
-		type OpenGraphData
+		generateOpenGraphTags
 	} from '$lib/seo';
-	import { goto } from '$app/navigation';
 
 	// Track navigation to prevent showing WelcomePage during transitions
 	let isNavigating = $derived(navigating.to !== null);
@@ -169,34 +168,8 @@
 	}
 
 	// Create a map of custom content by ID for easy lookup
-	// The items have CustomContent-like structure from the API
-	type CustomContentItem = {
-		id: string;
-		title: string;
-		content: string;
-		visibility: string;
-		is_draft: boolean;
-		sort_order: number;
-		cover_image_url?: string;
-		media_urls?: string[];
-		media_refs?: string[];
-		media_refs_expand?: Array<{
-			id: string;
-			url: string;
-			title?: string;
-			mime?: string;
-			thumbnail_url?: string;
-			description?: string;
-			alt_text?: string;
-		}>;
-	};
 	let customContentMap = $derived(
-		new Map<string, CustomContentItem>(
-			(data.customContent || []).map((item: Record<string, unknown>) => [
-				item.id as string,
-				item as unknown as CustomContentItem
-			])
-		)
+		new Map((data.customContent || []).map((item) => [item.id, item]))
 	);
 
 	function getSectionLayout(sectionKey: string): string {
@@ -680,9 +653,8 @@
 										customContentMap.get(getCustomContentId(sectionKey))}
 									{#if customItem}
 										<div class={widthClass}>
-											<!-- eslint-disable-next-line @typescript-eslint/no-explicit-any -->
 											<CustomContentSection
-												item={customItem as any}
+												item={customItem as CustomContent}
 												layout={getSectionLayout(sectionKey)}
 											/>
 										</div>

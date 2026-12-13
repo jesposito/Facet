@@ -3,7 +3,6 @@
 	import { t } from 'svelte-i18n';
 	import { toasts } from '$lib/stores';
 	import {
-		MEDIA_UPLOAD_LIMIT_BYTES,
 		isOversizedMediaUpload,
 		oversizedMediaUploadMessageKey
 	} from '$lib/media-upload-guidance';

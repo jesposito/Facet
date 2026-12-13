@@ -12,15 +12,11 @@
 
 	// Props
 	let {
-		slug,
-		authToken,
 		exports = [],
 		onGenerate,
 		onDeleteExport,
 		onClose
 	}: {
-		slug: string;
-		authToken: string;
 		exports?: ExportRecord[];
 		onGenerate: (config: ResumeGenerationConfig) => Promise<void>;
 		onDeleteExport: (exportId: string) => Promise<void>;

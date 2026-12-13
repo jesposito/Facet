@@ -10,7 +10,7 @@
 	import { readAllRecords } from '$lib/admin/read-all-records';
 	import { toasts, confirm } from '$lib/stores';
 	import { createAutosave } from '$lib/stores/autosave';
-	import { formatDate, toDateInputValue } from '$lib/utils';
+	import { toDateInputValue } from '$lib/utils';
 	import { createFilterState } from '$lib/admin/filterState.svelte';
 	import { pruneSelection, toggleSelection } from '$lib/admin/selection';
 	import { createBulkActions } from '$lib/admin/bulk-mutation';
@@ -81,7 +81,9 @@
 	let saving = $state(false);
 	let adminTagIds: string[] = $state([]);
 
-	const autosave = createAutosave('admin-experience', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-experience', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -102,7 +104,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		company = data.company || '';
 		title = data.title || '';
 		location = data.location || '';
@@ -177,7 +179,7 @@
 			(exp) => `${exp.company} ${exp.title} ${exp.location || ''} ${exp.description || ''}`,
 			(exp) => exp.visibility,
 			(exp) => exp.is_draft,
-			(exp) => (exp as any).admin_tags || []
+			(exp) => exp.admin_tags || []
 		)
 	);
 
@@ -260,7 +262,7 @@
 		companyLogoLibraryUrl = exp.company_logo_library_url || '';
 		clearCompanyLogo = false;
 		logoBackground = exp.logo_background || 'none';
-		adminTagIds = (exp as any).admin_tags || [];
+		adminTagIds = exp.admin_tags || [];
 		showForm = true;
 	}
 
@@ -380,7 +382,6 @@
 				throw new Error(errorData.message || `HTTP ${response.status}`);
 			}
 
-			const data = await response.json();
 			await loadExperiences();
 			toasts.add('success', `Experience at ${exp.company} duplicated successfully`);
 		} catch (err) {
@@ -967,8 +968,8 @@
 												{$t('admin.content.common.badge_current')}
 											</span>
 										{/if}
-										{#if (exp as any).expand?.admin_tags && (exp as any).expand.admin_tags.length > 0}
-											{#each (exp as any).expand.admin_tags as tag (tag.id)}
+										{#if exp.expand?.admin_tags && exp.expand.admin_tags.length > 0}
+											{#each exp.expand.admin_tags as tag (tag.id)}
 												<AdminTagBadge name={tag.name} color={tag.color} />
 											{/each}
 										{/if}

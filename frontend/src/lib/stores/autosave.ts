@@ -2,7 +2,7 @@ import { writable, derived } from 'svelte/store';
 
 export interface AutosaveData {
 	[formKey: string]: {
-		data: Record<string, any>;
+		data: Record<string, unknown>;
 		savedAt: number;
 		isEditing?: boolean; // true if editing existing item, false if new
 		editingId?: string; // ID of item being edited
@@ -20,18 +20,18 @@ const autosaveData = writable<AutosaveData>({});
 const autosaveStatus = writable<Record<string, AutosaveStatus>>({});
 
 // Debounce utility for localStorage saves
-function debounce<T extends (...args: any[]) => any>(func: T, delay: number): T {
+function debounce<Args extends unknown[]>(func: (...args: Args) => void, delay: number) {
 	let timeoutId: ReturnType<typeof setTimeout>;
-	return ((...args: any[]) => {
+	return (...args: Args) => {
 		clearTimeout(timeoutId);
 		timeoutId = setTimeout(() => func(...args), delay);
-	}) as T;
+	};
 }
 
 /**
  * Creates an autosave manager for a specific form
  */
-export function createAutosave(
+export function createAutosave<Form extends Record<string, unknown> = Record<string, unknown>>(
 	formKey: string,
 	options: {
 		saveDelay?: number; // ms to wait before saving after last change (default: 2000)
@@ -54,7 +54,7 @@ export function createAutosave(
 			hasChanges: false
 		}
 	}));
-	const loadSavedData = (): any => {
+	const loadSavedData = (): (AutosaveData[string] & { data: Partial<Form> }) | null => {
 		if (typeof window === 'undefined') return null;
 
 		try {
@@ -78,7 +78,7 @@ export function createAutosave(
 	};
 
 	// Save data to localStorage
-	const saveToStorage = (data: Record<string, any>, isEditing = false, editingId?: string) => {
+	const saveToStorage = (data: Form, isEditing = false, editingId?: string) => {
 		if (typeof window === 'undefined') return;
 
 		const filteredData = Object.fromEntries(
@@ -126,7 +126,7 @@ export function createAutosave(
 	};
 
 	const debouncedSave = debounce(saveToStorage, saveDelay);
-	const hasUnsavedChanges = (currentData: Record<string, any>): boolean => {
+	const hasUnsavedChanges = (currentData: Record<string, unknown>): boolean => {
 		const saved = loadSavedData();
 		if (!saved)
 			return Object.keys(currentData).some((key) => {
@@ -153,7 +153,7 @@ export function createAutosave(
 	return {
 		loadDraft: () => loadSavedData(),
 
-		save: (data: Record<string, any>, isEditing = false, editingId?: string) => {
+		save: (data: Form, isEditing = false, editingId?: string) => {
 			autosaveStatus.update((statuses) => ({
 				...statuses,
 				[formKey]: {
@@ -166,7 +166,7 @@ export function createAutosave(
 			debouncedSave(data, isEditing, editingId);
 		},
 
-		saveNow: (data: Record<string, any>, isEditing = false, editingId?: string) => {
+		saveNow: (data: Form, isEditing = false, editingId?: string) => {
 			autosaveStatus.update((statuses) => ({
 				...statuses,
 				[formKey]: {

@@ -3,8 +3,28 @@
 	import { parseMarkdown } from '$lib/utils';
 	import { siteFeatures } from '$lib/stores/features';
 
+	interface CourseCard {
+		id: string;
+		title: string;
+		slug: string;
+		description?: string;
+		access_tier: string;
+		cover_image_url?: string;
+		difficulty: string;
+		estimated_hours: number;
+		price: number;
+		is_purchased?: boolean;
+		is_gated?: boolean;
+		not_for_sale?: boolean;
+		enable_progress?: boolean;
+		enable_certificates?: boolean;
+		show_progress_bar?: boolean;
+		progress_percent: number;
+		lessons_completed: number;
+		total_lessons: number;
+	}
 	interface Props {
-		items: any[];
+		items: CourseCard[];
 		layout?: 'grid-3' | 'grid-2' | 'list' | 'featured';
 		viewSlug?: string;
 		showHeader?: boolean;
@@ -17,7 +37,7 @@
 	let remainingCourses = $derived(items.slice(1));
 
 	// Build the course URL with optional from parameter for back navigation
-	function getCourseUrl(slug: string, isResume = false, course: any = null): string {
+	function getCourseUrl(slug: string, isResume = false, course: CourseCard | null = null): string {
 		let baseUrl = viewSlug
 			? `/courses/${slug}?from=${encodeURIComponent(viewSlug)}`
 			: `/courses/${slug}`;
@@ -30,7 +50,7 @@
 		return baseUrl;
 	}
 
-	const coverImageUrl = (course: any) => course.cover_image_url || '';
+	const coverImageUrl = (course: CourseCard) => course.cover_image_url || '';
 
 	function formatDifficulty(difficulty: string): string {
 		if (!difficulty) return '';
@@ -43,7 +63,7 @@
 	}
 
 	// Get button text based on course state
-	function getButtonText(course: any): string {
+	function getButtonText(course: CourseCard): string {
 		if (course.is_purchased) {
 			if (course.enable_certificates !== false && course.progress_percent >= 100) {
 				return $t('public.courses.view_certificate');

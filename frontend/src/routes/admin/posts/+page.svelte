@@ -69,7 +69,9 @@
 			() => []
 		)
 	);
-	const autosave = createAutosave('admin-posts', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-posts', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -90,7 +92,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		title = data.title || '';
 		slug = data.slug || '';
 		excerpt = data.excerpt || '';
@@ -220,16 +222,16 @@
 		slug = post.slug || '';
 		excerpt = post.excerpt || '';
 		content = post.content || '';
-		mediaRefs = (post as any).media_refs || [];
+		mediaRefs = post.media_refs || [];
 		tags = post.tags || [];
 		visibility = post.visibility;
 		isDraft = post.is_draft;
 		featured = post.featured || false;
 		publishedAt = toDateInputValue(post.published_at);
 		coverImageFile = null;
-		coverImageLibraryUrl = (post as any).cover_image_library_url || '';
+		coverImageLibraryUrl = post.cover_image_library_url || '';
 		clearCoverImage = false;
-		commentsEnabled = (post as any).comments_enabled ?? false;
+		commentsEnabled = post.comments_enabled ?? false;
 		showForm = true;
 	}
 
@@ -271,14 +273,14 @@
 
 	function getCoverImageUrl(post: Post): string {
 		// Prefer library URL over direct upload
-		const libraryUrl = (post as any).cover_image_library_url;
+		const libraryUrl = post.cover_image_library_url;
 		if (libraryUrl) return libraryUrl;
-		if (!(post as any).cover_image) return '';
-		return getFileUrl(post, (post as any).cover_image);
+		if (!post.cover_image) return '';
+		return getFileUrl(post, post.cover_image);
 	}
 
 	function hasCoverImage(post: Post): boolean {
-		return !!((post as any).cover_image || (post as any).cover_image_library_url);
+		return !!(post.cover_image || post.cover_image_library_url);
 	}
 
 	const handleSubmit = listLoad.exclusive(async () => {
@@ -317,7 +319,7 @@
 				formData.append('cover_image', coverImageFile[0]);
 				// Clear library URL when uploading a new file
 				formData.append('cover_image_library_url', '');
-			} else if (clearCoverImage && (editingPost as any)?.cover_image) {
+			} else if (clearCoverImage && editingPost?.cover_image) {
 				// Clear existing file - PocketBase accepts empty string to remove file
 				formData.append('cover_image', '');
 				formData.append('cover_image_library_url', coverImageLibraryUrl || '');
@@ -362,7 +364,7 @@
 
 		try {
 			const deletedIndex = filteredPosts.findIndex((p) => p.id === post.id);
-			await await collection('posts').delete(post.id);
+			await collection('posts').delete(post.id);
 			toasts.add('success', 'Post deleted');
 			await loadPosts();
 			focusAfterRemove({
@@ -379,7 +381,7 @@
 	const togglePublish = listLoad.exclusive(async (post: Post) => {
 		try {
 			const newDraftState = !post.is_draft;
-			await await collection('posts').update(post.id, {
+			await collection('posts').update(post.id, {
 				is_draft: newDraftState,
 				published_at: newDraftState ? null : post.published_at || new Date().toISOString()
 			});
@@ -628,7 +630,7 @@
 						bind:fileInput={coverImageFile}
 						bind:clearExisting={clearCoverImage}
 						currentFileUrl={editingPost ? getCoverImageUrl(editingPost) : ''}
-						currentFileName={(editingPost as any)?.cover_image || ''}
+						currentFileName={editingPost?.cover_image || ''}
 						imagesOnly={true}
 						onchange={handleFormChange}
 					/>

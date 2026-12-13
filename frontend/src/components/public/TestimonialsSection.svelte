@@ -213,7 +213,7 @@
 				role="region"
 				aria-label={$t('public.testimonials.carousel_label')}
 			>
-				{#each displayItems as item, i (item.id)}
+				{#each displayItems as item (item.id)}
 					<div
 						class="snap-center shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] first:ml-0"
 					>

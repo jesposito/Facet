@@ -1217,16 +1217,6 @@
 	}
 
 	/* ==========================================================================
-	   Posts/Talks - Hide from resume print
-	   ========================================================================== */
-
-	/* Optionally hide blog posts from resume */
-	section:has(h2:contains('Posts')),
-	section:has(h2:contains('Blog')) {
-		display: none !important;
-	}
-
-	/* ==========================================================================
 	   Links - Clean URL display
 	   ========================================================================== */
 
@@ -1391,9 +1381,7 @@
 	   Contact Section - Ensure visibility
 	   ========================================================================== */
 
-	#contacts,
-	[id='contacts'],
-	section:has(h2:contains('Contact')) {
+	#contacts {
 		display: block !important;
 	}
 

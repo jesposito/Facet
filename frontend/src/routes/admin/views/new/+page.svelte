@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions } from '$lib/admin/drag';
+	import { DEFAULT_SECTION_ORDER, SECTION_DEFS, getItemLabel } from '$lib/admin/sections';
 	import { preventDefault, createBubbler, stopPropagation } from 'svelte/legacy';
 
 	const bubble = createBubbler();
@@ -12,7 +14,6 @@
 		type Profile,
 		type SectionWidth,
 		VALID_LAYOUTS,
-		VALID_WIDTHS,
 		getValidWidthsForLayout,
 		isWidthValidForLayout,
 		type ItemSelection
@@ -34,8 +35,13 @@
 	import { t } from 'svelte-i18n';
 	import { brandName } from '$lib/stores/plan';
 	import VisibilitySelector from '$components/admin/VisibilitySelector.svelte';
-	import { handoffCreatedShareLink, isValidMaxUses, localExpiryToISO } from '$lib/share-links';
-	import { copyToClipboard } from '$lib/share';
+	import {
+		handoffCreatedShareLink,
+		createShareLink,
+		isValidMaxUses,
+		localExpiryToISO
+	} from '$lib/share-links';
+
 	import { createListLoader } from '$lib/admin/list-load';
 	import { readFacetCatalog } from '$lib/admin/editor-load';
 	import { guardUnsaved } from '$lib/admin/unsaved';
@@ -47,7 +53,7 @@
 	} from '$lib/admin/create-record';
 
 	// Import DnD safely - only in browser
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
+	let dndzone = $state.raw(inactiveZone);
 	let SHADOW_PLACEHOLDER_ITEM_ID = '';
 
 	// Shared screen-reader announcer for keyboard + drag reorder (DRY).
@@ -56,26 +62,11 @@
 	// Load DnD functionality when in browser
 	onMount(async () => {
 		if (browser) {
-			const { dndzone: dnd, SHADOW_PLACEHOLDER_ITEM_ID: shadowId } =
-				await import('svelte-dnd-action');
+			const { dndzone: dnd, SHADOW_PLACEHOLDER_ITEM_ID: shadowId } = await loadDragActions();
 			dndzone = dnd;
 			SHADOW_PLACEHOLDER_ITEM_ID = shadowId;
 		}
 	});
-
-	// Default section definitions - used to initialize and provide labels
-	const SECTION_DEFS: Record<string, { label: string; collection: string }> = {
-		experience: { label: 'Experience', collection: 'experience' },
-		projects: { label: 'Projects', collection: 'projects' },
-		education: { label: 'Education', collection: 'education' },
-		certifications: { label: 'Certifications', collection: 'certifications' },
-		skills: { label: 'Skills', collection: 'skills' },
-		awards: { label: 'Awards', collection: 'awards' },
-		posts: { label: 'Posts', collection: 'posts' },
-		talks: { label: 'Talks', collection: 'talks' },
-		testimonials: { label: 'Testimonials', collection: 'testimonials' },
-		contacts: { label: 'Contact Methods', collection: 'contact_methods' }
-	};
 
 	// Custom content items (each becomes its own section)
 	let customContentItems: Array<{
@@ -96,20 +87,6 @@
 		const item = customContentItems.find((c) => c.id === customId);
 		return item ? `Custom: ${item.title}` : `Custom: ${customId.slice(0, 8)}...`;
 	}
-
-	// Default section order
-	const DEFAULT_SECTION_ORDER = [
-		'experience',
-		'projects',
-		'education',
-		'certifications',
-		'awards',
-		'skills',
-		'posts',
-		'talks',
-		'testimonials',
-		'contacts'
-	];
 
 	const editorLoad = createListLoader('facet editor');
 	let canSave = $derived($editorLoad.loaded && !$editorLoad.failed && !$editorLoad.loading);
@@ -148,8 +125,6 @@
 	let newTokenExpires = $state('');
 	let tokenExpiresInput: HTMLInputElement | null = $state(null);
 	let newTokenMaxUses = $state(0);
-	let createdTokenUrl: string | null = $state(null);
-	let generatingToken = $state(false);
 
 	// Sections configuration with layout and width support (itemConfig empty for new views)
 	let sections: Record<
@@ -220,8 +195,7 @@
 		return editorLoad.load(
 			(_requestKey, signal) => readFacetCatalog(SECTION_DEFS, signal),
 			({ custom, lists }) => {
-				customContentItems = custom.map((item) => {
-					const record = item as any;
+				customContentItems = custom.map((record) => {
 					return {
 						id: record.id,
 						title: record.title || 'Untitled',
@@ -325,31 +299,6 @@
 		const customSectionKeys = customContentItems.map((item) => `custom:${item.id}`);
 		const allSections = [...DEFAULT_SECTION_ORDER, ...customSectionKeys];
 		sectionOrder = allSections.map((key) => ({ id: `section-${key}`, key }));
-	}
-
-	function getItemLabel(sectionKey: string, item: Record<string, unknown>): string {
-		switch (sectionKey) {
-			case 'experience':
-				return `${item.title} at ${item.company}`;
-			case 'projects':
-				return item.title as string;
-			case 'education':
-				return `${item.degree || 'Degree'} - ${item.institution}`;
-			case 'certifications':
-				return `${item.name} (${item.issuer || 'Unknown issuer'})`;
-			case 'skills':
-				return `${item.name}${item.category ? ` (${item.category})` : ''}`;
-			case 'posts':
-				return item.title as string;
-			case 'talks':
-				return `${item.title}${item.event ? ` @ ${item.event}` : ''}`;
-			case 'contacts':
-				return `${item.label || item.type} - ${item.value}`;
-			case 'testimonials':
-				return `${item.author_name}${item.author_company ? ` - ${item.author_company}` : ''}`;
-			default:
-				return (item.title as string) || (item.name as string) || (item.id as string);
-		}
 	}
 
 	// Helper to trigger reactivity by creating a new object reference
@@ -580,56 +529,29 @@
 		generateTokenAfterCreate = false;
 	}
 
-	async function copyShareUrl(text: string) {
-		const copied = await copyToClipboard(text);
-		toasts.add(
-			copied ? 'success' : 'error',
-			$t(copied ? 'admin.tokens.toast_copied' : 'admin.tokens.toast_copy_failed')
-		);
-	}
-
-	function dismissCreatedToken() {
-		createdTokenUrl = null;
-	}
-
 	async function generateShareToken(viewId: string) {
 		const expiresAt = tokenExpiresInput?.validity.badInput
 			? null
 			: localExpiryToISO(newTokenExpires);
 		if (expiresAt === null || !isValidMaxUses(newTokenMaxUses)) return;
-		generatingToken = true;
 		try {
-			const response = await fetch('/api/share/generate', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `Bearer ${pb.authStore.token}`
-				},
-				body: JSON.stringify({
-					view_id: viewId,
-					name: newTokenName || undefined,
-					expires_at: expiresAt || undefined,
-					max_uses: newTokenMaxUses || 0
-				})
-			});
-
-			if (!response.ok) {
-				const data = await response.json();
-				throw new Error(data.error || 'Failed to create token');
-			}
-
-			const data = await response.json();
+			const data = await createShareLink(
+				{ viewId, name: newTokenName, expiresAt, maxUses: newTokenMaxUses },
+				pb.authStore.token,
+				$t('admin.tokens.toast_create_failed')
+			);
 
 			// Store the URL to show
-			createdTokenUrl = `${window.location.origin}/s/${data.token}`;
+			const createdTokenUrl = `${window.location.origin}/s/${data.token}`;
 			handoffCreatedShareLink(viewId, createdTokenUrl);
 
-			toasts.add('success', 'Share link created!');
+			toasts.add('success', $t('admin.view_editor.share_link.created_title'));
 			resetTokenForm();
 		} catch (err) {
-			toasts.add('error', err instanceof Error ? err.message : 'Failed to create share link');
-		} finally {
-			generatingToken = false;
+			toasts.add(
+				'error',
+				err instanceof Error ? err.message : $t('admin.tokens.toast_create_failed')
+			);
 		}
 	}
 
@@ -1853,8 +1775,10 @@
 														flipDurationMs,
 														type: `items-${sectionKey}`
 													}}
-													onconsider={(e: any) => handleItemDndConsider(sectionKey, e)}
-													onfinalize={(e: any) => handleItemDndFinalize(sectionKey, e)}
+													onconsider={(e: Parameters<typeof handleItemDndConsider>[1]) =>
+														handleItemDndConsider(sectionKey, e)}
+													onfinalize={(e: Parameters<typeof handleItemDndFinalize>[1]) =>
+														handleItemDndFinalize(sectionKey, e)}
 												>
 													{#each items as item, itemIdx (item.id)}
 														{@const isSelected = sectionConfig.items.includes(item.id)}

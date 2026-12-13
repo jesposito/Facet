@@ -91,7 +91,7 @@ test.describe('site navigation', () => {
 			headers: { Authorization: token }
 		});
 		expect(response.ok(), await response.text()).toBe(true);
-		return (await response.json()) as Record<string, any>;
+		return (await response.json()) as Record<string, unknown>;
 	}
 
 	async function writeSettings(request: APIRequestContext, data: Record<string, unknown>) {
@@ -438,7 +438,7 @@ test.describe('site navigation', () => {
 			headers
 		});
 		const profile = (await profiles.json()).items[0] as Record<string, unknown>;
-		const bodies: Array<Record<string, any>> = [];
+		const bodies: Array<Record<string, unknown>> = [];
 		let release!: () => void;
 		const held = new Promise<void>((resolve) => {
 			release = resolve;

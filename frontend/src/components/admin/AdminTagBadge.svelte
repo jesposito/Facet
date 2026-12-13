@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getTagColor, type TagColor } from '$lib/colors';
+	import { getTagColor } from '$lib/colors';
 	import { t } from 'svelte-i18n';
 
 	interface Props {

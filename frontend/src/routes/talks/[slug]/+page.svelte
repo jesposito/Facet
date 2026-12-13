@@ -59,16 +59,6 @@
 	const isVimeo = (url?: string) => !!url && getVimeoId(url) !== null;
 	const isImage = (url?: string) => !!url && /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(url);
 	const isVideoFile = (url?: string) => !!url && /\.(mp4|mov|webm|mkv|avi)$/i.test(url);
-	const getFileName = (url?: string) => {
-		if (!url) return 'Media';
-		try {
-			const path = url.split('?')[0];
-			const parts = path.split('/');
-			return decodeURIComponent(parts[parts.length - 1] || url);
-		} catch {
-			return url;
-		}
-	};
 	const getHost = (url?: string) => {
 		if (!url) return '';
 		try {
@@ -188,11 +178,8 @@
 				<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
 					{data.talk.title}
 				</h1>
-				{#if (data as any).isAuthenticated && ((data.talk as any).visibility !== 'public' || (data.talk as any).is_draft)}
-					<VisibilityBadge
-						visibility={(data.talk as any).visibility}
-						isDraft={(data.talk as any).is_draft}
-					/>
+				{#if data.isAuthenticated && (data.talk.visibility !== 'public' || data.talk.is_draft)}
+					<VisibilityBadge visibility={data.talk.visibility} isDraft={data.talk.is_draft} />
 				{/if}
 			</div>
 

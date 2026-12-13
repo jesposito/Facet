@@ -21,7 +21,7 @@
 		description: string;
 		visibility: 'public' | 'unlisted' | 'private' | 'password';
 		password: string;
-		view: any;
+		view: { slug?: string } | null;
 	} = $props();
 
 	/**

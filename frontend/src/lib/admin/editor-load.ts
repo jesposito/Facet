@@ -2,7 +2,19 @@ import { get } from 'svelte/store';
 import { readAllRecords } from '$lib/admin/read-all-records';
 import { demoMode, getCollectionName } from '$lib/stores/demo';
 
-type CatalogRecord = Record<string, unknown> & { id: string };
+type CatalogRecord = Record<string, unknown> & {
+	id: string;
+	collectionId?: string;
+	title?: string;
+	content?: string;
+	view_visibility?: Record<string, boolean>;
+	sort_order?: number;
+	visibility?: string;
+	is_draft?: boolean;
+	cover_image?: string;
+	media?: string[];
+	expand?: { admin_tags?: Array<{ id: string; name: string; color: string }> };
+};
 
 // PocketBase returns null for a Facet with no saved sections.
 export function isSavedSections(value: unknown): boolean {

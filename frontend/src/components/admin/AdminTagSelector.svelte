@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { pb } from '$lib/pocketbase';
-	import { getTagColor, TAG_COLOR_LIST, type TagColor } from '$lib/colors';
+	import { getTagColor } from '$lib/colors';
 	import AdminTagBadge from './AdminTagBadge.svelte';
 	import { t } from 'svelte-i18n';
 
@@ -60,8 +60,6 @@
 	}
 
 	let selectedTags = $derived(availableTags.filter((tag) => selectedIds.includes(tag.id)));
-
-	let unselectedTags = $derived(availableTags.filter((tag) => !selectedIds.includes(tag.id)));
 </script>
 
 <div class="relative">

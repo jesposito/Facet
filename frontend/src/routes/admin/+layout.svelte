@@ -48,7 +48,6 @@
 	let profileData: Profile | null = $state(null);
 	let viewsData: View[] = $state([]);
 	let showEncryptionWarning = $state(false);
-	let encryptionKeySource = $state('');
 	let checkingSetupWizard = $state(false);
 	let setupCheckFailed = $state(false);
 	let setupIncomplete = $state(false);
@@ -106,7 +105,6 @@
 			if (response.ok) {
 				const data = await response.json();
 				if (data.source === 'auto' || data.source === 'file') {
-					encryptionKeySource = data.source;
 					showEncryptionWarning = true;
 				}
 			}

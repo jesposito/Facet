@@ -2,7 +2,7 @@
 	import { discoverySectionHref } from '$lib/discovery';
 	import { t } from 'svelte-i18n';
 	import type { Project } from '$lib/pocketbase';
-	import { truncate, parseMarkdown } from '$lib/utils';
+	import { parseMarkdown } from '$lib/utils';
 
 	interface Props {
 		items: Project[];

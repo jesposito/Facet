@@ -14,6 +14,7 @@
 	import { copyToClipboard as copyText } from '$lib/share';
 	import {
 		MAX_SHARE_LINK_USES,
+		createShareLink,
 		isValidMaxUses,
 		localExpiryToISO,
 		regenerateShareLink
@@ -133,26 +134,11 @@
 
 		creating = true;
 		try {
-			const response = await fetch('/api/share/generate', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `Bearer ${pb.authStore.token}`
-				},
-				body: JSON.stringify({
-					view_id: newToken.view_id,
-					name: newToken.name || undefined,
-					expires_at: expiresAt || undefined,
-					max_uses: newToken.max_uses || 0
-				})
-			});
-
-			if (!response.ok) {
-				const data = await response.json();
-				throw new Error(data.error || 'Failed to create token');
-			}
-
-			const data = await response.json();
+			const data = await createShareLink(
+				{ viewId: newToken.view_id, name: newToken.name, expiresAt, maxUses: newToken.max_uses },
+				pb.authStore.token,
+				$t('admin.tokens.toast_create_failed')
+			);
 
 			// Store the raw token to show once
 			createdToken = {

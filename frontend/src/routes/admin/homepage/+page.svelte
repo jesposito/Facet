@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions } from '$lib/admin/drag';
+	import { DEFAULT_SECTION_ORDER, SECTION_DEFS, getItemLabel } from '$lib/admin/sections';
 	import { preventDefault } from 'svelte/legacy';
 
 	import { browser } from '$app/env';
@@ -117,38 +119,9 @@
 	}
 
 	// Import DnD safely - only in browser (for site navigation reordering)
-	let navDndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
-	let NAV_DND_TRIGGERS: any = $state({});
+	let navDndzone = $state.raw(inactiveZone);
 	let navDndLoaded = $state(false);
 	const navFlipDurationMs = 200;
-
-	// Section definitions for loading items - same as ViewSectionManager
-	const SECTION_DEFS: Record<string, { label: string; collection: string }> = {
-		experience: { label: 'Experience', collection: 'experience' },
-		projects: { label: 'Projects', collection: 'projects' },
-		education: { label: 'Education', collection: 'education' },
-		certifications: { label: 'Certifications', collection: 'certifications' },
-		awards: { label: 'Awards', collection: 'awards' },
-		skills: { label: 'Skills', collection: 'skills' },
-		posts: { label: 'Posts', collection: 'posts' },
-		talks: { label: 'Talks', collection: 'talks' },
-		testimonials: { label: 'Testimonials', collection: 'testimonials' },
-		contacts: { label: 'Contact Methods', collection: 'contact_methods' }
-	};
-
-	// Default section order
-	const DEFAULT_SECTION_ORDER = [
-		'experience',
-		'projects',
-		'education',
-		'certifications',
-		'awards',
-		'skills',
-		'posts',
-		'talks',
-		'testimonials',
-		'contacts'
-	];
 
 	// Homepage visibility settings
 	let settingsLoading = $state(true);
@@ -180,6 +153,15 @@
 		site_cta_enabled: boolean;
 		footer_cta_enabled: boolean;
 		site_nav_items: Array<{ viewId: string; enabled: boolean; label: string }>;
+	};
+	type HomepageSettings = Partial<NavSettings> & {
+		homepage_enabled?: boolean;
+		landing_page_message?: string;
+		hide_login_button?: boolean;
+		show_avatar?: boolean;
+		homepage_sections?: SavedSections;
+		homepage_custom_content?: typeof savedCustomContent;
+		homepage_section_order?: string[];
 	};
 	let navConfirmed: NavSettings | null = null; // last state the server accepted
 	let failedNav: NavSettings | null = $state.raw(null);
@@ -293,9 +275,8 @@
 	onMount(async () => {
 		// Load DnD library for site navigation reordering
 		if (browser) {
-			const { dndzone: dnd, TRIGGERS: trig } = await import('svelte-dnd-action');
+			const { dndzone: dnd } = await loadDragActions();
 			navDndzone = dnd;
-			NAV_DND_TRIGGERS = trig;
 			navDndLoaded = true;
 		}
 		await Promise.all([
@@ -338,9 +319,9 @@
 	async function loadSettings() {
 		settingsLoading = true;
 		try {
-			const data: any = await fetchSettingsJson('/api/site-settings', {
+			const data = (await fetchSettingsJson('/api/site-settings', {
 				signal: settingsReadAbort.signal
-			});
+			})) as HomepageSettings;
 			if (typeof data.site_nav_enabled === 'boolean') {
 				homepageEnabled = data.homepage_enabled !== false;
 				landingPageMessage = data.landing_page_message || '';
@@ -411,7 +392,8 @@
 		if (settingsReady) reconcileCustomContent();
 	}
 
-	function initializeSections(savedSections: Record<string, any>) {
+	type SavedSections = Record<string, Partial<(typeof sections)[string]>>;
+	function initializeSections(savedSections: SavedSections) {
 		// Start with all standard sections with default values
 		for (const key of DEFAULT_SECTION_ORDER) {
 			const defaultLayout = VALID_LAYOUTS[key]?.default || 'default';
@@ -429,18 +411,17 @@
 			if (config && typeof config === 'object') {
 				const defaultLayout = VALID_LAYOUTS[key]?.default || 'default';
 				sections[key] = {
-					enabled: (config as any).enabled !== false,
-					items: (config as any).items || [],
+					enabled: config.enabled !== false,
+					items: config.items || [],
 					expanded: false,
-					layout: (config as any).layout || defaultLayout,
-					width: (config as any).width || 'full',
+					layout: config.layout || defaultLayout,
+					width: config.width || 'full',
 					// Skills-specific settings
-					categoryOrder: (config as any).categoryOrder || undefined,
-					disabledCategories: (config as any).disabledCategories || undefined,
-					categoryDisplayModes: (config as any).categoryDisplayModes || undefined,
-					list: (config as any).list || undefined,
-					featuredId:
-						typeof (config as any).featuredId === 'string' ? (config as any).featuredId : undefined
+					categoryOrder: config.categoryOrder || undefined,
+					disabledCategories: config.disabledCategories || undefined,
+					categoryDisplayModes: config.categoryDisplayModes || undefined,
+					list: config.list || undefined,
+					featuredId: typeof config.featuredId === 'string' ? config.featuredId : undefined
 				};
 			}
 		}
@@ -466,7 +447,7 @@
 							visibility: (item.visibility as string) || 'private',
 							is_draft: (item.is_draft as boolean) || false,
 							data: item,
-							expand: (item as any).expand || {}
+							expand: item.expand || {}
 						}))
 					])
 				);
@@ -514,33 +495,6 @@
 		}
 	}
 
-	function getItemLabel(sectionKey: string, item: Record<string, unknown>): string {
-		switch (sectionKey) {
-			case 'experience':
-				return `${item.title} at ${item.company}`;
-			case 'projects':
-				return item.title as string;
-			case 'education':
-				return `${item.degree || 'Degree'} - ${item.institution}`;
-			case 'certifications':
-				return `${item.name} (${item.issuer || 'Unknown issuer'})`;
-			case 'awards':
-				return `${item.title}${item.issuer ? ` (${item.issuer})` : ''}`;
-			case 'skills':
-				return `${item.name}${item.category ? ` (${item.category})` : ''}`;
-			case 'posts':
-				return item.title as string;
-			case 'talks':
-				return `${item.title}${item.event ? ` @ ${item.event}` : ''}`;
-			case 'contacts':
-				return `${item.label || item.type} - ${item.value}`;
-			case 'testimonials':
-				return `${item.author_name}${item.author_company ? ` - ${item.author_company}` : ''}`;
-			default:
-				return (item.title as string) || (item.name as string) || (item.id as string);
-		}
-	}
-
 	// One PUT at a time. Each body is built when its turn comes, so the last write carries the newest state.
 	function putSiteSettings(buildBody: () => Record<string, unknown>) {
 		const send = async () => {
@@ -558,7 +512,8 @@
 					body: JSON.stringify(buildBody()),
 					signal: controller.signal
 				});
-				const result: any = await response.json().catch(() => null);
+				const result: (HomepageSettings & { error?: string; message?: string }) | null =
+					await response.json().catch(() => null);
 				if (
 					response.ok &&
 					(!result ||
@@ -587,7 +542,7 @@
 				hide_login_button: hideLoginButton,
 				show_avatar: showAvatar
 			}));
-			if (!ok) {
+			if (!ok || !result) {
 				toasts.add('error', result?.error || 'Failed to save settings');
 				return;
 			}

@@ -120,9 +120,9 @@ export function experienceProviderPage(value: unknown): string {
 
 /** Fail closed on old, malformed or future documents; keep the classic project available. */
 export function readExperience(value: unknown): ProjectExperience | null {
-	const object = (v: unknown): v is Record<string, any> =>
+	const object = (v: unknown): v is Record<string, unknown> =>
 		!!v && typeof v === 'object' && !Array.isArray(v);
-	const shape = (v: unknown, keys: string[]): v is Record<string, any> =>
+	const shape = (v: unknown, keys: string[]): v is Record<string, unknown> =>
 		object(v) && Object.keys(v).every((k) => keys.includes(k));
 	const str = (v: unknown, max = 500) =>
 		typeof v === 'string' && Array.from(v).length <= max && (max > 500 || !/[\r\n]/.test(v));
@@ -133,8 +133,10 @@ export function readExperience(value: unknown): ProjectExperience | null {
 		url(v.src) &&
 		str(v.alt) &&
 		(v.decorative === undefined || typeof v.decorative === 'boolean');
+	const oneOf = (value: unknown, choices: string[]) =>
+		typeof value === 'string' && choices.includes(value);
 	const tone = (v: unknown) => experienceTones.includes(v as ExperienceTone);
-	const list = (v: unknown, max: number): v is any[] => Array.isArray(v) && v.length <= max;
+	const list = (v: unknown, max: number): v is unknown[] => Array.isArray(v) && v.length <= max;
 	const ids = new Set<string>();
 	const id = (v: unknown) =>
 		typeof v === 'string' && /^[a-zA-Z][\w-]{0,63}$/.test(v) && !ids.has(v) && !!ids.add(v);
@@ -150,8 +152,8 @@ export function readExperience(value: unknown): ProjectExperience | null {
 		if (
 			value.design !== undefined &&
 			(!shape(value.design, ['preset', 'width']) ||
-				!['playful', 'technical', 'editorial'].includes(value.design.preset) ||
-				(value.design.width !== undefined && !['standard', 'wide'].includes(value.design.width)))
+				!oneOf(value.design.preset, ['playful', 'technical', 'editorial']) ||
+				(value.design.width !== undefined && !oneOf(value.design.width, ['standard', 'wide'])))
 		)
 			return null;
 		const h = value.hero;
@@ -160,7 +162,7 @@ export function readExperience(value: unknown): ProjectExperience | null {
 			!str(h.intro, 50_000) ||
 			(h.imageNote !== undefined && !str(h.imageNote, 200)) ||
 			!tone(h.tone) ||
-			!['left', 'right'].includes(h.imagePosition) ||
+			!oneOf(h.imagePosition, ['left', 'right']) ||
 			(h.image !== undefined && !img(h.image))
 		)
 			return null;
@@ -179,8 +181,8 @@ export function readExperience(value: unknown): ProjectExperience | null {
 				!str(s.title, 200) ||
 				!str(s.intro, 50_000) ||
 				!tone(s.tone) ||
-				!['stack', 'split'].includes(s.layout) ||
-				(s.headingLayout !== undefined && !['stack', 'split'].includes(s.headingLayout)) ||
+				!oneOf(s.layout, ['stack', 'split']) ||
+				(s.headingLayout !== undefined && !oneOf(s.headingLayout, ['stack', 'split'])) ||
 				!list(s.blocks, 20)
 			)
 				return null;
@@ -206,7 +208,7 @@ export function readExperience(value: unknown): ProjectExperience | null {
 						if (
 							!shape(b, ['id', 'type', 'title', 'lessons', 'presentation']) ||
 							(b.presentation !== undefined &&
-								!['stack', 'sidebar', 'spotlight'].includes(b.presentation)) ||
+								!oneOf(b.presentation, ['stack', 'sidebar', 'spotlight'])) ||
 							!str(b.title, 200) ||
 							!list(b.lessons, 30)
 						)
@@ -273,11 +275,12 @@ export function readExperience(value: unknown): ProjectExperience | null {
 								'credit',
 								'presentation'
 							]) ||
-							(b.presentation !== undefined && !['plain', 'paper'].includes(b.presentation)) ||
+							(b.presentation !== undefined && !oneOf(b.presentation, ['plain', 'paper'])) ||
 							!str(b.title, 200) ||
 							!str(b.template, 50_000) ||
 							!str(b.credit) ||
 							!list(b.fields, 12) ||
+							typeof b.pauseMs !== 'number' ||
 							!Number.isFinite(b.pauseMs) ||
 							b.pauseMs < 0 ||
 							b.pauseMs > 5000

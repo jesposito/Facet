@@ -35,7 +35,6 @@
 	// drag-select that releases on the backdrop doesn't fire a dismiss.
 	let pointerDownInsidePanel = $state(false);
 
-	let wasOpen = false;
 	$effect(() => {
 		if (!dialogEl) return;
 		const isOpen = controller.open;
@@ -52,7 +51,6 @@
 				triggerEl.focus();
 			}
 		}
-		wasOpen = isOpen;
 	});
 
 	// Browser fires `cancel` for Escape (and the native close button if any).

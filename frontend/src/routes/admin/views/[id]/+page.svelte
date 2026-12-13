@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { preventDefault, createBubbler, stopPropagation, self } from 'svelte/legacy';
+	import { DEFAULT_SECTION_ORDER, SECTION_DEFS, getItemLabel } from '$lib/admin/sections';
+	import { preventDefault } from 'svelte/legacy';
 
-	const bubble = createBubbler();
 	import { onMount, onDestroy, tick } from 'svelte';
 	import { page } from '$app/state';
 	import { goto, afterNavigate } from '$app/navigation';
@@ -13,11 +13,7 @@
 		type Profile,
 		type SectionWidth,
 		type ShareToken,
-		OVERRIDABLE_FIELDS,
 		VALID_LAYOUTS,
-		VALID_WIDTHS,
-		getValidWidthsForLayout,
-		isWidthValidForLayout,
 		type ItemSelection
 	} from '$lib/pocketbase';
 	import { confirmPrivateItems, normalizeItemSelection } from '$lib/facet-content';
@@ -27,17 +23,16 @@
 
 	import { ACCENT_COLORS, ACCENT_COLOR_LIST, type AccentColor } from '$lib/colors';
 	import { FONT_PACKS, FONT_PACK_LIST, type FontPack } from '$lib/fonts';
-	import { flip } from 'svelte/animate';
 	import ViewPreview from '$components/admin/ViewPreview.svelte';
 	import ViewOverrideEditor from '$components/admin/view-editor/ViewOverrideEditor.svelte';
 	import ViewResumeGenerator from '$components/admin/view-editor/ViewResumeGenerator.svelte';
 	import ViewBasicInfo from '$components/admin/view-editor/ViewBasicInfo.svelte';
 	import ViewSectionManager from '$components/admin/view-editor/ViewSectionManager.svelte';
-	import AdminTagBadge from '$components/admin/AdminTagBadge.svelte';
 	import { t } from 'svelte-i18n';
 	import { brandName } from '$lib/stores/plan';
 	import {
 		MAX_SHARE_LINK_USES,
+		createShareLink,
 		isValidMaxUses,
 		localExpiryToISO,
 		regenerateShareLink,
@@ -52,34 +47,6 @@
 		ResumeGenerationConfig,
 		ExportRecord
 	} from '$lib/view-editor/types';
-
-	// Default section definitions - used to initialize and provide labels
-	const SECTION_DEFS: Record<string, { label: string; collection: string }> = {
-		experience: { label: 'Experience', collection: 'experience' },
-		projects: { label: 'Projects', collection: 'projects' },
-		education: { label: 'Education', collection: 'education' },
-		certifications: { label: 'Certifications', collection: 'certifications' },
-		awards: { label: 'Awards', collection: 'awards' },
-		skills: { label: 'Skills', collection: 'skills' },
-		posts: { label: 'Posts', collection: 'posts' },
-		talks: { label: 'Talks', collection: 'talks' },
-		contacts: { label: 'Contact Methods', collection: 'contact_methods' },
-		testimonials: { label: 'Testimonials', collection: 'testimonials' }
-	};
-
-	// Default section order
-	const DEFAULT_SECTION_ORDER = [
-		'experience',
-		'projects',
-		'education',
-		'certifications',
-		'awards',
-		'skills',
-		'posts',
-		'talks',
-		'testimonials',
-		'contacts'
-	];
 
 	// Custom content items (each becomes its own section)
 	// Includes full data for preview rendering
@@ -97,29 +64,9 @@
 		media_urls?: string[];
 	}> = $state([]);
 
-	// Dynamic section definitions (includes custom content)
-	let allSectionDefs = $derived(() => {
-		const defs: Record<string, { label: string; collection: string; isCustom?: boolean }> = {
-			...SECTION_DEFS
-		};
-		for (const item of customContentItems) {
-			defs[`custom:${item.id}`] = {
-				label: item.title,
-				collection: 'custom_content',
-				isCustom: true
-			};
-		}
-		return defs;
-	});
-
 	// Helper to check if a section key is for custom content
 	function isCustomSection(sectionKey: string): boolean {
 		return sectionKey.startsWith('custom:');
-	}
-
-	// Helper to get custom content ID from section key
-	function getCustomContentId(sectionKey: string): string {
-		return sectionKey.replace('custom:', '');
 	}
 
 	const editorLoad = createListLoader('facet editor');
@@ -193,7 +140,6 @@
 
 	// Section order for drag-drop (array of section keys with unique ids for dndzone)
 	let sectionOrder: Array<{ id: string; key: string }> = $state([]);
-	const flipDurationMs = 200;
 
 	// Available items for each section (full data for override editing)
 	let sectionItems: Record<
@@ -311,8 +257,7 @@
 	}
 
 	function applyCatalog({ custom, lists }: Awaited<ReturnType<typeof readFacetCatalog>>) {
-		customContentItems = custom.map((item) => {
-			const record = item as any;
+		customContentItems = custom.map((record) => {
 			const collectionId = record.collectionId || 'custom_content';
 
 			// Build cover image URL if exists
@@ -353,7 +298,7 @@
 				visibility: key === 'contacts' ? 'public' : (item.visibility as string) || 'private',
 				is_draft: (item.is_draft as boolean) || false,
 				data: item,
-				expand: (item as any).expand || {}
+				expand: item.expand || {}
 			}));
 		}
 		updateSectionItems();
@@ -542,35 +487,23 @@
 
 		generatingToken = true;
 		try {
-			const response = await fetch('/api/share/generate', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `Bearer ${pb.authStore.token}`
-				},
-				body: JSON.stringify({
-					view_id: viewId,
-					name: newTokenName || undefined,
-					expires_at: expiresAt || undefined,
-					max_uses: newTokenMaxUses || 0
-				})
-			});
-
-			if (!response.ok) {
-				const data = await response.json();
-				throw new Error(data.error || 'Failed to create token');
-			}
-
-			const data = await response.json();
+			const data = await createShareLink(
+				{ viewId, name: newTokenName, expiresAt, maxUses: newTokenMaxUses },
+				pb.authStore.token,
+				$t('admin.tokens.toast_create_failed')
+			);
 
 			// Store the URL to show
 			createdTokenUrl = `${window.location.origin}/s/${data.token}`;
 
-			toasts.add('success', 'Share link created!');
+			toasts.add('success', $t('admin.view_editor.share_link.created_title'));
 			await loadViewTokens();
 			resetTokenForm();
 		} catch (err) {
-			toasts.add('error', err instanceof Error ? err.message : 'Failed to create share link');
+			toasts.add(
+				'error',
+				err instanceof Error ? err.message : $t('admin.tokens.toast_create_failed')
+			);
 		} finally {
 			generatingToken = false;
 		}
@@ -762,13 +695,13 @@
 		ctaText = view.cta_text || '';
 		ctaUrl = view.cta_url || '';
 		ctaButtonText = view.cta_button_text || '';
-		ctaEnabled = (view as any).cta_enabled !== false; // Default to true if not set
+		ctaEnabled = view.cta_enabled !== false; // Default to true if not set
 		isActive = view.is_active;
 		accentColor = (view.accent_color as AccentColor) || null;
 		fontPack = (view.font_pack as FontPack) || null;
-		heroLayout = (view as any).hero_layout || null;
-		heroSpacing = (view as any).hero_spacing || null;
-		heroBgColor = (view as any).hero_bg_color || '';
+		heroLayout = view.hero_layout || null;
+		heroSpacing = view.hero_spacing || null;
+		heroBgColor = view.hero_bg_color || '';
 		password = '';
 
 		if (heroBlobUrl) URL.revokeObjectURL(heroBlobUrl);
@@ -866,33 +799,6 @@
 		applySavedItemOrder();
 	}
 
-	function getItemLabel(sectionKey: string, item: Record<string, unknown>): string {
-		switch (sectionKey) {
-			case 'experience':
-				return `${item.title} at ${item.company}`;
-			case 'projects':
-				return item.title as string;
-			case 'education':
-				return `${item.degree || 'Degree'} - ${item.institution}`;
-			case 'certifications':
-				return `${item.name} (${item.issuer || 'Unknown issuer'})`;
-			case 'awards':
-				return `${item.title}${item.issuer ? ` (${item.issuer})` : ''}`;
-			case 'skills':
-				return `${item.name}${item.category ? ` (${item.category})` : ''}`;
-			case 'posts':
-				return item.title as string;
-			case 'talks':
-				return `${item.title}${item.event ? ` @ ${item.event}` : ''}`;
-			case 'contacts':
-				return `${item.label || item.type} - ${item.value}`;
-			case 'testimonials':
-				return `${item.author_name}${item.author_company ? ` - ${item.author_company}` : ''}`;
-			default:
-				return (item.title as string) || (item.name as string) || (item.id as string);
-		}
-	}
-
 	// Helper to trigger reactivity by creating a new object reference
 	function updateSections() {
 		sections = { ...sections };
@@ -901,14 +807,6 @@
 	// Helper to trigger reactivity for sectionItems
 	function updateSectionItems() {
 		sectionItems = { ...sectionItems };
-	}
-
-	function generateSlug(value: string): string {
-		return value
-			.toLowerCase()
-			.replace(/[^a-z0-9]+/g, '-')
-			.replace(/^-+|-+$/g, '')
-			.slice(0, 50);
 	}
 
 	// Builds every section in order, enabled or not, so order is preserved. Anything this editor
@@ -1444,7 +1342,8 @@
 										<div class="flex items-start justify-between gap-2">
 											<div class="flex-1 min-w-0">
 												<p class="text-sm font-medium text-green-800 dark:text-green-200 mb-2">
-													{@html icon('check')} Share link created!
+													{@html icon('check')}
+													{$t('admin.view_editor.share_link.created_title')}
 												</p>
 												<p class="text-xs text-green-700 dark:text-green-300 mb-2">
 													Copy this link now — for security, the full token won't be shown again.
@@ -2326,8 +2225,6 @@
 <!-- Generate Resume Modal -->
 {#if showGenerateModal}
 	<ViewResumeGenerator
-		{slug}
-		authToken={pb.authStore.token || ''}
 		{exports}
 		onGenerate={handleResumeGenerate}
 		onDeleteExport={deleteExport}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { icon } from '$lib/icons';
 	import AdminTagBadge from './AdminTagBadge.svelte';
-	import type { FilterStateStore } from '$lib/admin/filterState.svelte.ts';
+	import type { FilterStateStore, FilterState } from '$lib/admin/filterState.svelte.ts';
 
 	interface AdminTag {
 		id: string;
@@ -205,7 +205,10 @@
 							<select
 								id="visibility-filter"
 								value={filterStore.visibilityFilter}
-								onchange={(e) => filterStore.setVisibilityFilter(e.currentTarget.value as any)}
+								onchange={(e) =>
+									filterStore.setVisibilityFilter(
+										e.currentTarget.value as FilterState['visibilityFilter']
+									)}
 								class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg
 								       bg-white dark:bg-gray-800 text-gray-900 dark:text-white
 								       focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -229,7 +232,8 @@
 							<select
 								id="status-filter"
 								value={filterStore.draftFilter}
-								onchange={(e) => filterStore.setDraftFilter(e.currentTarget.value as any)}
+								onchange={(e) =>
+									filterStore.setDraftFilter(e.currentTarget.value as FilterState['draftFilter'])}
 								class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg
 								       bg-white dark:bg-gray-800 text-gray-900 dark:text-white
 								       focus:ring-2 focus:ring-primary-500 focus:border-primary-500"

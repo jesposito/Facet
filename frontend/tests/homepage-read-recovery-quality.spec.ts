@@ -74,7 +74,7 @@ test.describe('homepage required reads', () => {
 	const suffix = randomUUID().slice(0, 8);
 	const created: { collection: string; id: string }[] = [];
 	let token: string;
-	let profile: Record<string, any>;
+	let profile: { id: string; name: string; [key: string]: unknown };
 	let original: Record<string, unknown>;
 
 	async function readSettings(request: APIRequestContext) {
@@ -82,7 +82,9 @@ test.describe('homepage required reads', () => {
 			headers: { Authorization: token }
 		});
 		expect(response.ok(), await response.text()).toBe(true);
-		return (await response.json()) as Record<string, any>;
+		return (await response.json()) as Record<string, unknown> & {
+			homepage_sections: Record<string, { items?: string[]; featuredId?: string }>;
+		};
 	}
 
 	async function writeSettings(request: APIRequestContext, data: Record<string, unknown>) {
@@ -113,7 +115,7 @@ test.describe('homepage required reads', () => {
 			headers: { Authorization: token }
 		});
 		expect(response.ok(), await response.text()).toBe(true);
-		return (await response.json()) as { totalItems: number; items: Record<string, any>[] };
+		return (await response.json()) as { totalItems: number; items: (typeof profile)[] };
 	}
 
 	// A public block, a private block and a private project pick, all saved on the homepage.

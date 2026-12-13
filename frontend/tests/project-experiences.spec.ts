@@ -129,7 +129,7 @@ test('reader rejects unsafe, malformed and future documents', () => {
 	unsafe.hero.action!.href = 'javascript:alert(1)';
 	expect(readExperience(unsafe)).toBeNull();
 	const missing = structuredClone(fixture);
-	delete (missing.hero as any).intro;
+	delete (missing.hero as Partial<typeof missing.hero>).intro;
 	expect(readExperience(missing)).toBeNull();
 });
 
@@ -250,7 +250,9 @@ test.describe('native project experiences', () => {
 		await expect(page.locator('.experience-story-output img')).toHaveCount(0);
 		await page.getByRole('button', { name: 'Reset', exact: true }).click();
 		await expect(character).toHaveValue('Sylvester');
-		expect(await page.evaluate(() => (window as any).experienceXSS)).toBeUndefined();
+		expect(
+			await page.evaluate(() => (window as Window & { experienceXSS?: boolean }).experienceXSS)
+		).toBeUndefined();
 		for (const dark of [false, true])
 			for (const width of [1440, 768, 390]) {
 				await page.setViewportSize({ width, height: 900 });
