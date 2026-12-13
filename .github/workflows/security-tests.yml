@@ -32,6 +32,11 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
+      - name: Check Go formatting
+        run: |
+          git ls-files -z 'backend/*.go' 'docker/caddy/*.go' ':!backend/third_party/**' ':!docker/caddy/third_party/**' | xargs -0 gofmt -l > "$RUNNER_TEMP/gofmt.txt"
+          cat "$RUNNER_TEMP/gofmt.txt"
+          test ! -s "$RUNNER_TEMP/gofmt.txt"
       # go-fitz links its bundled MuPDF archive; no distro MuPDF install is needed.
       - name: Backend regression tests
         working-directory: backend
@@ -65,7 +70,6 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
-      # go-fitz links its bundled MuPDF archive; no distro MuPDF install is needed.
       - run: npm ci
         working-directory: frontend
       - name: Dependency audit and local mitigation regression tests
