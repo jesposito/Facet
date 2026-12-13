@@ -39,12 +39,12 @@ jobs:
     if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    
+
     permissions:
       contents: write
       actions: write
       statuses: write
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -97,13 +97,13 @@ jobs:
         run: |
           LATEST="${{ steps.get_tag.outputs.latest }}"
           BUMP="${{ steps.bump_type.outputs.bump }}"
-          
+
           # Remove 'v' prefix and split into parts
           VERSION=${LATEST#v}
           MAJOR=$(echo $VERSION | cut -d. -f1)
           MINOR=$(echo $VERSION | cut -d. -f2)
           PATCH=$(echo $VERSION | cut -d. -f3)
-          
+
           case $BUMP in
             major)
               MAJOR=$((MAJOR + 1))
@@ -118,7 +118,7 @@ jobs:
               PATCH=$((PATCH + 1))
               ;;
           esac
-          
+
           NEW_TAG="v${MAJOR}.${MINOR}.${PATCH}"
           echo "new_tag=$NEW_TAG" >> $GITHUB_OUTPUT
           echo "New version: $NEW_TAG"

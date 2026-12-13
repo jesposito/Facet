@@ -269,8 +269,8 @@ func testCaddyfile(t *testing.T, port, upstream, accessLog, defaultLog string) [
 	}
 	config := string(raw)
 	for _, swap := range [][2]string{
-		{"    servers {", "    admin off\n    persist_config off\n    servers {"},
-		{"import token_safe_log_format json", "output file " + defaultLog + "\n        import token_safe_log_format json"},
+		{"servers {", "admin off\n\tpersist_config off\n\tservers {"},
+		{"import token_safe_log_format json", "output file " + defaultLog + "\n\t\timport token_safe_log_format json"},
 		{"output stdout", "output file " + accessLog},
 		{"localhost:8090", upstream},
 		{"localhost:3000", upstream},

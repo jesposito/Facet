@@ -1,5 +1,5 @@
 # Facet Docker Image Build & Publish
-# 
+#
 # Builds and publishes multi-architecture Docker images to GitHub Container Registry.
 # Uses native ARM runners for faster arm64 builds (no QEMU emulation).
 #
@@ -72,7 +72,7 @@ jobs:
             suffix: arm64
 
     runs-on: ${{ matrix.runner }}
-    
+
     permissions:
       contents: read
       packages: write
@@ -245,7 +245,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request' || inputs.tag != ''
     needs: build
-    
+
     permissions:
       contents: read
       packages: write

@@ -190,7 +190,7 @@ func rawSubscriberTimestamps(t *testing.T, app core.App, id string) (created, up
 
 func setRawSubscriberTimestamp(t *testing.T, app core.App, id, field, value string) {
 	t.Helper()
-	if _, err := app.DB().NewQuery("UPDATE subscribers SET "+field+" = {:value} WHERE id = {:id}").
+	if _, err := app.DB().NewQuery("UPDATE subscribers SET " + field + " = {:value} WHERE id = {:id}").
 		Bind(map[string]any{"value": value, "id": id}).Execute(); err != nil {
 		t.Fatal(err)
 	}
