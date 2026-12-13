@@ -178,7 +178,7 @@
 		if (!data.sections) return [];
 		return Object.entries(data.sections)
 			.filter(([key]) => key.startsWith('custom:'))
-			.map(([key, items]) => {
+			.map(([, items]) => {
 				const item = (items as Array<{ id: string; title: string }>)?.[0];
 				if (item) {
 					return { id: item.id, title: item.title };

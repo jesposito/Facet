@@ -10,10 +10,36 @@
 	// ---------- Resume upload + review state ----------
 	let resumeFile: File | null = $state(null);
 	let resumeUploading = $state(false);
-	let resumeError: { message: string; action: string; technical: string } | string = $state('');
+	type ResumeError = { message: string; action: string; technical: string } | string;
+	let resumeError: ResumeError = $state('');
 	let dragActive = $state(false);
 	let rawTextFallback = $state('');
-	let parsedResume: any = $state(null);
+	type ResumeItem = Partial<
+		Record<
+			| 'title'
+			| 'name'
+			| 'issuer'
+			| 'degree'
+			| 'field'
+			| 'institution'
+			| 'company'
+			| 'event'
+			| 'start_date'
+			| 'end_date'
+			| 'location'
+			| 'category'
+			| 'proficiency'
+			| 'issue_date'
+			| 'awarded_at'
+			| 'date',
+			string
+		>
+	> & { tech_stack?: string[] };
+	type ParsedResume = Partial<Record<Section, ResumeItem[]>> & {
+		profile?: unknown;
+		metadata?: { confidence?: string | number; warnings?: string[] };
+	};
+	let parsedResume = $state<ParsedResume | null>(null);
 	let parsedFilename = $state('');
 	let showTechnicalDetails = $state(false);
 	let importVisibility: 'private' | 'unlisted' | 'public' = $state('private');
@@ -143,7 +169,13 @@
 				body: formData
 			});
 
-			let data: any;
+			let data: {
+				status?: string;
+				filename?: string;
+				raw_text?: string;
+				error?: ResumeError;
+				parsed?: ParsedResume;
+			};
 			try {
 				const responseText = await response.text();
 				data = responseText ? JSON.parse(responseText) : {};
@@ -157,11 +189,7 @@
 			}
 
 			if (!response.ok) {
-				if (data.error && typeof data.error === 'object' && data.error.message) {
-					resumeError = data.error;
-				} else {
-					resumeError = data.error || $t('admin.import.error_ai_failed');
-				}
+				resumeError = data.error || $t('admin.import.error_ai_failed');
 				return;
 			}
 
@@ -173,7 +201,7 @@
 				return;
 			}
 
-			parsedResume = data.parsed;
+			parsedResume = data.parsed ?? null;
 			parsedFilename = data.filename || resumeFile.name;
 			initializeSelection(parsedResume);
 		} catch (err) {
@@ -187,7 +215,7 @@
 		}
 	}
 
-	function initializeSelection(parsed: any) {
+	function initializeSelection(parsed: ParsedResume | null) {
 		const next: Record<string, boolean[]> = {};
 		const open: Record<string, boolean> = {};
 		for (const section of SECTIONS) {
@@ -257,10 +285,13 @@
 		importing = true;
 		try {
 			// Build trimmed parsed payload containing only the items the user kept.
-			const trimmed: any = { profile: parsedResume.profile, metadata: parsedResume.metadata };
+			const trimmed: ParsedResume = {
+				profile: parsedResume.profile,
+				metadata: parsedResume.metadata
+			};
 			for (const section of SECTIONS) {
 				const items = Array.isArray(parsedResume[section]) ? parsedResume[section] : [];
-				trimmed[section] = items.filter((_: any, i: number) => selected[section]?.[i]);
+				trimmed[section] = items.filter((_, i) => selected[section]?.[i]);
 			}
 
 			const response = await fetch('/api/resume/import', {
@@ -286,8 +317,8 @@
 				return;
 			}
 
-			const created = Object.values(data.counts || {}).reduce(
-				(a: number, b: any) => a + (typeof b === 'number' ? b : 0),
+			const created = Object.values(data.counts || {}).reduce<number>(
+				(a, b) => a + (typeof b === 'number' ? b : 0),
 				0
 			);
 			importResult = { created, deduplicated: data.deduplicated || 0 };
@@ -304,7 +335,7 @@
 		}
 	}
 
-	function itemLabel(section: Section, item: any): string {
+	function itemLabel(section: Section, item: ResumeItem): string {
 		switch (section) {
 			case 'experience':
 				return `${item.title || ''} @ ${item.company || ''}`.trim();
@@ -325,7 +356,7 @@
 		}
 	}
 
-	function itemDetail(section: Section, item: any): string {
+	function itemDetail(section: Section, item: ResumeItem): string {
 		switch (section) {
 			case 'experience':
 				return `${item.start_date || '?'} → ${item.end_date || 'present'}${item.location ? ' · ' + item.location : ''}`;
@@ -914,7 +945,7 @@
 
 		<!-- Progress steps -->
 		<div class="flex items-center mb-6">
-			{#each ['Repository', 'Preview', 'Enrich', 'Review'] as label, i}
+			{#each [0, 1, 2, 3] as i}
 				<div class="flex items-center">
 					<div
 						class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium

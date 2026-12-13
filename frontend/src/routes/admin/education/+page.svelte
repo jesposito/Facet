@@ -64,7 +64,9 @@
 			() => []
 		)
 	);
-	const autosave = createAutosave('admin-education', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-education', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -83,7 +85,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		institution = data.institution || '';
 		degree = data.degree || '';
 		field = data.field || '';
@@ -312,7 +314,7 @@
 		}
 
 		try {
-			await await collection('education').delete(edu.id);
+			await collection('education').delete(edu.id);
 			toasts.add('success', 'Education deleted');
 			await loadEducations();
 		} catch (err) {
@@ -323,7 +325,7 @@
 
 	const togglePublish = listLoad.exclusive(async (edu: Education) => {
 		try {
-			await await collection('education').update(edu.id, {
+			await collection('education').update(edu.id, {
 				is_draft: !edu.is_draft
 			});
 			toasts.add('success', edu.is_draft ? 'Education published' : 'Education unpublished');

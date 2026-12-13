@@ -19,8 +19,8 @@
 		isValidHexColor
 	} from '$lib/colors';
 	import { DEFAULT_FONT_PACK, getFontPack } from '$lib/fonts';
-	import { initI18n, setLocale, waitLocale } from '$lib/i18n';
-	import { isLoading as i18nLoading, t } from 'svelte-i18n';
+	import { initI18n, waitLocale } from '$lib/i18n';
+	import { t } from 'svelte-i18n';
 	import { initPlan, initPlanFromSSR, type PlanConfig } from '$lib/stores/plan';
 	import { siteNavStore } from '$lib/stores/siteNav';
 	import { setSiteFeatures, siteFeatures } from '$lib/stores/features';
@@ -381,24 +381,6 @@
 		} catch (err) {
 			// Silently fail - use default colors
 			console.debug('Using default accent color');
-		}
-	}
-
-	function maybeDeriveAccentFromCustomCSS(css: string) {
-		// If user only set --color-primary-500, mirror it across the palette for convenience
-		const primary500 = css.match(/--color-primary-500\s*:\s*([^;]+);?/i);
-		if (!primary500) return;
-
-		// If they already set other palette tokens, don't override
-		const hasOtherTokens = /--color-primary-(50|100|200|300|400|600|700|800|900|950)\s*:/i.test(
-			css
-		);
-		if (hasOtherTokens) return;
-
-		const color = primary500[1].trim();
-		if (color) {
-			customPaletteLocked = true;
-			applyFlatAccent(color);
 		}
 	}
 

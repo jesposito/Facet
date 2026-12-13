@@ -430,7 +430,7 @@ function createSiteSettingsStore() {
 				// Keep the defaults when public site settings cannot be loaded.
 			}
 		},
-		updateSetting: (key: keyof SiteSettings, value: any) => {
+		updateSetting: <K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) => {
 			update((settings) => ({
 				...settings,
 				[key]: value

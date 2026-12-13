@@ -2,7 +2,7 @@
 	import { run, preventDefault } from 'svelte/legacy';
 
 	import { pb } from '$lib/pocketbase';
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount } from 'svelte';
 	import { t } from 'svelte-i18n';
 
 	interface Props {
@@ -84,8 +84,8 @@
 
 			// Success! Call the callback
 			onPasswordChanged();
-		} catch (err: any) {
-			error = err.message || 'Failed to change password';
+		} catch (err) {
+			error = (err instanceof Error && err.message) || 'Failed to change password';
 			loading = false;
 		}
 	}

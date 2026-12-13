@@ -145,3 +145,6 @@ __pycache__/
 
 # Created from installed font licences by the frontend build.
 frontend/static/fonts/THIRD-PARTY-NOTICES.txt
+
+# Local Empirica calibration
+.breadcrumbs.yaml

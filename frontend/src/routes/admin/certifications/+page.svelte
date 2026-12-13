@@ -55,7 +55,9 @@
 	let selectMode = $state(false);
 	let selectedIds: Set<string> = $state(new Set());
 
-	const autosave = createAutosave('admin-certifications', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-certifications', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -91,7 +93,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		name = data.name || '';
 		issuer = data.issuer || '';
 		issueDate = data.issueDate || '';
@@ -228,10 +230,10 @@
 			};
 
 			if (editingCert) {
-				await await collection('certifications').update(editingCert.id, data);
+				await collection('certifications').update(editingCert.id, data);
 				toasts.add('success', 'Certification updated successfully');
 			} else {
-				await await collection('certifications').create(data);
+				await collection('certifications').create(data);
 				toasts.add('success', 'Certification created successfully');
 			}
 
@@ -257,7 +259,7 @@
 		}
 
 		try {
-			await await collection('certifications').delete(cert.id);
+			await collection('certifications').delete(cert.id);
 			toasts.add('success', 'Certification deleted');
 			await loadCertifications();
 		} catch (err) {
@@ -268,7 +270,7 @@
 
 	const togglePublish = listLoad.exclusive(async (cert: Certification) => {
 		try {
-			await await collection('certifications').update(cert.id, {
+			await collection('certifications').update(cert.id, {
 				is_draft: !cert.is_draft
 			});
 			toasts.add(

@@ -101,8 +101,8 @@
 			}
 
 			onVerified();
-		} catch (err: any) {
-			error = err.message || $t('admin.two_factor.error_invalid');
+		} catch (err) {
+			error = (err instanceof Error && err.message) || $t('admin.two_factor.error_invalid');
 			loading = false;
 		}
 	}

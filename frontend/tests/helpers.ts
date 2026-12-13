@@ -10,7 +10,8 @@ const expectedOrigin = new URL(uiBaseURL).origin;
 const expectedAPIOrigin = new URL(apiBaseURL).origin;
 
 let cachedAdminAuth:
-	{ context: string; promise: Promise<{ token: string; record: any }> } | undefined;
+	| { context: string; promise: Promise<{ token: string; record: { id: string; email: string } }> }
+	| undefined;
 
 async function authenticateAdmin(request: APIRequestContext) {
 	const fixturePath = process.env.FACET_OWNER_AUTH_FILE;
@@ -83,7 +84,7 @@ export async function fetchFirstView(request: APIRequestContext, token: string) 
 	}
 
 	const body = await res.json();
-	const items = (body?.items ?? []) as Array<Record<string, any>>;
+	const items = (body?.items ?? []) as Array<Record<string, unknown>>;
 	return items.length ? items[0] : null;
 }
 

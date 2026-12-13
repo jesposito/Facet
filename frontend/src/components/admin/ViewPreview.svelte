@@ -13,17 +13,8 @@
 	 * - Scaled-down for side-by-side editing
 	 * - Desktop/Mobile preview mode toggle (Phase 6.2.2)
 	 */
-	import type {
-		Profile,
-		Experience,
-		Project,
-		Education,
-		Certification,
-		Skill,
-		Post,
-		Talk,
-		ItemConfig
-	} from '$lib/pocketbase';
+	import type { ComponentProps } from 'svelte';
+	import type { Profile, ItemConfig } from '$lib/pocketbase';
 	import type { ItemSelection } from '$lib/pocketbase';
 	import { resolveSectionItems } from '$lib/facet-content';
 	import ProfileHero from '$components/public/ProfileHero.svelte';
@@ -133,26 +124,11 @@
 		customContentItems = []
 	}: Props = $props();
 
-	function computeAllSections(
-		sectionsConfig: typeof sections,
-		items: typeof sectionItems
-	): Record<
-		string,
-		{
-			data: any[];
-			layout: string;
-			width: string;
-			widthClass: string;
-			visible: boolean;
-			categoryOrder?: string[];
-			disabledCategories?: string[];
-			categoryDisplayModes?: Record<string, string>;
-		}
-	> {
+	function computeAllSections(sectionsConfig: typeof sections, items: typeof sectionItems) {
 		const result: Record<
 			string,
 			{
-				data: any[];
+				data: unknown[];
 				layout: string;
 				width: string;
 				widthClass: string;
@@ -351,28 +327,43 @@
 						{@const computed = computedSections[sectionKey]}
 						{#if sectionKey === 'experience' && computed?.visible}
 							<div class={computed.widthClass}>
-								<ExperienceSection items={computed.data} layout={computed.layout} />
+								<ExperienceSection
+									items={computed.data as ComponentProps<typeof ExperienceSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'projects' && computed?.visible}
 							<div class={computed.widthClass}>
-								<ProjectsSection items={computed.data} layout={computed.layout} />
+								<ProjectsSection
+									items={computed.data as ComponentProps<typeof ProjectsSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'education' && computed?.visible}
 							<div class={computed.widthClass}>
-								<EducationSection items={computed.data} layout={computed.layout} />
+								<EducationSection
+									items={computed.data as ComponentProps<typeof EducationSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'certifications' && computed?.visible}
 							<div class={computed.widthClass}>
-								<CertificationsSection items={computed.data} layout={computed.layout} />
+								<CertificationsSection
+									items={computed.data as ComponentProps<typeof CertificationsSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'awards' && computed?.visible}
 							<div class={computed.widthClass}>
-								<AwardsSection items={computed.data} layout={computed.layout} />
+								<AwardsSection
+									items={computed.data as ComponentProps<typeof AwardsSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'skills' && computed?.visible}
 							<div class={computed.widthClass}>
 								<SkillsSection
-									items={computed.data}
+									items={computed.data as ComponentProps<typeof SkillsSection>['items']}
 									layout={computed.layout}
 									categoryOrder={computed.categoryOrder}
 									disabledCategories={computed.disabledCategories}
@@ -381,16 +372,22 @@
 							</div>
 						{:else if sectionKey === 'posts' && computed?.visible}
 							<div class={computed.widthClass}>
-								<PostsSection items={computed.data} layout={computed.layout} />
+								<PostsSection
+									items={computed.data as ComponentProps<typeof PostsSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'talks' && computed?.visible}
 							<div class={computed.widthClass}>
-								<TalksSection items={computed.data} layout={computed.layout} />
+								<TalksSection
+									items={computed.data as ComponentProps<typeof TalksSection>['items']}
+									layout={computed.layout}
+								/>
 							</div>
 						{:else if sectionKey === 'testimonials' && computed?.visible}
 							<div class={computed.widthClass}>
 								<TestimonialsSection
-									items={computed.data}
+									items={computed.data as ComponentProps<typeof TestimonialsSection>['items']}
 									layout={testimonialLayout(computed.layout)}
 									featuredId={sections.testimonials?.featuredId}
 								/>
@@ -398,7 +395,7 @@
 						{:else if sectionKey === 'contacts' && computed?.visible}
 							<div class={computed.widthClass}>
 								<ContactMethodsList
-									contacts={computed.data}
+									contacts={computed.data as ComponentProps<typeof ContactMethodsList>['contacts']}
 									{viewId}
 									layout={contactLayout(computed.layout)}
 								/>

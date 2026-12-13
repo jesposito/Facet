@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ClientResponseError } from 'pocketbase';
 	import { preventDefault } from 'svelte/legacy';
 	import { onMount } from 'svelte';
 	import { pb } from '$lib/pocketbase';
@@ -86,9 +87,10 @@
 
 			closeForm();
 			await loadTags();
-		} catch (err: any) {
+		} catch (err) {
 			console.error('Failed to save tag:', err);
-			const message = err?.response?.data?.name?.message || $t('admin.tags_page.save_failed');
+			const response = err instanceof ClientResponseError ? err.response : undefined;
+			const message = response?.data?.name?.message || $t('admin.tags_page.save_failed');
 			toasts.add('error', message);
 		} finally {
 			saving = false;

@@ -85,8 +85,10 @@
 			passwordForm.newPassword = '';
 			passwordForm.confirmPassword = '';
 			toasts.add('success', $t('admin.settings_page.account.password_changed'));
-		} catch (err: any) {
-			passwordForm.error = err.message || $t('admin.settings_page.account.change_password_button');
+		} catch (err) {
+			passwordForm.error =
+				(err instanceof Error && err.message) ||
+				$t('admin.settings_page.account.change_password_button');
 			toasts.add('error', $t('admin.settings_page.account.change_password_button'));
 		} finally {
 			passwordForm.loading = false;
@@ -124,8 +126,8 @@
 			} catch {
 				totpQrDataUrl = '';
 			}
-		} catch (err: any) {
-			totpSetupError = err.message || 'Failed to begin setup';
+		} catch (err) {
+			totpSetupError = (err instanceof Error && err.message) || 'Failed to begin setup';
 			toasts.add('error', totpSetupError);
 		} finally {
 			totpLoading = false;
@@ -152,8 +154,8 @@
 			totpSetupCode = '';
 			totpQrDataUrl = '';
 			toasts.add('success', $t('admin.settings_page.two_factor.enabled_toast'));
-		} catch (err: any) {
-			totpSetupError = err.message || 'Invalid code';
+		} catch (err) {
+			totpSetupError = (err instanceof Error && err.message) || 'Invalid code';
 		} finally {
 			totpLoading = false;
 		}
@@ -177,8 +179,8 @@
 			totpDisableCode = '';
 			showDisable2FA = false;
 			toasts.add('success', $t('admin.settings_page.two_factor.disabled_toast'));
-		} catch (err: any) {
-			totpDisableError = err.message || 'Invalid code';
+		} catch (err) {
+			totpDisableError = (err instanceof Error && err.message) || 'Invalid code';
 		} finally {
 			totpLoading = false;
 		}
@@ -202,8 +204,8 @@
 			totpRegenerateCode = '';
 			showRegenerateCodes = false;
 			toasts.add('success', $t('admin.settings_page.two_factor.codes_regenerated_toast'));
-		} catch (err: any) {
-			totpRegenerateError = err.message || 'Invalid code';
+		} catch (err) {
+			totpRegenerateError = (err instanceof Error && err.message) || 'Invalid code';
 		} finally {
 			totpLoading = false;
 		}

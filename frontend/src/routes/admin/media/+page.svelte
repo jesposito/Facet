@@ -1,4 +1,16 @@
 <script lang="ts">
+	import {
+		type MediaUsageItem,
+		type MediaItem,
+		getProviderIcon,
+		getThumbnailUrl,
+		hasThumbnail,
+		isVideo,
+		isEditable,
+		isReplaceable,
+		type MediaStats,
+		isSelectableForBulk
+	} from '$lib/admin/media';
 	import { onMount } from 'svelte';
 	import { toasts, confirm } from '$lib/stores';
 	import { icon } from '$lib/icons';
@@ -17,117 +29,9 @@
 	import { brandName } from '$lib/stores/plan';
 	import { focusAfterRemove } from '$lib/a11y/focusAfterRemove';
 	import {
-		MEDIA_UPLOAD_LIMIT_BYTES,
 		isOversizedMediaUpload,
 		oversizedMediaUploadMessageKey
 	} from '$lib/media-upload-guidance';
-
-	type MediaUsageItem = {
-		collection: string;
-		record_id: string;
-		title: string;
-		slug?: string;
-	};
-
-	type MediaTag = {
-		id: string;
-		name: string;
-		color?: string;
-	};
-
-	type MediaItem = {
-		collection: string;
-		collection_id: string;
-		record_id: string;
-		field: string;
-		filename: string;
-		url: string;
-		size: number;
-		mime: string;
-		width?: number;
-		height?: number;
-		uploaded_at: string;
-		relative_path?: string;
-		orphan?: boolean;
-		display_name?: string;
-		alt_text?: string;
-		description?: string;
-		record_label?: string;
-		thumbnail_url?: string;
-		collection_key?: string;
-		external?: boolean;
-		provider?: string;
-		embed_url?: string;
-		usage_count?: number;
-		used_by?: MediaUsageItem[];
-		tags?: MediaTag[];
-	};
-
-	// Get provider icon name for external media
-	function getProviderIcon(item: MediaItem): string {
-		if (!item.external) {
-			if (item.mime?.startsWith('image/')) return 'image';
-			if (item.mime?.startsWith('video/')) return 'video';
-			if (item.mime?.startsWith('audio/')) return 'music';
-			return 'file';
-		}
-		const provider = (item.provider || '').toLowerCase();
-		if (provider === 'youtube') return 'youtube';
-		if (provider === 'vimeo') return 'vimeo';
-		if (provider === 'spotify') return 'spotify';
-		if (provider === 'soundcloud') return 'soundcloud';
-		if (provider === 'loom') return 'loom';
-		if (provider === 'codepen') return 'codepen';
-		if (provider === 'figma') return 'figma';
-		if (item.mime?.startsWith('video/')) return 'video';
-		if (item.mime?.startsWith('audio/')) return 'music';
-		if (item.mime?.startsWith('image/')) return 'image';
-		return 'globe';
-	}
-
-	// Check if item has a displayable thumbnail
-	function hasThumbnail(item: MediaItem): boolean {
-		if (item.thumbnail_url) return true;
-		if (item.mime?.startsWith('image/') && item.url) return true;
-		return false;
-	}
-
-	// Get thumbnail URL for an item
-	function getThumbnailUrl(item: MediaItem): string {
-		if (item.thumbnail_url) return item.thumbnail_url;
-		if (item.mime?.startsWith('image/') && item.url) return item.url;
-		return '';
-	}
-
-	// Check if item is a video type
-	function isVideo(item: MediaItem): boolean {
-		if (item.mime?.startsWith('video/')) return true;
-		const provider = (item.provider || '').toLowerCase();
-		return ['youtube', 'vimeo', 'loom'].includes(provider);
-	}
-
-	// Check if item supports editing (all non-orphan media can have display names)
-	function isEditable(item: MediaItem): boolean {
-		return !item.orphan;
-	}
-
-	// Check if item supports in-place replacement. Only uploads-collection library
-	// files have a stable library URL that content records reference, so only those
-	// can be replaced-and-repointed everywhere they are used in one step.
-	function isReplaceable(item: MediaItem): boolean {
-		return !item.orphan && !item.external && item.collection === 'uploads';
-	}
-
-	type MediaStats = {
-		referencedFiles: number;
-		referencedSize: number;
-		orphanFiles: number;
-		orphanSize: number;
-		totalFiles: number;
-		totalSize: number;
-		storageFiles: number;
-		storageSize: number;
-	};
 
 	let items: MediaItem[] = $state([]);
 	let loading = $state(true);
@@ -202,8 +106,6 @@
 		() => newExternal.urlTouched && newExternal.url.trim() !== '' && externalProvider === null
 	);
 	let externalAutoThumbnail = $derived.by(() => getExternalMediaThumbnail(newExternal.url));
-	let uploadFile: File | null = $state(null);
-	let uploadTitle = $state('');
 	let uploading = $state(false);
 	let uploadProgress = $state({ current: 0, total: 0 });
 
@@ -731,11 +633,6 @@
 		selectedItems = [];
 	}
 
-	// Check if an item is selectable for bulk operations (any non-orphan item with a record_id)
-	function isSelectableForBulk(item: MediaItem): boolean {
-		return !item.orphan && !!item.record_id;
-	}
-
 	// Toggle selection for bulk operations
 	function toggleBulkSelection(item: MediaItem) {
 		if (!isSelectableForBulk(item)) return;
@@ -877,7 +774,6 @@
 
 		// Check if any items are in use
 		const inUseItems = itemsToDelete.filter((item) => (item.usage_count ?? 0) > 0);
-		const notInUseItems = itemsToDelete.filter((item) => (item.usage_count ?? 0) === 0);
 
 		// Build confirmation message
 		let message = $t('admin.media.confirm_bulk_delete_items', {
@@ -1073,64 +969,6 @@
 		}
 	}
 
-	async function uploadMedia() {
-		if (!uploadFile) {
-			toasts.add('error', $t('admin.media.toast_choose_file'));
-			return;
-		}
-		if (isOversizedMediaUpload(uploadFile)) {
-			const message = $t(oversizedMediaUploadMessageKey(uploadFile), {
-				values: { name: uploadFile.name, limit: '20MB' }
-			});
-			toasts.add('error', message);
-			error = message;
-			return;
-		}
-		uploading = true;
-		error = '';
-		try {
-			const form = new FormData();
-			form.append('file', uploadFile);
-			if (uploadTitle.trim()) {
-				form.append('title', uploadTitle.trim());
-			}
-			const mime = uploadFile.type || '';
-			if (mime) {
-				form.append('mime', mime);
-			}
-			const res = await fetch('/api/collections/uploads/records', {
-				method: 'POST',
-				headers: pb.authStore.isValid ? { Authorization: `Bearer ${pb.authStore.token}` } : {},
-				body: form
-			});
-			if (!res.ok) {
-				const body = await res.json().catch(() => ({}));
-				throw new Error(body.message || 'Failed to upload file');
-			}
-			toasts.add('success', $t('admin.media.toast_upload_success'));
-			uploadFile = null;
-			uploadTitle = '';
-			await loadMedia();
-		} catch (err) {
-			console.error(err);
-			toasts.add(
-				'error',
-				err instanceof Error ? err.message : $t('admin.media.toast_upload_failed')
-			);
-			error = $t('admin.media.toast_upload_failed');
-		} finally {
-			uploading = false;
-		}
-	}
-
-	function handleFileChange(event: Event) {
-		const target = event.currentTarget as HTMLInputElement;
-		uploadFile = target.files?.[0] ?? null;
-		if (uploadFile && !uploadTitle) {
-			uploadTitle = uploadFile.name;
-		}
-	}
-
 	function resetAndLoad() {
 		page = 1;
 		loadMedia();
@@ -1189,7 +1027,7 @@
 			// Mark file as uploading
 			fileProgresses[i] = { ...fileProgresses[i], status: 'uploading' };
 
-			if (file.size > MEDIA_UPLOAD_LIMIT_BYTES) {
+			if (isOversizedMediaUpload(file)) {
 				failCount++;
 				fileProgresses[i] = { ...fileProgresses[i], status: 'error' };
 				toasts.add(

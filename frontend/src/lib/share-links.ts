@@ -47,6 +47,35 @@ export function isValidMaxUses(value: number | null | undefined): boolean {
 	return Number.isInteger(uses) && uses >= 0 && uses <= MAX_SHARE_LINK_USES;
 }
 
+interface ShareLinkRequest {
+	viewId: string;
+	name: string;
+	expiresAt: string;
+	maxUses: number | null | undefined;
+}
+
+export async function createShareLink(
+	{ viewId, name, expiresAt, maxUses }: ShareLinkRequest,
+	authToken: string,
+	fallbackError: string
+): Promise<{ token: string }> {
+	const response = await fetch('/api/share/generate', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+		body: JSON.stringify({
+			view_id: viewId,
+			name: name || undefined,
+			expires_at: expiresAt || undefined,
+			max_uses: maxUses || 0
+		})
+	});
+	const data = await response.json().catch(() => null);
+	if (!response.ok || typeof data?.token !== 'string' || !data.token) {
+		throw new Error(data?.error || fallbackError);
+	}
+	return { token: data.token };
+}
+
 /**
  * Replaces a share link in one server-side step. The raw token in the result
  * is the only copy, so callers show it once and keep it out of storage.

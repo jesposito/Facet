@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions } from '$lib/admin/drag';
 	import { preventDefault } from 'svelte/legacy';
 
 	import { onMount, tick } from 'svelte';
@@ -64,14 +65,16 @@
 	// Shared screen-reader announcer for keyboard + drag reorder (DRY).
 	let reorderAnnouncer = $state<ReorderAnnouncer | undefined>(undefined);
 
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
+	let dndzone = $state.raw(inactiveZone);
 	let dndLoaded = $state(false);
 	let SHADOW_PLACEHOLDER_ITEM_ID: string = $state('');
 
 	// Load saved category order from site settings
 	let savedCategoryOrder: string[] = $state([]);
 
-	const autosave = createAutosave('admin-skills', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-skills', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -96,7 +99,7 @@
 		return { name, category, proficiency, visibility, sortOrder };
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		name = data.name || '';
 		category = data.category || '';
 		proficiency = data.proficiency || 'proficient';
@@ -158,8 +161,7 @@
 	onMount(loadCategoryOrder);
 	onMount(async () => {
 		if (browser) {
-			const { dndzone: dnd, SHADOW_PLACEHOLDER_ITEM_ID: shadowId } =
-				await import('svelte-dnd-action');
+			const { dndzone: dnd, SHADOW_PLACEHOLDER_ITEM_ID: shadowId } = await loadDragActions();
 			dndzone = dnd;
 			SHADOW_PLACEHOLDER_ITEM_ID = shadowId;
 			dndLoaded = true;
@@ -245,10 +247,10 @@
 			};
 
 			if (editingSkill) {
-				await await collection('skills').update(editingSkill.id, data);
+				await collection('skills').update(editingSkill.id, data);
 				toasts.add('success', 'Skill updated successfully');
 			} else {
-				await await collection('skills').create(data);
+				await collection('skills').create(data);
 				toasts.add('success', 'Skill created successfully');
 			}
 
@@ -274,7 +276,7 @@
 		}
 
 		try {
-			await await collection('skills').delete(skill.id);
+			await collection('skills').delete(skill.id);
 			toasts.add('success', 'Skill deleted');
 			await loadSkills();
 		} catch (err) {
@@ -700,8 +702,10 @@
 					<div
 						class="flex flex-wrap gap-2"
 						use:dndzone={{ items: categoryOrder, flipDurationMs, type: 'category-order' }}
-						onconsider={(e: any) => handleCategoryOrderConsider(e)}
-						onfinalize={(e: any) => handleCategoryOrderFinalize(e)}
+						onconsider={(e: Parameters<typeof handleCategoryOrderConsider>[0]) =>
+							handleCategoryOrderConsider(e)}
+						onfinalize={(e: Parameters<typeof handleCategoryOrderFinalize>[0]) =>
+							handleCategoryOrderFinalize(e)}
 					>
 						{#each categoryOrder as cat, catIdx (cat.id)}
 							<div
@@ -823,8 +827,10 @@
 								<div
 									class="space-y-2"
 									use:dndzone={{ items: categoryItems, flipDurationMs, type: `skills-${cat.name}` }}
-									onconsider={(e: any) => handleSkillReorderConsider(cat.name, e)}
-									onfinalize={(e: any) => handleSkillReorderFinalize(cat.name, e)}
+									onconsider={(e: Parameters<typeof handleSkillReorderConsider>[1]) =>
+										handleSkillReorderConsider(cat.name, e)}
+									onfinalize={(e: Parameters<typeof handleSkillReorderFinalize>[1]) =>
+										handleSkillReorderFinalize(cat.name, e)}
 								>
 									{#each categoryItems as item, skillIdx (item.id)}
 										<div

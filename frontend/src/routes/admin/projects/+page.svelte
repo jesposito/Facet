@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { inactiveZone, loadDragActions } from '$lib/admin/drag';
+	import { ClientResponseError } from 'pocketbase';
 	import { preventDefault } from 'svelte/legacy';
 
 	import { onMount, tick } from 'svelte';
@@ -93,7 +95,7 @@
 	// Shared screen-reader announcer for keyboard + drag reorder (DRY).
 	let reorderAnnouncer = $state<ReorderAnnouncer | undefined>(undefined);
 
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
+	let dndzone = $state.raw(inactiveZone);
 	let dndLoaded = $state(false);
 
 	const filterStore = createFilterState({
@@ -106,7 +108,9 @@
 	let availableTags: Array<{ id: string; name: string; color: string }> = $state([]);
 	let showAdvancedFilters = $state(false);
 
-	const autosave = createAutosave('admin-projects', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-projects', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -132,7 +136,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		title = data.title || '';
 		slug = data.slug || '';
 		summary = data.summary || '';
@@ -192,7 +196,7 @@
 	onMount(loadRelatedOptions);
 	onMount(async () => {
 		if (browser) {
-			const { dndzone: dnd } = await import('svelte-dnd-action');
+			const { dndzone: dnd } = await loadDragActions();
 			dndzone = dnd;
 			dndLoaded = true;
 		}
@@ -266,7 +270,7 @@
 				`${proj.title} ${proj.summary || ''} ${proj.description || ''} ${(proj.tech_stack || []).join(' ')}`,
 			(proj) => proj.visibility,
 			(proj) => proj.is_draft,
-			(proj) => (proj as any).admin_tags || []
+			(proj) => proj.admin_tags || []
 		)
 	);
 
@@ -355,9 +359,9 @@
 		adminTagIds = project.admin_tags || [];
 		relatedExperienceIds = project.related_experience || [];
 		relatedEducationIds = project.related_education || [];
-		coverImageLibraryUrl = (project as any).cover_image_library_url || '';
+		coverImageLibraryUrl = project.cover_image_library_url || '';
 		clearCoverImage = false;
-		commentsEnabled = (project as any).comments_enabled ?? false;
+		commentsEnabled = project.comments_enabled ?? false;
 		showForm = true;
 	}
 
@@ -441,7 +445,7 @@
 			}
 
 			if (editingProject) {
-				await await collection('projects').update(editingProject.id, formData);
+				await collection('projects').update(editingProject.id, formData);
 				toasts.add(
 					'success',
 					$t('admin.content.common.toast_updated', {
@@ -449,7 +453,7 @@
 					})
 				);
 			} else {
-				await await collection('projects').create(formData);
+				await collection('projects').create(formData);
 				toasts.add(
 					'success',
 					$t('admin.content.common.toast_created', {
@@ -460,12 +464,13 @@
 
 			closeForm();
 			await loadProjects();
-		} catch (err: any) {
+		} catch (err) {
 			console.error('Failed to save project:', err);
+			const response = err instanceof ClientResponseError ? err.response : undefined;
 			const message =
-				err?.response?.data?.experience?.message ||
-				err?.response?.data?.slug?.message ||
-				err?.response?.message ||
+				response?.data?.experience?.message ||
+				response?.data?.slug?.message ||
+				response?.message ||
 				$t('admin.content.common.toast_save_error', {
 					values: { type: $t('admin.content.projects.title').slice(0, -1).toLowerCase() }
 				});
@@ -492,7 +497,7 @@
 
 		try {
 			const deletedIndex = filteredProjects.findIndex((p) => p.id === project.id);
-			await await collection('projects').delete(project.id);
+			await collection('projects').delete(project.id);
 			toasts.add(
 				'success',
 				$t('admin.content.common.toast_deleted', {
@@ -518,7 +523,7 @@
 
 	const togglePublish = listLoad.exclusive(async (project: Project) => {
 		try {
-			await await collection('projects').update(project.id, {
+			await collection('projects').update(project.id, {
 				is_draft: !project.is_draft
 			});
 			toasts.add(
@@ -545,7 +550,7 @@
 
 	const toggleFeatured = listLoad.exclusive(async (project: Project) => {
 		try {
-			await await collection('projects').update(project.id, {
+			await collection('projects').update(project.id, {
 				is_featured: !project.is_featured
 			});
 			toasts.add(
@@ -568,14 +573,14 @@
 
 	function getCoverImageUrl(project: Project): string {
 		// Prefer library URL over direct upload
-		const libraryUrl = (project as any).cover_image_library_url;
+		const libraryUrl = project.cover_image_library_url;
 		if (libraryUrl) return libraryUrl;
 		if (!project.cover_image) return '';
 		return getFileUrl(project, project.cover_image);
 	}
 
 	function hasCoverImage(project: Project): boolean {
-		return !!(project.cover_image || (project as any).cover_image_library_url);
+		return !!(project.cover_image || project.cover_image_library_url);
 	}
 
 	let linkTypes = $derived([

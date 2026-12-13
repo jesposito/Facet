@@ -7,9 +7,7 @@
 	import { icon } from '$lib/icons';
 	import { adminModal } from '$lib/actions/adminModal';
 	import { analyzeCustomCSSContrast } from '$lib/a11y/custom-css-contrast';
-	import PageHelp from '$components/admin/PageHelp.svelte';
 	import LanguageSwitcher from '$components/admin/LanguageSwitcher.svelte';
-	import AccordionSection from '$components/admin/forms/AccordionSection.svelte';
 	import SettingsLoadError from '$components/admin/SettingsLoadError.svelte';
 	import { fetchSettingsJson } from '$lib/admin/settings-load';
 

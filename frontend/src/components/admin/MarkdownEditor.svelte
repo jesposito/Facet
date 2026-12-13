@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy, tick } from 'svelte';
-	import type { Extensions } from '@tiptap/core';
+	import type { Editor, Extensions } from '@tiptap/core';
 
 	interface Props {
 		value: string;
@@ -26,7 +26,7 @@
 
 	let currentMode = $state<'wysiwyg' | 'markdown'>('wysiwyg');
 	let editorElement: HTMLDivElement | undefined = $state();
-	let editor: any = $state(null);
+	let editor = $state.raw<Editor | null>(null);
 	let isMounted = $state(false);
 	let markdownText = $state('');
 	let editorRevision = $state(0);
@@ -34,7 +34,7 @@
 	let isUpdatingFromProp = false;
 	let destroyed = false;
 	let editorExtensions: Extensions | null = null;
-	let EditorClass: any = null;
+	let EditorClass: typeof Editor | null = null;
 
 	let initializationExpired = false;
 	let initializationDeadline: ReturnType<typeof setTimeout> | undefined;
@@ -137,7 +137,7 @@
 					'aria-multiline': 'true'
 				}
 			},
-			onUpdate: ({ editor: ed }: { editor: any }) => {
+			onUpdate: ({ editor: ed }) => {
 				if (isUpdatingFromProp) return;
 				isUpdatingFromEditor = true;
 				const md = ed.getMarkdown();
@@ -227,17 +227,24 @@
 	}
 
 	// Toolbar action helpers
-	function cmd(command: string, ...args: any[]) {
-		if (!editor) return;
-		const chain = editor.chain().focus();
-		if (args.length > 0) {
-			(chain as any)[command](...args).run();
-		} else {
-			(chain as any)[command]().run();
-		}
+	function cmd(
+		command:
+			| 'toggleBold'
+			| 'toggleItalic'
+			| 'toggleStrike'
+			| 'toggleBulletList'
+			| 'toggleOrderedList'
+			| 'toggleBlockquote'
+			| 'toggleCode'
+			| 'toggleCodeBlock'
+			| 'setHorizontalRule'
+			| 'undo'
+			| 'redo'
+	) {
+		editor?.chain().focus()[command]().run();
 	}
 
-	function isActive(_revision: number, name: string, attrs?: Record<string, any>): boolean {
+	function isActive(_revision: number, name: string, attrs?: Record<string, unknown>): boolean {
 		return editor?.isActive(name, attrs) ?? false;
 	}
 
@@ -430,7 +437,7 @@
 					<button
 						type="button"
 						class="toolbar-btn {toolbarActive.h1 ? 'active' : ''}"
-						onclick={() => cmd('toggleHeading', { level: 1 })}
+						onclick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}
 						aria-label="H1 Heading 1"
 						title="Heading 1"
 					>
@@ -440,7 +447,7 @@
 				<button
 					type="button"
 					class="toolbar-btn {toolbarActive.h2 ? 'active' : ''}"
-					onclick={() => cmd('toggleHeading', { level: 2 })}
+					onclick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
 					aria-label="H2 Heading 2"
 					title="Heading 2"
 				>
@@ -449,7 +456,7 @@
 				<button
 					type="button"
 					class="toolbar-btn {toolbarActive.h3 ? 'active' : ''}"
-					onclick={() => cmd('toggleHeading', { level: 3 })}
+					onclick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()}
 					aria-label="H3 Heading 3"
 					title="Heading 3"
 				>

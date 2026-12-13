@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { preventDefault, createBubbler, stopPropagation, self } from 'svelte/legacy';
+	import { inactiveZone, loadDragActions, type DragTriggers } from '$lib/admin/drag';
+	import { createBubbler, stopPropagation } from 'svelte/legacy';
 	import { browser } from '$app/env';
 	import { onMount, tick } from 'svelte';
 	import { flip } from 'svelte/animate';
@@ -11,10 +12,8 @@
 		pb,
 		OVERRIDABLE_FIELDS,
 		VALID_LAYOUTS,
-		VALID_WIDTHS,
 		getValidWidthsForLayout,
 		isWidthValidForLayout,
-		type ViewSection,
 		type ItemSelection,
 		type SectionWidth,
 		type ItemConfig
@@ -23,8 +22,8 @@
 	import { locale, t } from 'svelte-i18n';
 
 	// Import DnD safely - only in browser
-	let dndzone: any = $state((node: HTMLElement, params?: any) => ({ destroy: () => {} }));
-	let TRIGGERS: any = $state({});
+	let dndzone = $state.raw(inactiveZone);
+	let TRIGGERS = $state.raw<DragTriggers | null>(null);
 	let SHADOW_PLACEHOLDER_ITEM_ID: string = $state('');
 	let dndLoaded = $state(false);
 
@@ -57,7 +56,7 @@
 				dndzone: dnd,
 				TRIGGERS: trig,
 				SHADOW_PLACEHOLDER_ITEM_ID: shadow
-			} = await import('svelte-dnd-action');
+			} = await loadDragActions();
 			dndzone = dnd;
 			TRIGGERS = trig;
 			SHADOW_PLACEHOLDER_ITEM_ID = shadow;
@@ -481,7 +480,7 @@
 		updateSectionItems();
 
 		// Only update selection order if this was an actual drag operation, not just a click
-		if (trigger === TRIGGERS.DROPPED_INTO_ZONE || trigger === TRIGGERS.DROPPED_INTO_ANOTHER) {
+		if (trigger === TRIGGERS?.DROPPED_INTO_ZONE || trigger === TRIGGERS?.DROPPED_INTO_ANOTHER) {
 			updateItemsOrderFromDisplay(sectionKey);
 			// Announce the dropped item's new position for screen-reader users.
 			const droppedId = e.detail.info?.id;
@@ -567,7 +566,6 @@
 			{#each sectionOrder as sectionItem (sectionItem.id)}
 				{@const sectionIdx = sectionOrder.findIndex((s) => s.id === sectionItem.id)}
 				{@const sectionKey = sectionItem.key}
-				{@const sectionDef = SECTION_DEFS[sectionKey]}
 				{@const isCustom = isCustomSection(sectionKey)}
 				{@const sectionLabelKey = getSectionLabelKey(sectionKey)}
 				{@const sectionLabel = sectionLabelKey
@@ -1075,10 +1073,10 @@
 											dragDisabled: isFiltering,
 											dropFromOthersDisabled: true
 										}}
-										onconsider={(e: any) => {
+										onconsider={(e: Parameters<typeof handleItemDndConsider>[1]) => {
 											if (!isFiltering) handleItemDndConsider(sectionKey, e);
 										}}
-										onfinalize={(e: any) => {
+										onfinalize={(e: Parameters<typeof handleItemDndFinalize>[1]) => {
 											if (!isFiltering) handleItemDndFinalize(sectionKey, e);
 										}}
 									>

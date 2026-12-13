@@ -85,7 +85,9 @@
 			() => []
 		)
 	);
-	const autosave = createAutosave('admin-talks', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-talks', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -108,7 +110,7 @@
 		};
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		title = data.title || '';
 		slug = data.slug || '';
 		event = data.event || '';
@@ -251,7 +253,7 @@
 		visibility = talk.visibility;
 		isDraft = talk.is_draft;
 		sortOrder = talk.sort_order;
-		mediaRefs = (talk as any).media_refs || [];
+		mediaRefs = talk.media_refs || [];
 		showForm = true;
 	}
 
@@ -290,10 +292,10 @@
 			};
 
 			if (editingTalk) {
-				await await collection('talks').update(editingTalk.id, data);
+				await collection('talks').update(editingTalk.id, data);
 				toasts.add('success', 'Talk updated successfully');
 			} else {
-				await await collection('talks').create(data);
+				await collection('talks').create(data);
 				toasts.add('success', 'Talk created successfully');
 			}
 
@@ -319,7 +321,7 @@
 		}
 
 		try {
-			await await collection('talks').delete(talk.id);
+			await collection('talks').delete(talk.id);
 			toasts.add('success', 'Talk deleted');
 			await loadTalks();
 		} catch (err) {
@@ -330,7 +332,7 @@
 
 	const togglePublish = listLoad.exclusive(async (talk: Talk) => {
 		try {
-			await await collection('talks').update(talk.id, {
+			await collection('talks').update(talk.id, {
 				is_draft: !talk.is_draft
 			});
 			toasts.add('success', talk.is_draft ? 'Talk published' : 'Talk unpublished');

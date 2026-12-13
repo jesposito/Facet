@@ -13,7 +13,7 @@ ARG GIT_COMMIT=unknown
 # ============================================
 # Stage 1: Build Go backend
 # ============================================
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS backend-builder
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS backend-builder
 
 ARG FACET_VERSION=dev
 ARG BUILD_DATE=unknown
@@ -54,7 +54,7 @@ RUN npm run build
 
 # Build the proxy from pinned modules with the patched Go toolchain. The distro
 # Caddy package otherwise retains the old Go runtime embedded in its binary.
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS caddy-builder
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS caddy-builder
 WORKDIR /caddy-build
 COPY docker/caddy/go.mod docker/caddy/go.sum ./
 # go.mod replaces go-jose v3 with this patched local copy.
@@ -66,11 +66,22 @@ RUN CGO_ENABLED=0 go build -trimpath -o /caddy .
 # ============================================
 # Stage 3: Final runtime image
 # ============================================
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 # Refresh inherited packages with Debian security fixes newer than the base image.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     apt \
+    bsdutils \
+    libblkid1 \
+    libc-bin \
+    libc6 \
+    libmount1 \
+    libsmartcols1 \
+    libuuid1 \
+    mount \
+    util-linux \
+    util-linux-extra \
+    zlib1g \
     libpam-modules \
     libpam-modules-bin \
     libpam-runtime \

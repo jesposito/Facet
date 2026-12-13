@@ -23,7 +23,7 @@ jobs:
           REPO_FULL: ${{ github.repository }}
         run: |
           CONTRIB_COUNT=$(curl -s "https://api.github.com/repos/${REPO_FULL}/commits?author=${PR_AUTHOR}&per_page=5" | jq length)
-          
+
           if [ "$CONTRIB_COUNT" -le 1 ]; then
             TITLE="NEW CONTRIBUTOR ALERT!"
             DESCRIPTION="Welcome to the family!"
@@ -33,7 +33,7 @@ jobs:
             DESCRIPTION="Thanks for the continued support!"
             COLOR=5814783
           fi
-          
+
           jq -n \
             --arg title "$TITLE" \
             --arg author "$PR_AUTHOR" \
@@ -57,7 +57,7 @@ jobs:
                 "footer": {"text": "Want to be featured? Contribute to our projects!"}
               }]
             }' > payload.json
-          
+
           curl -X POST "$DISCORD_WEBHOOK" \
             -H "Content-Type: application/json" \
             -d @payload.json

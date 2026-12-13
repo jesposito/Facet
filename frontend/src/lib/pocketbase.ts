@@ -134,6 +134,7 @@ export interface Experience {
 }
 
 export interface Project {
+	comments_enabled?: boolean;
 	experience?: ProjectExperience | null;
 	id: string;
 	collectionId?: string;
@@ -218,6 +219,7 @@ export interface Skill {
 }
 
 export interface Post {
+	comments_enabled?: boolean;
 	id: string;
 	title: string;
 	slug?: string;
@@ -297,6 +299,7 @@ export interface Award {
 }
 
 export interface CustomContent {
+	cover_image_library_url?: string;
 	id: string;
 	title: string;
 	content?: string;
@@ -441,6 +444,7 @@ export interface ContactMethod {
 }
 
 export interface View {
+	cta_enabled?: boolean;
 	id: string;
 	name: string;
 	slug: string;

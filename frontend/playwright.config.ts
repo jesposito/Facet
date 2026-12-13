@@ -6,6 +6,7 @@ const uiBaseURL =
 const sourceUnitTests = [
 	'accent-aaa-clamp.spec.ts',
 	'access-context.spec.ts',
+	'admin-editor.spec.ts',
 	'api-key-scopes.spec.ts',
 	'calendar-dates.spec.ts',
 	'custom-css-contrast.spec.ts',

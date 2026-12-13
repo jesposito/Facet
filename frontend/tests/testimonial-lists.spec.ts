@@ -41,7 +41,7 @@ async function homepageAuthors(request: APIRequestContext): Promise<string[]> {
 	const res = await request.get(`${apiBaseURL}/api/homepage`);
 	expect(res.ok()).toBeTruthy();
 	const ts = (await res.json()).testimonials ?? [];
-	return ts.map((t: any) => t.author_name as string);
+	return ts.map((t: { author_name: string }) => t.author_name);
 }
 
 test.describe('Testimonial lists (#283)', () => {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ClientResponseError } from 'pocketbase';
 	import { preventDefault } from 'svelte/legacy';
 
 	import { onMount } from 'svelte';
@@ -55,7 +56,9 @@
 	let selectMode = $state(false);
 	let selectedIds: Set<string> = $state(new Set());
 
-	const autosave = createAutosave('admin-awards', { saveDelay: 1500 });
+	const autosave = createAutosave<ReturnType<typeof getFormData>>('admin-awards', {
+		saveDelay: 1500
+	});
 	let showRecoveryBanner = $state(false);
 	let recoveryData: { savedAt: number; isEditing: boolean } | null = $state(null);
 
@@ -81,7 +84,7 @@
 		return { title, issuer, awardedAt, description, url, visibility, isDraft, sortOrder };
 	}
 
-	function restoreFromDraft(data: Record<string, any>) {
+	function restoreFromDraft(data: Partial<ReturnType<typeof getFormData>>) {
 		title = data.title || '';
 		issuer = data.issuer || '';
 		awardedAt = data.awardedAt || '';
@@ -217,10 +220,10 @@
 			};
 
 			if (editingAward) {
-				await await collection('awards').update(editingAward.id, data);
+				await collection('awards').update(editingAward.id, data);
 				toasts.add('success', 'Award updated successfully');
 			} else {
-				await await collection('awards').create(data);
+				await collection('awards').create(data);
 				toasts.add('success', 'Award created successfully');
 			}
 
@@ -228,10 +231,12 @@
 			await loadAwards();
 		} catch (err) {
 			console.error('Failed to save award:', err);
+			const fields: Record<string, { message: string }> | undefined =
+				err instanceof ClientResponseError ? err.data?.data : undefined;
 			const message =
-				(err as any)?.data?.data &&
-				Object.entries((err as any).data.data)
-					.map(([field, info]) => `${field}: ${(info as any).message}`)
+				fields &&
+				Object.entries(fields)
+					.map(([field, info]) => `${field}: ${info.message}`)
 					.join(', ');
 			toasts.add('error', message || 'Failed to save award');
 		} finally {
@@ -251,7 +256,7 @@
 		}
 
 		try {
-			await await collection('awards').delete(award.id);
+			await collection('awards').delete(award.id);
 			toasts.add('success', 'Award deleted');
 			await loadAwards();
 		} catch (err) {

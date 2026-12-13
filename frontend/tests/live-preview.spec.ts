@@ -91,7 +91,7 @@ test.describe('Live site preview', () => {
 			{ headers }
 		);
 		expect(listResponse.ok(), await listResponse.text()).toBeTruthy();
-		const records = (await listResponse.json()).items as Array<Record<string, any>>;
+		const records = (await listResponse.json()).items as Array<Record<string, unknown>>;
 		const experience = records.find((record) => record.visibility === 'public' && !record.is_draft);
 		if (!experience) throw new Error('A public experience record is required for this test');
 		const originalTitle = experience.title as string;
