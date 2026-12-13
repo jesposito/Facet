@@ -3,6 +3,31 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.8.16 - December 13, 2026
+
+**Bugs Fixed:**
+- Use consistent share-link requests and validation to prevent broken links from incomplete responses
+- Refresh the pinned Bookworm image and update affected glibc, util-linux, and zlib packages
+- Update Go and golang.org/x/net versions to address reported security findings
+
+**New Features:**
+- Split the course editor into tabs and keep curriculum reads, saves, and draft recovery together
+- Share section defaults and labels between the homepage and Facet editors
+
+**Other Changes:**
+- Remove unused sidebar and upload code
+- Add types for forms and API data
+- Group Go handlers by responsibility
+- Check first-party Go formatting in CI and fail on new frontend lint warnings
+- Clarify first-login instructions and backup coverage for both directories in the Compose example
+- Update DOMPurify, minimatch, and cross-spawn lockfiles to pass the dependency audit
+- Specify the updated Go version in the development image and setup guides
+
+**Pull Requests:** [#548](https://github.com/jesposito/Facet/pull/548),
+
+---
+
+
 ## v3.8.15 - November 28, 2026
 
 **Other Changes:**
