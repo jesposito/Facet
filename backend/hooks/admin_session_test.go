@@ -229,3 +229,61 @@ func TestOperatorRateLimitSettingsAreKept(t *testing.T) {
 		t.Fatalf("operator rules were replaced: %+v", rules)
 	}
 }
+
+// Sign-in and auth-refresh return the user record to a caller who has only the
+// password. The 2FA session nonce in it would let them forge the session cookie.
+func TestSecondFactorSecretsStayOutOfAuthResponses(t *testing.T) {
+	a := newAdminSessionFixture(t)
+	user, token := a.createAdmin(t, "owner@example.com", "a-strong-password", nil)
+	secret := a.enableTOTP(t, user)
+	auth := map[string]string{"Authorization": token}
+
+	code, err := totp.GenerateCode(secret, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertStatus(t, do(t, a.handler, testRequest{method: http.MethodPost, url: "/api/totp/verify", headers: auth, body: `{"code":"` + code + `"}`}), http.StatusOK)
+
+	fresh, err := a.app.FindRecordById("users", user.Id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nonce := fresh.GetString("totp_session_nonce")
+	if nonce == "" {
+		t.Fatal("verify didn't store a session nonce")
+	}
+
+	rec := do(t, a.handler, testRequest{method: http.MethodPost, url: "/api/collections/users/auth-refresh", headers: auth})
+	assertStatus(t, rec, http.StatusOK)
+	for _, leaked := range []string{nonce, "totp_session_nonce", "totp_secret", "totp_recovery_codes"} {
+		if strings.Contains(rec.Body.String(), leaked) {
+			t.Errorf("auth-refresh returned %q to a password-only caller", leaked)
+		}
+	}
+	if !strings.Contains(rec.Body.String(), `"totp_enabled":true`) {
+		t.Error("totp_enabled should stay readable: the admin UI uses it")
+	}
+}
+
+// Each request below comes from a new address, as an attacker with a pool of
+// them would. The per-address limit never trips, so the account's own must.
+func TestSecondFactorGuessesAreCappedPerAccount(t *testing.T) {
+	a := newAdminSessionFixture(t)
+	user, token := a.createAdmin(t, "owner@example.com", "a-strong-password", nil)
+	secret := a.enableTOTP(t, user)
+	auth := map[string]string{"Authorization": token}
+
+	for i := 0; i < 10; i++ {
+		rec := do(t, a.handler, testRequest{method: http.MethodPost, url: "/api/totp/verify", headers: auth, body: `{"code":"000000"}`})
+		if rec.Code != http.StatusUnauthorized {
+			t.Fatalf("guess %d: got %d, want 401", i+1, rec.Code)
+		}
+	}
+
+	code, err := totp.GenerateCode(secret, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := do(t, a.handler, testRequest{method: http.MethodPost, url: "/api/totp/verify", headers: auth, body: `{"code":"` + code + `"}`})
+	assertStatus(t, rec, http.StatusTooManyRequests)
+}

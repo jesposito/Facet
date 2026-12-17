@@ -46,7 +46,7 @@ func RegisterPasswordHooks(app *pocketbase.PocketBase, crypto *services.CryptoSe
 			}
 
 			// Generate signed JWT for view access (1 hour expiry)
-			accessToken, expiresAt, err := crypto.GenerateViewAccessJWT(req.ViewID, 1*time.Hour)
+			accessToken, expiresAt, err := crypto.GenerateViewPasswordJWT(req.ViewID, passwordHash, 1*time.Hour)
 			if err != nil {
 				return e.JSON(http.StatusInternalServerError, map[string]string{"error": "failed to generate token"})
 			}

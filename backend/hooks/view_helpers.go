@@ -556,7 +556,7 @@ func checkViewAccess(app *pocketbase.PocketBase, crypto *services.CryptoService,
 		if token == "" {
 			return nil, &viewAccessDenial{http.StatusUnauthorized, "password token required"}
 		}
-		viewID, err := crypto.ValidateViewAccessJWT(token)
+		viewID, err := crypto.ValidateViewPasswordJWT(token, view.GetString("password_hash"))
 		if err != nil {
 			return nil, &viewAccessDenial{http.StatusUnauthorized, "invalid or expired token"}
 		}

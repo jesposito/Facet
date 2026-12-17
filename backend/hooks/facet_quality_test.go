@@ -323,3 +323,32 @@ func TestPasswordFacetRejectsUnhashablePasswordsWithoutSaving(t *testing.T) {
 		}
 	}
 }
+
+// A visitor let in by the old password loses access when the owner changes it.
+func TestChangingAFacetPasswordEndsEarlierVisits(t *testing.T) {
+	p := newViewPasswordFixture(t)
+	code, body := p.createView(t, map[string]any{"name": "Locked", "slug": "locked", "visibility": "password", "is_active": true, "password": "first-secret"})
+	if code != http.StatusOK {
+		t.Fatalf("status = %d, body = %s", code, body)
+	}
+	view, err := p.f.app.FindFirstRecordByFilter("views", "slug = 'locked'")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	rec := do(t, p.h, testRequest{method: http.MethodPost, url: "/api/password/check", body: `{"view_id":"` + view.Id + `","password":"first-secret"}`})
+	assertStatus(t, rec, http.StatusOK)
+	var issued struct {
+		AccessToken string `json:"access_token"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &issued); err != nil || issued.AccessToken == "" {
+		t.Fatalf("no access token in %s", rec.Body.String())
+	}
+	visit := testRequest{url: "/api/view/locked/data", headers: map[string]string{"Authorization": "Bearer " + issued.AccessToken}}
+	assertStatus(t, do(t, p.h, visit), http.StatusOK)
+
+	if code, body = p.updateView(t, view.Id, map[string]any{"password": "second-secret"}); code != http.StatusOK {
+		t.Fatalf("replacement status = %d, body = %s", code, body)
+	}
+	assertStatus(t, do(t, p.h, visit), http.StatusUnauthorized)
+}

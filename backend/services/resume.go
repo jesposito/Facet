@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"time"
 )
 
 // ResumeService handles AI-powered resume generation
@@ -456,7 +457,11 @@ func (r *ResumeService) runPandoc(markdown string, format string) ([]byte, error
 		)
 	}
 
-	cmd := exec.Command("pandoc", args...)
+	// Visitors can start a conversion, so one that hangs must not stay forever.
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+
+	cmd := exec.CommandContext(ctx, "pandoc", args...)
 	cmd.Env = pandocEnv()
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
@@ -496,7 +501,7 @@ func (r *ResumeService) runPandoc(markdown string, format string) ([]byte, error
 				"-V", "mainfont=Latin Modern Sans",
 			)
 
-			cmd = exec.Command("pandoc", args...)
+			cmd = exec.CommandContext(ctx, "pandoc", args...)
 			cmd.Env = pandocEnv()
 			stderr.Reset()
 			cmd.Stderr = &stderr

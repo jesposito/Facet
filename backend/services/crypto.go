@@ -26,6 +26,9 @@ const (
 // ViewAccessClaims represents the JWT claims for password-protected view access
 type ViewAccessClaims struct {
 	ViewID string `json:"vid"`
+	// PasswordFP ties the token to the password it was issued for, so
+	// changing a view's password ends the visits the old one admitted.
+	PasswordFP string `json:"pfp,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -151,6 +154,23 @@ func (c *CryptoService) ValidateTokenHMAC(token, storedHMAC string) bool {
 // GenerateViewAccessJWT creates a signed JWT for password-protected view access
 // Returns the token string and expiration time
 func (c *CryptoService) GenerateViewAccessJWT(viewID string, duration time.Duration) (string, time.Time, error) {
+	return c.GenerateViewPasswordJWT(viewID, "", duration)
+}
+
+// viewPasswordFingerprint condenses a view's stored password hash for a token,
+// so the token doesn't carry the hash itself.
+func (c *CryptoService) viewPasswordFingerprint(passwordHash string) string {
+	if passwordHash == "" {
+		return ""
+	}
+	h := hmac.New(sha256.New, c.jwtKey)
+	h.Write([]byte("view-password:" + passwordHash))
+	return base64.RawURLEncoding.EncodeToString(h.Sum(nil))
+}
+
+// GenerateViewPasswordJWT is GenerateViewAccessJWT for a visitor who entered
+// the view's password. The token stops working when that password changes.
+func (c *CryptoService) GenerateViewPasswordJWT(viewID, passwordHash string, duration time.Duration) (string, time.Time, error) {
 	// Generate random JWT ID for audit/future revocation
 	jtiBytes := make([]byte, 16)
 	if _, err := rand.Read(jtiBytes); err != nil {
@@ -162,7 +182,8 @@ func (c *CryptoService) GenerateViewAccessJWT(viewID string, duration time.Durat
 	expiresAt := now.Add(duration)
 
 	claims := ViewAccessClaims{
-		ViewID: viewID,
+		ViewID:     viewID,
+		PasswordFP: c.viewPasswordFingerprint(passwordHash),
 		RegisteredClaims: jwt.RegisteredClaims{
 			Issuer:    JWTIssuer,
 			Audience:  jwt.ClaimStrings{JWTAudience},
@@ -184,8 +205,30 @@ func (c *CryptoService) GenerateViewAccessJWT(viewID string, duration time.Durat
 // ValidateViewAccessJWT validates a JWT and returns the view ID if valid
 // Returns an error if the token is invalid, expired, or tampered with
 func (c *CryptoService) ValidateViewAccessJWT(tokenString string) (string, error) {
+	claims, err := c.viewAccessClaims(tokenString)
+	if err != nil {
+		return "", err
+	}
+	return claims.ViewID, nil
+}
+
+// ValidateViewPasswordJWT is ValidateViewAccessJWT for a password-protected
+// view. It also refuses a token issued for a password the view no longer has.
+// Tokens from before the fingerprint existed carry none and expire within the hour.
+func (c *CryptoService) ValidateViewPasswordJWT(tokenString, passwordHash string) (string, error) {
+	claims, err := c.viewAccessClaims(tokenString)
+	if err != nil {
+		return "", err
+	}
+	if claims.PasswordFP != "" && !hmac.Equal([]byte(claims.PasswordFP), []byte(c.viewPasswordFingerprint(passwordHash))) {
+		return "", errors.New("password changed")
+	}
+	return claims.ViewID, nil
+}
+
+func (c *CryptoService) viewAccessClaims(tokenString string) (*ViewAccessClaims, error) {
 	if tokenString == "" {
-		return "", errors.New("token required")
+		return nil, errors.New("token required")
 	}
 
 	token, err := jwt.ParseWithClaims(tokenString, &ViewAccessClaims{}, func(token *jwt.Token) (interface{}, error) {
@@ -197,35 +240,35 @@ func (c *CryptoService) ValidateViewAccessJWT(tokenString string) (string, error
 	})
 
 	if err != nil {
-		return "", errors.New("invalid token")
+		return nil, errors.New("invalid token")
 	}
 
 	claims, ok := token.Claims.(*ViewAccessClaims)
 	if !ok || !token.Valid {
-		return "", errors.New("invalid token")
+		return nil, errors.New("invalid token")
 	}
 
 	// Validate issuer (accept both current and legacy for backwards compatibility)
 	if claims.Issuer != JWTIssuer && claims.Issuer != JWTIssuerLegacy {
-		return "", errors.New("invalid issuer")
+		return nil, errors.New("invalid issuer")
 	}
 
 	// Validate audience
 	if !claims.VerifyAudience(JWTAudience, true) {
-		return "", errors.New("invalid audience")
+		return nil, errors.New("invalid audience")
 	}
 
 	// Validate expiry (already checked by jwt library, but explicit)
 	if claims.ExpiresAt == nil || claims.ExpiresAt.Before(time.Now()) {
-		return "", errors.New("token expired")
+		return nil, errors.New("token expired")
 	}
 
 	// Validate view ID exists
 	if claims.ViewID == "" {
-		return "", errors.New("missing view ID")
+		return nil, errors.New("missing view ID")
 	}
 
-	return claims.ViewID, nil
+	return claims, nil
 }
 
 // JWTShareVisitAudience marks a share visit proof. A separate audience keeps a
