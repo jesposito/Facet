@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 )
 
@@ -105,10 +106,25 @@ func (s *StorageService) GetWriteDir(collectionID, recordID string) (string, err
 	return dir, nil
 }
 
+// storageRelPath joins the parts of a record's storage path. It reports false
+// unless each part is a single plain path segment, so a request can't use
+// "../" or an encoded slash to reach a file outside the storage root.
+func storageRelPath(parts ...string) (string, bool) {
+	for _, part := range parts {
+		if part == "" || part == "." || part == ".." || strings.ContainsAny(part, "/\\\x00") {
+			return "", false
+		}
+	}
+	return filepath.Join(parts...), true
+}
+
 // FindFile locates an existing file, checking primary storage first, then fallback.
 // Returns the full path and true if found, empty string and false if not found.
 func (s *StorageService) FindFile(collectionID, recordID, filename string) (string, bool) {
-	relPath := filepath.Join(collectionID, recordID, filename)
+	relPath, ok := storageRelPath(collectionID, recordID, filename)
+	if !ok {
+		return "", false
+	}
 
 	// Check cache first
 	s.mu.RLock()
@@ -148,7 +164,10 @@ func (s *StorageService) FindFile(collectionID, recordID, filename string) (stri
 // FindFileDir locates the directory containing a record's files.
 // Returns the full path and true if found, empty string and false if not found.
 func (s *StorageService) FindFileDir(collectionID, recordID string) (string, bool) {
-	relPath := filepath.Join(collectionID, recordID)
+	relPath, ok := storageRelPath(collectionID, recordID)
+	if !ok {
+		return "", false
+	}
 
 	// Check primary storage first
 	if s.hasPrimary {

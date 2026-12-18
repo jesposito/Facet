@@ -337,7 +337,8 @@ func RegisterTestimonialHooks(app *pocketbase.PocketBase, testimonial *services.
 			}
 
 			// Send email notification to admins (non-blocking, best-effort)
-			notifyBaseURL := resolveBaseURL(e)
+			// Links in email use the configured address, never the Host header.
+			notifyBaseURL := publicAppURL(app)
 			services.SafeGo(app, "email-notification", func() {
 				services.SendTestimonialNotification(app, record, requestRecord, notifyBaseURL)
 			})
@@ -559,6 +560,13 @@ func RegisterTestimonialHooks(app *pocketbase.PocketBase, testimonial *services.
 			if !app.Settings().SMTP.Enabled {
 				return e.JSON(http.StatusBadRequest, map[string]string{"error": "email verification is not available"})
 			}
+			// The Host header is chosen by the sender, so a link built from it
+			// could send the token to another site. Use the configured address.
+			baseURL := publicAppURL(app)
+			if baseURL == "" {
+				app.Logger().Error("Testimonial verification refused: the application URL is not set.")
+				return e.JSON(http.StatusServiceUnavailable, map[string]string{"error": "email verification is not available"})
+			}
 
 			var req struct {
 				TestimonialID string `json:"testimonial_id"`
@@ -604,8 +612,6 @@ func RegisterTestimonialHooks(app *pocketbase.PocketBase, testimonial *services.
 				return e.JSON(http.StatusInternalServerError, map[string]string{"error": "failed to save verification token"})
 			}
 
-			// Build verify URL from the incoming request (resolves public URL correctly)
-			baseURL := resolveBaseURL(e)
 			verifyURL := baseURL + "/testimonial/verify/" + rawToken
 
 			if err := services.SendVerificationEmail(app, req.Email, testimonialRecord.GetString("author_name"), verifyURL); err != nil {

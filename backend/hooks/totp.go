@@ -75,6 +75,10 @@ func hasValidTOTPSession(e *core.RequestEvent, user *core.Record) bool {
 }
 
 func RegisterTOTPHooks(app *pocketbase.PocketBase, crypto *services.CryptoService, rl *services.RateLimitService) {
+	// The strict tier is per address. Someone who has the password could spread
+	// guesses at a six-digit code over many addresses, so cap them per account.
+	verifyAttempts := newRateLimiter(10, 15*time.Minute)
+
 	app.OnServe().BindFunc(func(se *core.ServeEvent) error {
 
 		// GET /api/totp/status — check if 2FA is enabled for the current user
@@ -209,6 +213,11 @@ func RegisterTOTPHooks(app *pocketbase.PocketBase, crypto *services.CryptoServic
 			}
 			if err := e.BindBody(&req); err != nil || req.Code == "" {
 				return e.JSON(http.StatusBadRequest, map[string]string{"error": "Verification code is required"})
+			}
+
+			if !verifyAttempts.allow(user.Id) {
+				WriteAuditLog(app, "totp_verify_throttled", "auth", user.Id, user.Email(), GetIP(e), GetUserAgent(e), nil)
+				return e.JSON(http.StatusTooManyRequests, map[string]string{"error": "Too many attempts. Try again in 15 minutes."})
 			}
 
 			valid := false

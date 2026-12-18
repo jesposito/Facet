@@ -3,6 +3,7 @@ package hooks
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 	"testing"
 	"time"
 
@@ -115,5 +116,35 @@ func TestCheckoutGrantsAccessOnlyOncePaid(t *testing.T) {
 	assertStatus(t, rec, http.StatusBadRequest)
 	if purchasesFor("cs_forged") != 0 {
 		t.Fatal("unsigned event granted access")
+	}
+}
+
+// The address in a request is whatever its sender typed, so the emailed link
+// has to come from the site's configured address.
+func TestTestimonialVerificationLinkIgnoresTheRequestHost(t *testing.T) {
+	f := newSecurityFixture(t)
+	settings := f.app.Settings()
+	settings.SMTP.Enabled = true
+	settings.SMTP.Host = "smtp.example"
+	settings.Meta.AppURL = "https://facet.example"
+	settings.Meta.SenderAddress = "site@facet.example"
+	if err := f.app.Save(settings); err != nil {
+		t.Fatal(err)
+	}
+	RegisterTestimonialHooks(f.pb, services.NewTestimonialService(f.crypto), f.rl)
+	h := f.serve(t)
+	testimonial := f.create(t, "testimonials", map[string]any{
+		"content": "Great to work with", "author_name": "Ada", "status": "pending", "verification_method": "none",
+	})
+
+	rec := do(t, h, testRequest{
+		method: http.MethodPost,
+		url:    "http://evil.example/api/testimonials/verify/email",
+		body:   `{"testimonial_id":"` + testimonial.Id + `","email":"ada@example.com"}`,
+	})
+	assertStatus(t, rec, http.StatusOK)
+	msg := f.app.TestMailer.LastMessage()
+	if !strings.Contains(msg.HTML, "https://facet.example/testimonial/verify/") || strings.Contains(msg.HTML+msg.Text, "evil.example") {
+		t.Fatalf("verification link does not use the configured address: %s", msg.HTML)
 	}
 }
