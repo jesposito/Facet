@@ -49,6 +49,10 @@ A comma-separated list of email addresses allowed to sign in, for example `you@e
 
 Set it before your instance is reachable by anyone else. [Security](SECURITY.md#who-can-sign-in) has the details.
 
+### `ADMIN_PASSWORD`
+
+Optional. The first password for the owner account, at least 8 characters. Facet reads it only when the database has no users yet, so it can't reset the password of an existing install. Leave it unset and Facet generates a random password and writes it to `/data/.admin-credentials` instead, which is the default and what the Compose files and the Unraid template use. Change the password under Settings after the first sign-in.
+
 ### `ENCRYPTION_KEY`
 
 The key used to encrypt stored secrets. At least 32 characters. Generate one with `openssl rand -hex 32` (or `make gen-key` in a checkout). Default: empty, in which case Facet reads `/data/.encryption_key` or creates it on first start.
@@ -80,6 +84,14 @@ Neither variable affects how links are built. That's what `APP_URL` is for.
 The **host** port mapped to Caddy's port 8080 in the Compose files. Default: `8080`. Change it if 8080 is already taken, for example `PORT=8081`, and update `APP_URL` to match.
 
 Inside the container, `PORT` means the SvelteKit server's port (`3000`, set by the [Dockerfile](../docker/Dockerfile)). Never pass your `.env` `PORT` into the container.
+
+### `FACET_PORT`
+
+The port Facet listens on inside the container. Default: `8080`. Most installs never set it, because publishing a different host port (`PORT` above) is enough. Set it when the container port itself has to change, for example with host networking or on a platform that expects the app to listen on the port it publishes. The image's health check follows it.
+
+### Running as a fixed user
+
+Besides `PUID`/`PGID` below, the container can be started directly as any non-root user, for example `user: "568:568"` in Compose. It then skips the ownership step, so `/data` and `/uploads` must already be writable by that user.
 
 ### `DATA_PATH` and `UPLOADS_PATH`
 

@@ -47,6 +47,22 @@ if [ "$(id -u)" = "0" ]; then
     exec gosu facet "$0" "$@"
 fi
 
+# The port Caddy listens on inside the container.
+FACET_PORT="${FACET_PORT:-8080}"
+case "$FACET_PORT" in
+    ''|*[!0-9]*)
+        echo "[Config] ERROR: FACET_PORT must be a port number, got '$FACET_PORT'" >&2
+        exit 1
+        ;;
+esac
+export FACET_PORT
+
+# Run with "user: 568:568" and there is no passwd entry, so HOME is "/".
+# Caddy keeps its state under HOME and needs somewhere it can write.
+if [ ! -w "${HOME:-/}" ]; then
+    export HOME=/tmp
+fi
+
 KEY_FILE="$DATA_DIR/.encryption_key"
 # PocketBase --dir=/data means storage is at /data/storage (not /data/pb_data/storage)
 STORAGE_PATH="$DATA_DIR/storage"
@@ -267,7 +283,7 @@ CADDY_PID=$!
 
 # /health is the same URL the image HEALTHCHECK uses, so "running" below means
 # a request through Caddy reached the app.
-if ! wait_healthy Proxy "$CADDY_PID" http://127.0.0.1:8080/health; then
+if ! wait_healthy Proxy "$CADDY_PID" "http://127.0.0.1:$FACET_PORT/health"; then
     if ! kill -0 "$FRONTEND_PID" 2>/dev/null; then
         echo "[Frontend] ERROR: SvelteKit exited during startup" >&2
     fi
@@ -280,8 +296,8 @@ echo "========================================"
 echo "  Facet is running!"
 echo "========================================"
 echo ""
-echo "  Web UI: http://localhost:8080"
-echo "  Admin:  http://localhost:8080/admin"
+echo "  Web UI: http://localhost:$FACET_PORT"
+echo "  Admin:  http://localhost:$FACET_PORT/admin"
 echo ""
 
 # Determine admin email (mirrors logic in seed.go getSeedAdminEmail)
@@ -298,14 +314,19 @@ elif [ -n "$DEV_ADMIN_EMAIL" ]; then
 fi
 
 echo "  Admin login: $ADMIN_LOGIN_EMAIL"
-echo "    On a fresh install, the password is in /data/.admin-credentials"
-echo "    (mode 0600, never in the log). Read it, then delete the file."
-echo "    Existing accounts keep their password."
-echo "    Read: docker exec -u facet <container> cat /data/.admin-credentials"
+if [ -n "$ADMIN_PASSWORD" ]; then
+    echo "    On a fresh install, the password is the value of ADMIN_PASSWORD."
+    echo "    Existing accounts keep their password."
+else
+    echo "    On a fresh install, the password is in /data/.admin-credentials"
+    echo "    (mode 0600, never in the log). Read it, then delete the file."
+    echo "    Existing accounts keep their password."
+    echo "    Read: docker exec -u facet <container> cat /data/.admin-credentials"
+fi
 echo "    Recovery: https://github.com/jesposito/Facet/blob/main/docs/UPGRADE.md#locked-out"
 echo ""
 if [ "$ADMIN_ENABLED" = "true" ]; then
-    echo "  PocketBase Admin: http://localhost:8080/_/"
+    echo "  PocketBase Admin: http://localhost:$FACET_PORT/_/"
     echo ""
 fi
 echo "----------------------------------------"

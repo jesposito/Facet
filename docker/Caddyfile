@@ -77,7 +77,7 @@
 	}
 }
 
-:8080 {
+:{$FACET_PORT:8080} {
 	# X-Internal marks the frontend's own server-side calls, which go straight
 	# to :8090 and never through Caddy. Nothing arriving here may carry it.
 	request_header -X-Internal
