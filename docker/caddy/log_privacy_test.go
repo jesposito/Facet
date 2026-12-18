@@ -274,7 +274,7 @@ func testCaddyfile(t *testing.T, port, upstream, accessLog, defaultLog string) [
 		{"output stdout", "output file " + accessLog},
 		{"localhost:8090", upstream},
 		{"localhost:3000", upstream},
-		{":8080 {", ":" + port + " {"},
+		{":{$FACET_PORT:8080} {", ":" + port + " {"},
 	} {
 		if !strings.Contains(config, swap[0]) {
 			t.Fatalf("Caddyfile no longer contains %q", swap[0])
