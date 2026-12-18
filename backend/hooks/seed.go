@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -63,9 +64,7 @@ func seedMinimalData(app *pocketbase.PocketBase) error {
 	log.Println("This mode is for testing the first-run welcome page.")
 	log.Println("")
 
-	// Create the owner account with a password nobody else knows. It's
-	// handed to the operator in a private file inside the data directory.
-	if err := createDefaultUser(app, newAdminPassword()); err != nil {
+	if err := createOwnerAccount(app); err != nil {
 		return fmt.Errorf("failed to create user: %w", err)
 	}
 
@@ -144,7 +143,7 @@ func seedDevData(app *pocketbase.PocketBase) error {
 
 	// Create default user for frontend admin. Dev mode keeps the well-known
 	// local password so developers can sign straight in.
-	if err := createDefaultUser(app, defaultAdminPassword); err != nil {
+	if err := createDefaultUser(app, defaultAdminPassword, true); err != nil {
 		log.Printf("Warning: %v", err)
 	}
 
@@ -609,11 +608,27 @@ func createDemoUser(app *pocketbase.PocketBase) error {
 	return nil
 }
 
+// createOwnerAccount creates the owner on an empty database. With
+// ADMIN_PASSWORD set, the operator already knows the first password, so no
+// credentials file is written. Otherwise the password is random and handed
+// over in a private file inside the data directory. The variable is only read
+// when the database has no users, so it never resets an existing password.
+func createOwnerAccount(app *pocketbase.PocketBase) error {
+	chosen := os.Getenv("ADMIN_PASSWORD")
+	if chosen == "" {
+		return createDefaultUser(app, newAdminPassword(), true)
+	}
+	if len(chosen) < 8 {
+		return errors.New("ADMIN_PASSWORD must be at least 8 characters")
+	}
+	return createDefaultUser(app, chosen, false)
+}
+
 // createDefaultUser creates the frontend admin user on an empty database.
 // Existing installs already have users, so their accounts and passwords are
 // never touched.
 // Uses direct SQL INSERT because app.Save() silently fails in OnServe hooks (PB v0.23 issue)
-func createDefaultUser(app *pocketbase.PocketBase, password string) error {
+func createDefaultUser(app *pocketbase.PocketBase, password string, writeCredentialsFile bool) error {
 	userCount, _ := app.CountRecords("users")
 	if userCount > 0 {
 		return nil
@@ -641,11 +656,14 @@ func createDefaultUser(app *pocketbase.PocketBase, password string) error {
 	}
 	tokenKey := hex.EncodeToString(tokenBytes)
 
-	handoff, err := writeAdminCredentials(app.DataDir(), email, password)
-	if err != nil {
-		return fmt.Errorf("prepare admin credentials: %w", err)
+	var handoff *adminCredentialsHandoff
+	if writeCredentialsFile {
+		handoff, err = writeAdminCredentials(app.DataDir(), email, password)
+		if err != nil {
+			return fmt.Errorf("prepare admin credentials: %w", err)
+		}
+		defer handoff.release()
 	}
-	defer handoff.release()
 
 	// Direct SQL INSERT
 	query := `INSERT INTO users (id, email, name, password, tokenKey, verified, emailVisibility, avatar, password_changed_from_default)
@@ -660,8 +678,10 @@ func createDefaultUser(app *pocketbase.PocketBase, password string) error {
 	}).Execute()
 
 	if err != nil {
-		if cleanupErr := removeAdminCredentials(app.DataDir(), handoff); cleanupErr != nil {
-			return fmt.Errorf("insert user: %v; %w", err, cleanupErr)
+		if handoff != nil {
+			if cleanupErr := removeAdminCredentials(app.DataDir(), handoff); cleanupErr != nil {
+				return fmt.Errorf("insert user: %v; %w", err, cleanupErr)
+			}
 		}
 		return fmt.Errorf("insert user: %w", err)
 	}
@@ -669,9 +689,14 @@ func createDefaultUser(app *pocketbase.PocketBase, password string) error {
 	log.Println("========================================")
 	log.Println("  Created the admin account")
 	log.Printf("  Email:    %s\n", email)
-	log.Printf("  Credentials file: %s\n", AdminCredentialsPath(app.DataDir()))
-	log.Println("  Read the file, sign in and change the password under Settings.")
-	log.Println("  Delete the credentials file after reading it.")
+	if writeCredentialsFile {
+		log.Printf("  Credentials file: %s\n", AdminCredentialsPath(app.DataDir()))
+		log.Println("  Read the file, sign in and change the password under Settings.")
+		log.Println("  Delete the credentials file after reading it.")
+	} else {
+		log.Println("  Password: the value of ADMIN_PASSWORD.")
+		log.Println("  It only sets this first password. Change it under Settings.")
+	}
 	log.Printf("  Lost it? Run: facet reset-admin-password %s --dir=<data dir>", email)
 	log.Println("========================================")
 	log.Println("")

@@ -49,6 +49,10 @@ A comma-separated list of email addresses allowed to sign in, for example `you@e
 
 Set it before your instance is reachable by anyone else. [Security](SECURITY.md#who-can-sign-in) has the details.
 
+### `ADMIN_PASSWORD`
+
+Optional. The first password for the owner account, at least 8 characters. Facet reads it only when the database has no users yet, so it can't reset the password of an existing install. Leave it unset and Facet generates a random password and writes it to `/data/.admin-credentials` instead, which is the default and what the Compose files and the Unraid template use. Change the password under Settings after the first sign-in.
+
 ### `ENCRYPTION_KEY`
 
 The key used to encrypt stored secrets. At least 32 characters. Generate one with `openssl rand -hex 32` (or `make gen-key` in a checkout). Default: empty, in which case Facet reads `/data/.encryption_key` or creates it on first start.

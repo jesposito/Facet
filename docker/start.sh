@@ -314,10 +314,15 @@ elif [ -n "$DEV_ADMIN_EMAIL" ]; then
 fi
 
 echo "  Admin login: $ADMIN_LOGIN_EMAIL"
-echo "    On a fresh install, the password is in /data/.admin-credentials"
-echo "    (mode 0600, never in the log). Read it, then delete the file."
-echo "    Existing accounts keep their password."
-echo "    Read: docker exec -u facet <container> cat /data/.admin-credentials"
+if [ -n "$ADMIN_PASSWORD" ]; then
+    echo "    On a fresh install, the password is the value of ADMIN_PASSWORD."
+    echo "    Existing accounts keep their password."
+else
+    echo "    On a fresh install, the password is in /data/.admin-credentials"
+    echo "    (mode 0600, never in the log). Read it, then delete the file."
+    echo "    Existing accounts keep their password."
+    echo "    Read: docker exec -u facet <container> cat /data/.admin-credentials"
+fi
 echo "    Recovery: https://github.com/jesposito/Facet/blob/main/docs/UPGRADE.md#locked-out"
 echo ""
 if [ "$ADMIN_ENABLED" = "true" ]; then
