@@ -48,7 +48,9 @@ func RegisterAdminAuth(app *pocketbase.PocketBase) {
 
 	// Hook into password authentication
 	app.OnRecordAuthWithPasswordRequest("users").BindFunc(func(e *core.RecordAuthWithPasswordRequestEvent) error {
-		if len(allowedEmails) == 0 {
+		// PocketBase passes a nil record for an unknown email and answers
+		// 400 itself; a refused address gets the same answer.
+		if len(allowedEmails) == 0 || e.Record == nil {
 			return e.Next()
 		}
 
@@ -59,7 +61,7 @@ func RegisterAdminAuth(app *pocketbase.PocketBase) {
 			}
 		}
 
-		return &AdminDeniedError{Message: "Admin access denied. Your email is not authorized."}
+		return e.BadRequestError("Failed to authenticate.", nil)
 	})
 
 	// Every user is an admin, so open sign-up would hand out admin accounts.
