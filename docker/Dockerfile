@@ -75,6 +75,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libblkid1 \
     libc-bin \
     libc6 \
+    login \
+    passwd \
     libmount1 \
     libsmartcols1 \
     libuuid1 \
