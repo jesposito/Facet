@@ -3,6 +3,22 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.9.0 - December 18, 2026
+
+**Bugs Fixed:**
+- Fall back to /tmp for HOME when the container runs as a non-root user without a passwd entry
+
+**New Features:**
+- Make the container's listening port configurable with FACET_PORT
+
+**Other Changes:**
+- Document FACET_PORT in the configuration guide
+
+**Pull Requests:** [#551](https://github.com/jesposito/Facet/pull/551),
+
+---
+
+
 ## v3.8.17 - December 18, 2026
 
 **Bugs Fixed:**
