@@ -171,12 +171,12 @@ ENV DATA_DIR=/data \
     BUILD_DATE=${BUILD_DATE} \
     GIT_COMMIT=${GIT_COMMIT}
 
-# Single exposed port
+# Single exposed port. FACET_PORT moves the listener; EXPOSE is only a hint.
 EXPOSE 8080
 
 # Health check via Caddy and SvelteKit, with a backend probe
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1
+    CMD wget --no-verbose --tries=1 --spider "http://localhost:${FACET_PORT:-8080}/health" || exit 1
 
 VOLUME ["/data", "/uploads"]
 CMD ["./start.sh"]

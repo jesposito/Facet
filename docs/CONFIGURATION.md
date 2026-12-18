@@ -81,6 +81,14 @@ The **host** port mapped to Caddy's port 8080 in the Compose files. Default: `80
 
 Inside the container, `PORT` means the SvelteKit server's port (`3000`, set by the [Dockerfile](../docker/Dockerfile)). Never pass your `.env` `PORT` into the container.
 
+### `FACET_PORT`
+
+The port Facet listens on inside the container. Default: `8080`. Most installs never set it, because publishing a different host port (`PORT` above) is enough. Set it when the container port itself has to change, for example with host networking or on a platform that expects the app to listen on the port it publishes. The image's health check follows it.
+
+### Running as a fixed user
+
+Besides `PUID`/`PGID` below, the container can be started directly as any non-root user, for example `user: "568:568"` in Compose. It then skips the ownership step, so `/data` and `/uploads` must already be writable by that user.
+
 ### `DATA_PATH` and `UPLOADS_PATH`
 
 Host folders mounted at `/data` and `/uploads` by the Compose files. Defaults: `./data` and `./uploads`. Use absolute paths if you keep data on another disk, for example `/mnt/user/appdata/facet`.

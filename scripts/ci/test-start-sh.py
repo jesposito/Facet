@@ -231,6 +231,27 @@ class StartScriptTest(unittest.TestCase):
         self.assert_stopped("facet", "node", "caddy")
         self.assertLess(elapsed, 2 + 4)
 
+    def run_with_env(self, **extra):
+        env = self.env()
+        env.update(extra)
+        return subprocess.run(["bash", START_SH], cwd=self.work, env=env,
+                              capture_output=True, text=True, timeout=30)
+
+    def test_proxy_health_check_follows_facet_port(self):
+        # The wget stub only answers on 8080, so the check fails and names its URL.
+        proc = self.run_with_env(FACET_PORT="9000")
+        out = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 1, out)
+        self.assertIn("http://127.0.0.1:9000/health", out)
+        self.assert_stopped("facet", "node", "caddy")
+
+    def test_invalid_facet_port_stops_before_anything_starts(self):
+        proc = self.run_with_env(FACET_PORT="80a")
+        out = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 1, out)
+        self.assertIn("FACET_PORT must be a port number", out)
+        self.assertIsNone(self.pid("facet"))
+
     def test_generated_key_saved_private_and_not_logged(self):
         proc, _ = self.run_start(facet="crash")
         out = proc.stdout + proc.stderr
