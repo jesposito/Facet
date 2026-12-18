@@ -3,6 +3,24 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.8.17 - December 18, 2026
+
+**Bugs Fixed:**
+- Prevent path traversal through media thumbnail and admin delete routes
+- Hide two-factor secrets from authentication responses
+- Limit second-factor code guesses per account and log when the limit is reached
+- Use the configured application URL for testimonial email links and refuse verification when it is unset
+- Invalidate earlier Facet visits when the owner changes the password
+- Limit PDF conversion runtime to two minutes
+
+**Other Changes:**
+- Pin release workflow actions to commit SHAs
+
+**Pull Requests:** [#550](https://github.com/jesposito/Facet/pull/550),
+
+---
+
+
 ## v3.8.16 - December 13, 2026
 
 **Bugs Fixed:**
