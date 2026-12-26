@@ -35,6 +35,13 @@ updates:
       security:
         applies-to: security-updates
         patterns: ['*']
+    ignore:
+      # Move the SQLite driver with PocketBase, which tests against one version.
+      - dependency-name: 'modernc.org/*'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
   - package-ecosystem: docker
     directory: /docker
     schedule:
