@@ -513,14 +513,15 @@
 									values: { category }
 								})}
 							>
-								<option value=""
-									>{$t('admin.view_editor.skills_categories.use_section_default')}</option
-								>
-								<option value="grouped"
-									>{$t('admin.view_editor.skills_categories.layout_grouped')}</option
-								>
-								<option value="bars">{$t('admin.view_editor.skills_categories.layout_bars')}</option
-								>
+								<option value="">
+									{$t('admin.view_editor.skills_categories.use_section_default')}
+								</option>
+								<option value="grouped">
+									{$t('admin.view_editor.skills_categories.layout_grouped')}
+								</option>
+								<option value="bars">
+									{$t('admin.view_editor.skills_categories.layout_bars')}
+								</option>
 							</select>
 						{/if}
 

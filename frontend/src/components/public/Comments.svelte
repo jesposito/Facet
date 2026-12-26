@@ -135,9 +135,9 @@
 			</svg>
 			{$t('comments.title')}
 			{#if totalComments > 0}
-				<span class="text-base font-normal text-stone-600 dark:text-stone-300 ms-2"
-					>({totalComments})</span
-				>
+				<span class="text-base font-normal text-stone-600 dark:text-stone-300 ms-2">
+					({totalComments})
+				</span>
 			{/if}
 		</h3>
 

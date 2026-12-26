@@ -24,12 +24,15 @@ const runtimePbUrl = browser
 	: process.env.POCKETBASE_URL || 'http://localhost:8090';
 export const pb = new PocketBase(runtimePbUrl);
 
+// A 401 on save must not sign the owner out: that redirects to login and closes
+// the open editor. The admin layout clears invalid sessions itself.
+pb.autoClearAuthStore(false);
+
 // Expose for debugging (development only)
 if (browser && import.meta.env.DEV) {
 	(window as unknown as { pb: PocketBase }).pb = pb;
 }
 
-// Auth store (SDK 0.28.x uses 'record')
 export const currentUser = writable(pb.authStore.record);
 
 // Flag to skip redundant authRefresh after a fresh login.

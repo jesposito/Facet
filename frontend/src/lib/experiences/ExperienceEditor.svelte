@@ -79,8 +79,10 @@
 		<div class="experience-edit-row">
 			<button type="button" onclick={() => start('text')}>Start a case study</button><button
 				type="button"
-				onclick={() => start('video')}>Start a video course</button
-			><button type="button" onclick={() => start('code')}>Start a code walkthrough</button>
+				onclick={() => start('video')}
+			>
+				Start a video course
+			</button><button type="button" onclick={() => start('code')}>Start a code walkthrough</button>
 		</div>
 	{:else if value.version !== 1}
 		<p role="alert">
@@ -88,13 +90,13 @@
 			be preserved.
 		</p>
 	{:else}
-		<label class="experience-toggle"
-			><input type="checkbox" bind:checked={value.enabled} /> Show this experience on the published project</label
-		>
+		<label class="experience-toggle">
+			<input type="checkbox" bind:checked={value.enabled} /> Show this experience on the published project
+		</label>
 		<div class="experience-edit-row">
-			<button type="button" aria-pressed={preview} onclick={() => (preview = !preview)}
-				>{preview ? 'Return to editor' : 'Preview experience'}</button
-			>
+			<button type="button" aria-pressed={preview} onclick={() => (preview = !preview)}>
+				{preview ? 'Return to editor' : 'Preview experience'}
+			</button>
 		</div>
 		<fieldset>
 			<legend>Page design</legend>
@@ -105,24 +107,26 @@
 					class="experience-design-choice"
 					aria-pressed={!value.design}
 					onclick={() => chooseDesign()}
-					><strong>Original</strong><span
-						>Keep the site's type and the original chapter layout.</span
-					></button
 				>
+					<strong>Original</strong><span>
+						Keep the site's type and the original chapter layout.
+					</span>
+				</button>
 				{#each designs as design}<button
 						type="button"
 						class="experience-design-choice"
 						data-preset={design.id}
 						aria-pressed={value.design?.preset === design.id}
 						onclick={() => chooseDesign(design.id)}
-						><strong>{design.title}</strong><span>{design.description}</span></button
-					>{/each}
+					>
+						<strong>{design.title}</strong><span>{design.description}</span>
+					</button>{/each}
 			</div>
-			{#if value.design}<label
-					>Page width<select bind:value={value.design.width}
-						><option value="standard">Standard</option><option value="wide">Wide</option></select
-					></label
-				>{:else}<p class="hint" id="experience-layout-requirement">
+			{#if value.design}<label>
+					Page width<select bind:value={value.design.width}>
+						<option value="standard">Standard</option><option value="wide">Wide</option>
+					</select>
+				</label>{:else}<p class="hint" id="experience-layout-requirement">
 					Section introduction, player layout and activity layout need a built-in Page design
 					(Playful, Technical or Editorial). Original keeps its original layout; your choices are
 					kept and return when you pick a built-in design.
@@ -130,11 +134,11 @@
 		</fieldset>
 		{#if preview}
 			<div class="experience-edit-row">
-				<label class="experience-toggle"
-					><input type="checkbox" bind:checked={mobile} /> Mobile width</label
-				><label class="experience-toggle"
-					><input type="checkbox" bind:checked={darkPreview} /> Dark preview</label
-				>
+				<label class="experience-toggle">
+					<input type="checkbox" bind:checked={mobile} /> Mobile width
+				</label><label class="experience-toggle">
+					<input type="checkbox" bind:checked={darkPreview} /> Dark preview
+				</label>
 			</div>
 			{#if previewDoc}<div
 					class="experience-preview-frame"
@@ -152,70 +156,79 @@
 			<details class="experience-edit-item" open>
 				<summary>Opening section</summary>
 				<div class="experience-edit-fields">
-					<label
-						>Introduction<textarea rows="4" maxlength="50000" bind:value={value.hero.intro}
-						></textarea></label
-					>
+					<label>
+						Introduction<textarea rows="4" maxlength="50000" bind:value={value.hero.intro}
+						></textarea>
+					</label>
 					<div class="experience-edit-row">
-						<label
-							>Colour<select bind:value={value.hero.tone}
-								>{#each experienceTones as tone}<option value={tone}>{tone}</option>{/each}</select
-							></label
-						><label
-							>Image placement<select bind:value={value.hero.imagePosition}
-								><option value="right">Right</option><option value="left">Left</option></select
-							></label
-						>
+						<label>
+							Colour<select bind:value={value.hero.tone}>
+								{#each experienceTones as tone}<option value={tone}>{tone}</option>{/each}
+							</select>
+						</label><label>
+							Image placement<select bind:value={value.hero.imagePosition}>
+								<option value="right">Right</option><option value="left">Left</option>
+							</select>
+						</label>
 					</div>
-					<label
-						>Image note <span class="hint">Optional short caption over the opening image.</span
-						><input maxlength="200" bind:value={value.hero.imageNote} /></label
-					>
+					<label>
+						Image note <span class="hint">
+							Optional short caption over the opening image.
+						</span><input maxlength="200" bind:value={value.hero.imageNote} />
+					</label>
 					{#if value.hero.image}<SingleMediaPicker
 							label="Opening image"
 							bind:value={value.hero.image.src}
 							{onchange}
-						/><label
-							>Image description<input maxlength="500" bind:value={value.hero.image.alt} /></label
-						><button
+						/><label>
+							Image description<input maxlength="500" bind:value={value.hero.image.alt} />
+						</label><button
 							type="button"
 							onclick={() => {
 								if (value) delete value.hero.image;
 								onchange?.();
-							}}>Remove opening image</button
+							}}
 						>
+							Remove opening image
+						</button>
 					{:else}<button
 							type="button"
 							onclick={() => {
 								if (value) value.hero.image = { src: '', alt: '' };
 								onchange?.();
-							}}>Add opening image</button
-						>{/if}
+							}}
+						>
+							Add opening image
+						</button>{/if}
 					{#if value.hero.action}<div class="experience-edit-row">
-							<label
-								>Button label<input maxlength="200" bind:value={value.hero.action.label} /></label
-							><label
-								>Button link<input
+							<label>
+								Button label<input maxlength="200" bind:value={value.hero.action.label} />
+							</label><label>
+								Button link<input
 									maxlength="2048"
 									bind:value={value.hero.action.href}
 									placeholder="#first-section or https://…"
-								/></label
-							>
+								/>
+							</label>
 						</div>
 						<button
 							type="button"
 							onclick={() => {
 								if (value) delete value.hero.action;
 								onchange?.();
-							}}>Remove button</button
+							}}
 						>
+							Remove button
+						</button>
 					{:else}<button
 							type="button"
 							onclick={() => {
 								if (value) value.hero.action = { label: '', href: '' };
 								onchange?.();
-							}}>Add button</button
-						>{/if}
+							}}
+						>
+							Add button
+						</button>{/if}
 				</div>
 			</details>
 			{#each value.sections as section, si (section.id)}
@@ -223,52 +236,58 @@
 					<summary>Section {si + 1}: {section.title || 'Untitled'}</summary>
 					<div class="experience-edit-fields">
 						<label>Heading<input maxlength="200" bind:value={section.title} /></label>
-						<label
-							>Introduction<textarea rows="3" maxlength="50000" bind:value={section.intro}
-							></textarea></label
-						>
+						<label>
+							Introduction<textarea rows="3" maxlength="50000" bind:value={section.intro}
+							></textarea>
+						</label>
 						<p class="hint">Link directly to this section with #{section.id}</p>
 						<div class="experience-edit-row">
-							<label
-								>Colour<select bind:value={section.tone}
-									>{#each experienceTones as tone}<option value={tone}>{tone}</option
-										>{/each}</select
-								></label
-							><label
-								>Layout<select bind:value={section.layout}
-									><option value="stack">One column</option><option value="split"
-										>Two columns</option
-									></select
-								></label
-							>
+							<label>
+								Colour<select bind:value={section.tone}>
+									{#each experienceTones as tone}<option value={tone}>{tone}</option>{/each}
+								</select>
+							</label><label>
+								Layout<select bind:value={section.layout}>
+									<option value="stack">One column</option><option value="split">
+										Two columns
+									</option>
+								</select>
+							</label>
 						</div>
 						<div class="experience-edit-row">
 							<button
 								type="button"
 								disabled={si === 0}
-								onclick={() => value && move(value.sections, si, -1)}>Move section up</button
-							><button
+								onclick={() => value && move(value.sections, si, -1)}
+							>
+								Move section up
+							</button><button
 								type="button"
 								disabled={si === value.sections.length - 1}
-								onclick={() => value && move(value.sections, si, 1)}>Move section down</button
-							><button
+								onclick={() => value && move(value.sections, si, 1)}
+							>
+								Move section down
+							</button><button
 								type="button"
 								onclick={() => {
 									value?.sections.splice(si, 1);
 									onchange?.();
-								}}>Remove section</button
+								}}
 							>
+								Remove section
+							</button>
 						</div>
-						<label
-							>Section introduction<select
+						<label>
+							Section introduction<select
 								bind:value={section.headingLayout}
 								disabled={!layoutsEnabled}
 								aria-describedby={layoutsEnabled ? undefined : `section-layout-note-${section.id}`}
-								><option value={undefined}>Original</option><option value="stack"
-									>Heading above text</option
-								><option value="split">Heading beside text</option></select
-							></label
-						>
+							>
+								<option value={undefined}>Original</option><option value="stack">
+									Heading above text
+								</option><option value="split">Heading beside text</option>
+							</select>
+						</label>
 						{#if !layoutsEnabled}<p class="hint" id="section-layout-note-{section.id}">
 								Needs a built-in Page design: Playful, Technical or Editorial.
 							</p>{/if}
@@ -285,18 +304,24 @@
 										<button
 											type="button"
 											disabled={bi === 0}
-											onclick={() => move(section.blocks, bi, -1)}>Move block up</button
-										><button
+											onclick={() => move(section.blocks, bi, -1)}
+										>
+											Move block up
+										</button><button
 											type="button"
 											disabled={bi === section.blocks.length - 1}
-											onclick={() => move(section.blocks, bi, 1)}>Move block down</button
-										><button
+											onclick={() => move(section.blocks, bi, 1)}
+										>
+											Move block down
+										</button><button
 											type="button"
 											onclick={() => {
 												section.blocks.splice(bi, 1);
 												onchange?.();
-											}}>Remove block</button
+											}}
 										>
+											Remove block
+										</button>
 									</div>
 								</div>
 							</details>
@@ -308,8 +333,10 @@
 									onclick={() => {
 										section.blocks.push(newBlock(type));
 										onchange?.();
-									}}>Add {type}</button
-								>{/each}
+									}}
+								>
+									Add {type}
+								</button>{/each}
 						</div>
 					</div>
 				</details>
@@ -327,8 +354,10 @@
 						blocks: []
 					});
 					onchange?.();
-				}}>Add section</button
+				}}
 			>
+				Add section
+			</button>
 		{/if}
 	{/if}
 </div>

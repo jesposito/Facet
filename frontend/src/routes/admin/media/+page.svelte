@@ -1123,9 +1123,9 @@
 				</select>
 			</div>
 			<div class="flex items-center gap-2">
-				<label class="label mb-0" for="collection-filter"
-					>{$t('admin.media.filter_collection')}</label
-				>
+				<label class="label mb-0" for="collection-filter">
+					{$t('admin.media.filter_collection')}
+				</label>
 				<select
 					id="collection-filter"
 					class="input"
@@ -1193,11 +1193,11 @@
 		<div
 			class="flex items-center justify-end gap-3 text-sm text-gray-600 dark:text-gray-400 flex-wrap"
 		>
-			<span
-				>{$t('admin.media.stats_files', { values: { count: stats.totalFiles } })} • {humanSize(
+			<span>
+				{$t('admin.media.stats_files', { values: { count: stats.totalFiles } })} • {humanSize(
 					stats.totalSize
-				)}</span
-			>
+				)}
+			</span>
 			<span
 				class="inline-flex items-center gap-1 px-2 py-1 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
 			>
@@ -1211,42 +1211,42 @@
 		</div>
 		<div class="flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-400">
 			<div class="flex flex-wrap gap-3">
-				<span
-					>{$t('admin.media.stats_storage', {
+				<span>
+					{$t('admin.media.stats_storage', {
 						values: { size: humanSize(stats.storageSize), count: stats.storageFiles }
-					})}</span
-				>
-				<span
-					>{$t('admin.media.stats_referenced', {
+					})}
+				</span>
+				<span>
+					{$t('admin.media.stats_referenced', {
 						values: { size: humanSize(stats.referencedSize) }
-					})}</span
-				>
-				<span
-					>{$t('admin.media.stats_orphan_size', {
+					})}
+				</span>
+				<span>
+					{$t('admin.media.stats_orphan_size', {
 						values: { size: humanSize(stats.orphanSize), count: stats.orphanFiles }
-					})}</span
-				>
+					})}
+				</span>
 			</div>
 			<div class="flex flex-wrap gap-2 items-center">
 				{#if selectedOrphans.size > 0}
-					<span class="text-gray-700 dark:text-gray-200"
-						>{$t('admin.media.selected_orphans', { values: { count: selectedOrphans.size } })}</span
-					>
+					<span class="text-gray-700 dark:text-gray-200">
+						{$t('admin.media.selected_orphans', { values: { count: selectedOrphans.size } })}
+					</span>
 					<button class="btn btn-danger" onclick={bulkDeleteSelected}>
 						{$t('admin.media.delete_selected')}
 					</button>
-					<button class="btn btn-ghost btn-sm" onclick={clearSelection}
-						>{$t('admin.media.clear_selection')}</button
-					>
+					<button class="btn btn-ghost btn-sm" onclick={clearSelection}>
+						{$t('admin.media.clear_selection')}
+					</button>
 				{:else if statusFilter !== 'referenced'}
 					<button class="btn btn-secondary btn-sm" onclick={selectVisibleOrphans}>
 						{$t('admin.media.select_visible_orphans')}
 					</button>
 				{/if}
 				{#if selectedItems.length > 0}
-					<span class="text-gray-700 dark:text-gray-200"
-						>{$t('admin.media.selected_items', { values: { count: selectedItems.length } })}</span
-					>
+					<span class="text-gray-700 dark:text-gray-200">
+						{$t('admin.media.selected_items', { values: { count: selectedItems.length } })}
+					</span>
 					{#if availableTags.length > 0}
 						<button class="btn btn-secondary" onclick={openBulkTagModal}>
 							{$t('admin.media.bulk_tag_button')}
@@ -1259,8 +1259,10 @@
 						class="btn btn-ghost btn-sm"
 						onclick={() => {
 							selectedItems = [];
-						}}>{$t('admin.media.clear_selection')}</button
+						}}
 					>
+						{$t('admin.media.clear_selection')}
+					</button>
 				{:else if statusFilter !== 'orphans'}
 					<button class="btn btn-secondary btn-sm" onclick={selectVisibleForBulk}>
 						{$t('admin.media.select_visible')}
@@ -1300,9 +1302,9 @@
 			<div class="space-y-2">
 				{#each fileProgresses as fp}
 					<div class="flex items-center gap-2">
-						<span class="text-sm truncate w-32 text-gray-700 dark:text-gray-300" title={fp.name}
-							>{fp.name}</span
-						>
+						<span class="text-sm truncate w-32 text-gray-700 dark:text-gray-300" title={fp.name}>
+							{fp.name}
+						</span>
 						<div class="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden">
 							<div
 								class="h-full transition-all duration-200 {fp.status === 'error'
@@ -1509,32 +1511,39 @@
 							></th>
 							<th
 								class="px-2 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase w-14"
-								>{$t('admin.media.table_preview')}</th
 							>
+								{$t('admin.media.table_preview')}
+							</th>
 							<th
 								class="px-3 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
-								>{$t('admin.media.table_file')}</th
 							>
+								{$t('admin.media.table_file')}
+							</th>
 							<th
 								class="px-3 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase hidden md:table-cell w-20"
-								>{$t('admin.media.table_type')}</th
 							>
+								{$t('admin.media.table_type')}
+							</th>
 							<th
 								class="px-3 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase hidden lg:table-cell w-20"
-								>{$t('admin.media.table_size')}</th
 							>
+								{$t('admin.media.table_size')}
+							</th>
 							<th
 								class="px-3 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase hidden lg:table-cell w-24"
-								>{$t('admin.media.table_uploaded')}</th
 							>
+								{$t('admin.media.table_uploaded')}
+							</th>
 							<th
 								class="px-3 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase hidden md:table-cell w-24"
-								>{$t('admin.media.table_used_by')}</th
 							>
+								{$t('admin.media.table_used_by')}
+							</th>
 							<th
 								class="px-2 py-2 text-right text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase w-28"
-								>{$t('admin.media.table_actions')}</th
 							>
+								{$t('admin.media.table_actions')}
+							</th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -1608,9 +1617,9 @@
 												{item.display_name || item.filename}
 											</a>
 											{#if item.display_name && item.display_name !== item.filename}
-												<span class="text-xs text-gray-500 dark:text-gray-400 truncate block"
-													>{item.filename}</span
-												>
+												<span class="text-xs text-gray-500 dark:text-gray-400 truncate block">
+													{item.filename}
+												</span>
 											{/if}
 										</div>
 										{#if item.orphan}
@@ -1641,9 +1650,9 @@
 												</span>
 											{/each}
 											{#if item.tags.length > 2}
-												<span class="text-xs text-gray-500 dark:text-gray-400"
-													>+{item.tags.length - 2}</span
-												>
+												<span class="text-xs text-gray-500 dark:text-gray-400">
+													+{item.tags.length - 2}
+												</span>
 											{/if}
 										{/if}
 									</div>
@@ -1657,8 +1666,10 @@
 								</td>
 								<td class="px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hidden lg:table-cell">
 									{humanSize(item.size)}{#if item.width && item.height}<span
-											class="text-gray-400 dark:text-gray-500 mx-1">•</span
-										><span class="text-xs">{item.width}×{item.height}</span>{/if}
+											class="text-gray-400 dark:text-gray-500 mx-1"
+										>
+											•
+										</span><span class="text-xs">{item.width}×{item.height}</span>{/if}
 								</td>
 								<td class="px-3 py-2 text-xs text-gray-700 dark:text-gray-200 hidden lg:table-cell">
 									{formatDate(item.uploaded_at, { month: 'short', day: 'numeric' })}
@@ -1689,9 +1700,9 @@
 											{/if}
 										</div>
 									{:else if item.orphan}
-										<span class="text-amber-600 dark:text-amber-400 text-xs"
-											>{$t('admin.media.badge_orphan')}</span
-										>
+										<span class="text-amber-600 dark:text-amber-400 text-xs">
+											{$t('admin.media.badge_orphan')}
+										</span>
 									{:else}
 										<span class="text-gray-400 dark:text-gray-500 text-xs">—</span>
 									{/if}
@@ -1864,9 +1875,9 @@
 					</p>
 				</div>
 				<div>
-					<label class="label" for="edit-description"
-						>{$t('admin.media.edit_description_label')}</label
-					>
+					<label class="label" for="edit-description">
+						{$t('admin.media.edit_description_label')}
+					</label>
 					<textarea
 						id="edit-description"
 						class="input min-h-[80px] transition-shadow focus:ring-2 focus:ring-primary-500/20"
@@ -1938,9 +1949,9 @@
 							/>
 						</div>
 						<div>
-							<label class="label" for="edit-thumbnail"
-								>{$t('admin.media.edit_thumbnail_label')}</label
-							>
+							<label class="label" for="edit-thumbnail">
+								{$t('admin.media.edit_thumbnail_label')}
+							</label>
 							<input
 								id="edit-thumbnail"
 								class="input transition-shadow focus:ring-2 focus:ring-primary-500/20"

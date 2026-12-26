@@ -174,9 +174,9 @@
 		<form onsubmit={preventDefault(handleSubmit)} class="space-y-4">
 			<!-- Current Password -->
 			<div>
-				<label for="current-password" class="label"
-					>{$t('admin.password_modal.current_password_label')}</label
-				>
+				<label for="current-password" class="label">
+					{$t('admin.password_modal.current_password_label')}
+				</label>
 				<input
 					type="password"
 					id="current-password"
@@ -192,9 +192,9 @@
 
 			<!-- New Password -->
 			<div>
-				<label for="new-password" class="label"
-					>{$t('admin.password_modal.new_password_label')}</label
-				>
+				<label for="new-password" class="label">
+					{$t('admin.password_modal.new_password_label')}
+				</label>
 				<input
 					type="password"
 					id="new-password"
@@ -238,9 +238,9 @@
 
 			<!-- Confirm Password -->
 			<div>
-				<label for="confirm-password" class="label"
-					>{$t('admin.password_modal.confirm_password_label')}</label
-				>
+				<label for="confirm-password" class="label">
+					{$t('admin.password_modal.confirm_password_label')}
+				</label>
 				<input
 					type="password"
 					id="confirm-password"

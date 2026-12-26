@@ -41,8 +41,10 @@
 					if (!showStudents) return;
 
 					loadStudents(editingCourse!.id);
-				}}>{$t('admin.courses.show_hide_enrollment')}</button
+				}}
 			>
+				{$t('admin.courses.show_hide_enrollment')}
+			</button>
 		</div>
 
 		{#if showStudents}
@@ -118,21 +120,21 @@
 						<table class="w-full text-sm">
 							<thead>
 								<tr class="border-b border-gray-200 dark:border-gray-700">
-									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400"
-										>{$t('admin.courses.col_email')}</th
-									>
-									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400"
-										>{$t('admin.courses.col_progress')}</th
-									>
-									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400"
-										>{$t('admin.courses.col_lessons')}</th
-									>
-									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400"
-										>{$t('admin.courses.col_last_active')}</th
-									>
-									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400"
-										>{$t('admin.courses.col_certificate')}</th
-									>
+									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400">
+										{$t('admin.courses.col_email')}
+									</th>
+									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400">
+										{$t('admin.courses.col_progress')}
+									</th>
+									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400">
+										{$t('admin.courses.col_lessons')}
+									</th>
+									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400">
+										{$t('admin.courses.col_last_active')}
+									</th>
+									<th class="text-left py-2 px-3 font-medium text-gray-500 dark:text-gray-400">
+										{$t('admin.courses.col_certificate')}
+									</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -149,14 +151,14 @@
 														style="width: {Math.min(student.progress_percent, 100)}%"
 													></div>
 												</div>
-												<span class="text-xs text-gray-500 dark:text-gray-400"
-													>{Math.round(student.progress_percent)}%</span
-												>
+												<span class="text-xs text-gray-500 dark:text-gray-400">
+													{Math.round(student.progress_percent)}%
+												</span>
 											</div>
 										</td>
-										<td class="py-2 px-3 text-gray-600 dark:text-gray-400"
-											>{student.lessons_completed}/{student.total_lessons}</td
-										>
+										<td class="py-2 px-3 text-gray-600 dark:text-gray-400">
+											{student.lessons_completed}/{student.total_lessons}
+										</td>
 										<td class="py-2 px-3 text-gray-600 dark:text-gray-400">
 											{#if student.last_accessed}
 												{new Date(student.last_accessed).toLocaleDateString()}

@@ -511,17 +511,19 @@
 						<div class="flex items-center gap-3">
 							<span
 								class="text-xs text-gray-600 dark:text-gray-400 w-24 truncate"
-								title={src.source}>{src.source}</span
+								title={src.source}
 							>
+								{src.source}
+							</span>
 							<div class="flex-1 bg-gray-100 dark:bg-gray-800 rounded-full h-2 overflow-hidden">
 								<div
 									class="bg-primary-500 h-full rounded-full transition-all"
 									style="width: {(src.count / maxCount) * 100}%"
 								></div>
 							</div>
-							<span class="text-xs font-medium text-gray-700 dark:text-gray-300 w-8 text-right"
-								>{src.count}</span
-							>
+							<span class="text-xs font-medium text-gray-700 dark:text-gray-300 w-8 text-right">
+								{src.count}
+							</span>
 						</div>
 					{/each}
 				</div>
@@ -532,9 +534,9 @@
 	<!-- Search + Filters -->
 	<div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
 		<div class="flex-1 w-full sm:w-auto">
-			<label for="subscriber-search" class="sr-only"
-				>{$t('admin.subscribers.search_placeholder')}</label
-			>
+			<label for="subscriber-search" class="sr-only">
+				{$t('admin.subscribers.search_placeholder')}
+			</label>
 			<input
 				type="search"
 				id="subscriber-search"
@@ -684,28 +686,40 @@
 							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.subscribers.col_email')}</th
+								scope="col"
 							>
+								{$t('admin.subscribers.col_email')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.subscribers.col_name')}</th
+								scope="col"
 							>
+								{$t('admin.subscribers.col_name')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.subscribers.col_source')}</th
+								scope="col"
 							>
+								{$t('admin.subscribers.col_source')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.subscribers.col_status')}</th
+								scope="col"
 							>
+								{$t('admin.subscribers.col_status')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.subscribers.col_date')}</th
+								scope="col"
 							>
+								{$t('admin.subscribers.col_date')}
+							</th>
 							<th
 								class="text-right py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.subscribers.col_actions')}</th
+								scope="col"
 							>
+								{$t('admin.subscribers.col_actions')}
+							</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -738,9 +752,9 @@
 										{getStatusLabel(sub.status)}
 									</span>
 								</td>
-								<td class="py-3 px-4 text-gray-600 dark:text-gray-400"
-									>{formatSubscriberDate(sub.created)}</td
-								>
+								<td class="py-3 px-4 text-gray-600 dark:text-gray-400">
+									{formatSubscriberDate(sub.created)}
+								</td>
 								<td class="py-3 px-4 text-right">
 									<button
 										type="button"

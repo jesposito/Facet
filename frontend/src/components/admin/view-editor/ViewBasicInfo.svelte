@@ -86,9 +86,9 @@
 </div>
 
 <div>
-	<label for="description" class="label"
-		>{$t('admin.view_editor.basic_info.description_label')}</label
-	>
+	<label for="description" class="label">
+		{$t('admin.view_editor.basic_info.description_label')}
+	</label>
 	<textarea
 		id="description"
 		bind:value={description}

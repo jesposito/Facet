@@ -71,9 +71,9 @@
 			<p role="status" class="w-full text-center text-sm text-emerald-700 dark:text-emerald-400">
 				{$t('public.commerce.certificate_page.verified')}
 			</p>
-			<button type="button" class="btn btn-primary" onclick={() => window.print()}
-				>{$t('public.commerce.certificate_page.print')}</button
-			>
+			<button type="button" class="btn btn-primary" onclick={() => window.print()}>
+				{$t('public.commerce.certificate_page.print')}
+			</button>
 			<a href="/" class="btn btn-secondary">{$t('public.commerce.common.homepage')}</a>
 		</div>
 	</div>

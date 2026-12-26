@@ -574,9 +574,9 @@
 		<p class="text-sm text-gray-600 dark:text-gray-400">
 			Add contact methods with per-view visibility and anti-scraping protection.
 		</p>
-		<button class="btn btn-primary" onclick={openNewForm} disabled={!canWrite}
-			>{$t('admin.content.common.new_button', { values: { type: 'Contact' } })}</button
-		>
+		<button class="btn btn-primary" onclick={openNewForm} disabled={!canWrite}>
+			{$t('admin.content.common.new_button', { values: { type: 'Contact' } })}
+		</button>
 	</div>
 
 	{#if showRecoveryBanner && recoveryData && canWrite}
@@ -848,9 +848,9 @@
 			<p class="text-gray-500 dark:text-gray-400 mb-4">
 				Add your first contact method with privacy protection settings.
 			</p>
-			<button class="btn btn-primary" onclick={openNewForm} disabled={!canWrite}
-				>+ Add Your First Contact</button
-			>
+			<button class="btn btn-primary" onclick={openNewForm} disabled={!canWrite}>
+				+ Add Your First Contact
+			</button>
 		</div>
 	{:else if filteredContacts.length === 0}
 		<div class="card p-8 text-center">

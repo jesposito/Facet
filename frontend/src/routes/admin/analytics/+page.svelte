@@ -206,9 +206,9 @@
 						{#each popularViews as view}
 							<div>
 								<div class="flex justify-between text-sm mb-1">
-									<span class="text-gray-700 dark:text-gray-300 truncate"
-										>{view.view_slug || view.view_id}</span
-									>
+									<span class="text-gray-700 dark:text-gray-300 truncate">
+										{view.view_slug || view.view_id}
+									</span>
 									<span class="text-gray-500 dark:text-gray-400 ml-2 shrink-0">{view.count}</span>
 								</div>
 								<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
@@ -264,9 +264,9 @@
 								<div
 									class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm"
 								>
-									<span class="text-gray-700 dark:text-gray-300"
-										>{country.country_code || '??'}</span
-									>
+									<span class="text-gray-700 dark:text-gray-300">
+										{country.country_code || '??'}
+									</span>
 									<span class="text-gray-500 dark:text-gray-400">{country.count}</span>
 								</div>
 							{/each}
@@ -296,9 +296,9 @@
 											<td class="py-2 text-gray-700 dark:text-gray-300">{utm.source}</td>
 											<td class="py-2 text-gray-600 dark:text-gray-400">{utm.medium}</td>
 											<td class="py-2 text-gray-600 dark:text-gray-400">{utm.campaign}</td>
-											<td class="py-2 text-right font-medium text-gray-900 dark:text-white"
-												>{utm.count}</td
-											>
+											<td class="py-2 text-right font-medium text-gray-900 dark:text-white">
+												{utm.count}
+											</td>
 										</tr>
 									{/each}
 								</tbody>

@@ -117,13 +117,14 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
-											/></svg
-										>
+											/>
+										</svg>
 										{$t('public.talks.video')}
 									</a>
 								{/if}
@@ -143,13 +144,14 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-											/></svg
-										>
+											/>
+										</svg>
 										{$t('public.talks.slides')}
 									</a>
 								{/if}
@@ -168,13 +170,14 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M17 8l4 4m0 0l-4 4m4-4H3"
-											/></svg
-										>
+											/>
+										</svg>
 									</a>
 								{/if}
 							</div>
@@ -227,7 +230,8 @@
 										viewBox="0 0 24 24"
 										stroke="currentColor"
 										aria-hidden="true"
-										><path
+									>
+										<path
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											stroke-width="1.5"
@@ -237,8 +241,8 @@
 											stroke-linejoin="round"
 											stroke-width="1.5"
 											d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-										/></svg
-									>
+										/>
+									</svg>
 									<span class="text-sm font-medium">{$t('public.talks.watch_video')}</span>
 								</a>
 							</div>
@@ -253,13 +257,14 @@
 								viewBox="0 0 24 24"
 								stroke="currentColor"
 								aria-hidden="true"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="1.5"
 									d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
-								/></svg
-							>
+								/>
+							</svg>
 						</div>
 					{/if}
 					<div class="p-4">
@@ -278,8 +283,9 @@
 									rel="noopener noreferrer"
 									aria-label={$t('public.talks.watch_video_for', { values: { title: talk.title } })}
 									class="text-sm text-primary-600 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 dark:focus-visible:ring-primary-400 rounded-sm"
-									>{$t('public.talks.video')}</a
 								>
+									{$t('public.talks.video')}
+								</a>
 							{/if}
 							{#if talk.slides_url}
 								<a
@@ -288,8 +294,9 @@
 									rel="noopener noreferrer"
 									aria-label={$t('public.talks.view_slides_for', { values: { title: talk.title } })}
 									class="text-sm text-primary-600 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 dark:focus-visible:ring-primary-400 rounded-sm"
-									>{$t('public.talks.slides')}</a
 								>
+									{$t('public.talks.slides')}
+								</a>
 							{/if}
 							{#if talk.slug}
 								<a
@@ -298,8 +305,9 @@
 										values: { title: talk.title }
 									})}
 									class="text-sm text-primary-600 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 dark:focus-visible:ring-primary-400 rounded-sm"
-									>{$t('public.talks.view_details')}</a
 								>
+									{$t('public.talks.view_details')}
+								</a>
 							{/if}
 						</div>
 					</div>
@@ -351,7 +359,8 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="1.5"
@@ -361,8 +370,8 @@
 												stroke-linejoin="round"
 												stroke-width="1.5"
 												d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-											/></svg
-										>
+											/>
+										</svg>
 										<span class="text-sm font-medium">{$t('public.talks.watch_video')}</span>
 									</a>
 								</div>
@@ -377,13 +386,14 @@
 									viewBox="0 0 24 24"
 									stroke="currentColor"
 									aria-hidden="true"
-									><path
+								>
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="1.5"
 										d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
-									/></svg
-								>
+									/>
+								</svg>
 							</div>
 						{/if}
 
@@ -400,20 +410,23 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-											/></svg
-										>
+											/>
+										</svg>
 										{#if talk.event_url}
 											<a
 												href={safeHref(talk.event_url)}
 												target="_blank"
 												rel="noopener noreferrer"
-												class="hover:text-primary-600 dark:hover:text-primary-400">{talk.event}</a
+												class="hover:text-primary-600 dark:hover:text-primary-400"
 											>
+												{talk.event}
+											</a>
 										{:else}
 											{talk.event}
 										{/if}
@@ -427,13 +440,14 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-											/></svg
-										>
+											/>
+										</svg>
 										{formatCalendarDate(talk.date, {
 											month: 'long',
 											day: 'numeric',
@@ -449,7 +463,8 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
@@ -459,8 +474,8 @@
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-											/></svg
-										>
+											/>
+										</svg>
 										{talk.location}
 									</span>
 								{/if}
@@ -489,7 +504,8 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
@@ -499,8 +515,8 @@
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-											/></svg
-										>
+											/>
+										</svg>
 										{$t('public.talks.watch_video')}
 									</a>
 								{/if}
@@ -520,13 +536,14 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-											/></svg
-										>
+											/>
+										</svg>
 										{$t('public.talks.view_slides')}
 									</a>
 								{/if}
@@ -545,13 +562,14 @@
 											viewBox="0 0 24 24"
 											stroke="currentColor"
 											aria-hidden="true"
-											><path
+										>
+											<path
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												stroke-width="2"
 												d="M17 8l4 4m0 0l-4 4m4-4H3"
-											/></svg
-										>
+											/>
+										</svg>
 									</a>
 								{/if}
 							</div>

@@ -310,9 +310,9 @@
 					<ul class="space-y-1">
 						{#each availableScopes as scope}
 							<li class="flex gap-2">
-								<code class="font-mono text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded"
-									>{scope}</code
-								>
+								<code class="font-mono text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">
+									{scope}
+								</code>
 								<span>{$t(`admin.api_keys.scope_descriptions.${scope}`)}</span>
 							</li>
 						{/each}
@@ -398,8 +398,9 @@
 											<span class="text-sm">
 												<code
 													class="font-mono text-xs px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded"
-													>{scope}</code
 												>
+													{scope}
+												</code>
 												<span class="text-gray-700 dark:text-gray-300 ml-1">
 													{$t(`admin.api_keys.scope_descriptions.${scope}`)}
 												</span>
@@ -550,9 +551,9 @@
 										</span>
 									</td>
 									<td class="py-3 px-4">
-										<code class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded font-mono"
-											>{key.key_prefix}…</code
-										>
+										<code class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded font-mono">
+											{key.key_prefix}…
+										</code>
 									</td>
 									<td class="py-3 px-4">
 										<div class="flex flex-wrap gap-1">
@@ -660,8 +661,9 @@
 					<div class="mt-4 flex items-stretch gap-2">
 						<code
 							class="flex-1 px-4 py-3 bg-gray-900 text-green-400 rounded font-mono text-sm break-all select-all"
-							>{createdKey}</code
 						>
+							{createdKey}
+						</code>
 						<button
 							type="button"
 							class="btn {copied ? 'btn-success' : 'btn-primary'} shrink-0"

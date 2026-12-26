@@ -79,9 +79,9 @@
 			/>
 			<div class="flex-1 min-w-0">
 				<header class="flex flex-wrap items-center gap-2 mb-1">
-					<span class="font-medium text-stone-900 dark:text-white text-sm"
-						>{comment.author_name}</span
-					>
+					<span class="font-medium text-stone-900 dark:text-white text-sm">
+						{comment.author_name}
+					</span>
 					{#if comment.is_pinned}
 						<span
 							class="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded"
@@ -182,9 +182,9 @@
 							/>
 							<div class="flex-1 min-w-0">
 								<header class="flex flex-wrap items-center gap-2 mb-1">
-									<span class="font-medium text-stone-900 dark:text-white text-sm"
-										>{reply.author_name}</span
-									>
+									<span class="font-medium text-stone-900 dark:text-white text-sm">
+										{reply.author_name}
+									</span>
 									{#if reply.is_admin_reply}
 										<span
 											class="px-1.5 py-0.5 text-xs font-medium bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded"

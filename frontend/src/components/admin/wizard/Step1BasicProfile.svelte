@@ -30,9 +30,10 @@
 
 	<div class="space-y-4">
 		<div>
-			<label for="wizard-name" class="label"
-				>{$t('admin.wizard.full_name')} {$t('admin.wizard.required_field')}</label
-			>
+			<label for="wizard-name" class="label">
+				{$t('admin.wizard.full_name')}
+				{$t('admin.wizard.required_field')}
+			</label>
 			<input
 				type="text"
 				id="wizard-name"
@@ -44,9 +45,10 @@
 		</div>
 
 		<div>
-			<label for="wizard-headline" class="label"
-				>{$t('admin.wizard.professional_title')} {$t('admin.wizard.required_field')}</label
-			>
+			<label for="wizard-headline" class="label">
+				{$t('admin.wizard.professional_title')}
+				{$t('admin.wizard.required_field')}
+			</label>
 			<input
 				type="text"
 				id="wizard-headline"

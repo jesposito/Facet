@@ -118,3 +118,39 @@ test('an existing skill draft waits for a successful list read and updates its o
 		expect(deleted.ok(), await deleted.text()).toBe(true);
 	}
 });
+
+test('a rejected save keeps the owner signed in with the editor open', async ({
+	page,
+	request
+}) => {
+	await seedAdminSession(page, request);
+	await page.addInitScript(() => {
+		localStorage.setItem(
+			'autosave-admin-skills',
+			JSON.stringify({
+				data: { name: 'Unsaved skill', category: 'Tools', visibility: 'private' },
+				savedAt: Date.now(),
+				isEditing: false
+			})
+		);
+	});
+	await page.route('**/api/collections/skills/records*', (route) =>
+		route.request().method() === 'POST'
+			? route.fulfill({ status: 401, json: { status: 401, message: 'Injected rejection' } })
+			: route.continue()
+	);
+	await page.goto('/admin/skills');
+	await page.getByRole('button', { name: 'Restore Draft', exact: true }).click();
+	await expect(page.locator('#name')).toHaveValue('Unsaved skill');
+	const rejected = page.waitForResponse(
+		(res) => res.request().method() === 'POST' && res.status() === 401
+	);
+	await page.locator('#name').press('Enter');
+	await rejected;
+	await expect(page.getByText('Failed to save skill', { exact: true })).toBeVisible();
+	await expect(page).toHaveURL(/\/admin\/skills$/);
+	await expect(page.locator('#name')).toHaveValue('Unsaved skill');
+	expect(
+		await page.evaluate(() => JSON.parse(localStorage.getItem('pocketbase_auth') ?? '{}').token)
+	).toBeTruthy();
+});

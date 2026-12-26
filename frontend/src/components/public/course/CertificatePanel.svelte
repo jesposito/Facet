@@ -50,9 +50,9 @@
 			{/if}
 			{$t('public.commerce.certificate.verify')}
 		</p>
-		<a href={certificatePath(cert.certificate_id)} class="btn btn-primary mt-4"
-			>{$t('public.commerce.certificate.view')}</a
-		>
+		<a href={certificatePath(cert.certificate_id)} class="btn btn-primary mt-4">
+			{$t('public.commerce.certificate.view')}
+		</a>
 	</section>
 {:else if courseCompleted && certificate.status === 'missing'}
 	<section

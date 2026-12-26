@@ -197,9 +197,9 @@
 				<option value="free">{$t('admin.pricing.filter_free')}</option>
 				<option value="paid">{$t('admin.pricing.filter_paid')}</option>
 			</select>
-			<span class="text-sm text-gray-500 dark:text-gray-400"
-				>{$t('admin.pricing.item_count', { values: { count: filteredItems.length } })}</span
-			>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				{$t('admin.pricing.item_count', { values: { count: filteredItems.length } })}
+			</span>
 		</div>
 
 		<!-- Bulk action bar -->
@@ -222,8 +222,9 @@
 					<div class="relative">
 						<span
 							class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 text-sm"
-							>$</span
 						>
+							$
+						</span>
 						<input
 							type="number"
 							bind:value={bulkPrice}
@@ -275,22 +276,30 @@
 								aria-label={$t('admin.pricing.select_all')}
 							/>
 						</th>
-						<th scope="col" class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-400"
-							>{$t('admin.pricing.col_title')}</th
+						<th
+							scope="col"
+							class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-400"
 						>
+							{$t('admin.pricing.col_title')}
+						</th>
 						<th
 							scope="col"
 							class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-400 hidden sm:table-cell"
-							>{$t('admin.pricing.col_type')}</th
 						>
-						<th scope="col" class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-400"
-							>{$t('admin.pricing.col_tier')}</th
+							{$t('admin.pricing.col_type')}
+						</th>
+						<th
+							scope="col"
+							class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-400"
 						>
+							{$t('admin.pricing.col_tier')}
+						</th>
 						<th
 							scope="col"
 							class="px-4 py-3 text-right font-medium text-gray-600 dark:text-gray-400"
-							>{$t('admin.pricing.col_price')}</th
 						>
+							{$t('admin.pricing.col_price')}
+						</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -313,21 +322,22 @@
 							</td>
 							<td class="px-4 py-3">
 								<div class="flex items-center gap-2">
-									<span class="font-medium text-gray-900 dark:text-white truncate max-w-xs"
-										>{item.title}</span
-									>
+									<span class="font-medium text-gray-900 dark:text-white truncate max-w-xs">
+										{item.title}
+									</span>
 									{#if item.is_draft}
 										<span
 											class="px-1.5 py-0.5 text-xs bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded"
-											>{$t('admin.pricing.draft')}</span
 										>
+											{$t('admin.pricing.draft')}
+										</span>
 									{/if}
 								</div>
 							</td>
 							<td class="px-4 py-3 hidden sm:table-cell">
-								<span class="text-gray-500 dark:text-gray-400"
-									>{collectionLabel(item.collection)}</span
-								>
+								<span class="text-gray-500 dark:text-gray-400">
+									{collectionLabel(item.collection)}
+								</span>
 							</td>
 							<td class="px-4 py-3">
 								<span class="px-2 py-0.5 text-xs rounded {tierBadgeClass(item.access_tier)}">

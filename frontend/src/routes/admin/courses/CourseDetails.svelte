@@ -124,9 +124,9 @@
 					placeholder={$t('admin.courses.tag_placeholder')}
 					onkeydown={handleTagKeydown}
 				/>
-				<button type="button" class="btn btn-secondary" onclick={addTag}
-					>{$t('admin.courses.add_tag')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={addTag}>
+					{$t('admin.courses.add_tag')}
+				</button>
 			</div>
 		</div>
 
@@ -163,9 +163,9 @@
 					placeholder={$t('admin.courses.learning_outcomes_placeholder')}
 					onkeydown={handleOutcomeKeydown}
 				/>
-				<button type="button" class="btn btn-secondary" onclick={addOutcome}
-					>{$t('admin.courses.add_outcome')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={addOutcome}>
+					{$t('admin.courses.add_outcome')}
+				</button>
 			</div>
 		</div>
 	</div>

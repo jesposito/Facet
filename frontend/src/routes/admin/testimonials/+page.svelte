@@ -266,9 +266,9 @@
 					{#if option.value === 'pending'}
 						{@const pendingCount = testimonials.filter((t) => t.status === 'pending').length}
 						{#if pendingCount > 0 && statusFilter === 'all'}
-							<span class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-amber-500 text-white"
-								>{pendingCount}</span
-							>
+							<span class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-amber-500 text-white">
+								{pendingCount}
+							</span>
 						{/if}
 					{/if}
 				</button>
@@ -325,16 +325,16 @@
 									class="w-12 h-12 rounded-full object-cover"
 								/>
 							{:else}
-								<span class="text-lg font-medium"
-									>{testimonial.author_name.charAt(0).toUpperCase()}</span
-								>
+								<span class="text-lg font-medium">
+									{testimonial.author_name.charAt(0).toUpperCase()}
+								</span>
 							{/if}
 						</div>
 						<div class="flex-1 min-w-0">
 							<div class="flex flex-wrap items-center gap-1 sm:gap-2 mb-1">
-								<span class="font-medium text-gray-900 dark:text-white"
-									>{testimonial.author_name}</span
-								>
+								<span class="font-medium text-gray-900 dark:text-white">
+									{testimonial.author_name}
+								</span>
 								{#if testimonial.author_title || testimonial.author_company}
 									<span class="hidden sm:inline text-gray-500 dark:text-gray-400">·</span>
 									<span class="text-sm text-gray-600 dark:text-gray-400 w-full sm:w-auto">

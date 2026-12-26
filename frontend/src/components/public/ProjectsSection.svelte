@@ -222,9 +222,9 @@
 									class="sp-plate aspect-video bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center"
 									aria-hidden="true"
 								>
-									<span class="sp-plate__initial text-5xl font-bold text-white/50"
-										>{initial(project.title)}</span
-									>
+									<span class="sp-plate__initial text-5xl font-bold text-white/50">
+										{initial(project.title)}
+									</span>
 								</div>
 							{/if}
 
@@ -410,9 +410,9 @@
 							class="sp-plate aspect-video bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center"
 							aria-hidden="true"
 						>
-							<span class="sp-plate__initial text-6xl font-bold text-white/50"
-								>{initial(project.title)}</span
-							>
+							<span class="sp-plate__initial text-6xl font-bold text-white/50">
+								{initial(project.title)}
+							</span>
 						</div>
 					{/if}
 
@@ -516,9 +516,9 @@
 							class="sp-plate aspect-video bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center"
 							aria-hidden="true"
 						>
-							<span class="sp-plate__initial text-5xl font-bold text-white/50"
-								>{initial(project.title)}</span
-							>
+							<span class="sp-plate__initial text-5xl font-bold text-white/50">
+								{initial(project.title)}
+							</span>
 						</div>
 					{/if}
 

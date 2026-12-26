@@ -119,9 +119,9 @@
 
 			<!-- Target Role -->
 			<div>
-				<label for="target_role" class="label"
-					>{$t('admin.view_editor.resume.target_role_label')}</label
-				>
+				<label for="target_role" class="label">
+					{$t('admin.view_editor.resume.target_role_label')}
+				</label>
 				<input
 					type="text"
 					id="target_role"
@@ -136,8 +136,9 @@
 			<div>
 				<label for="style" class="label">{$t('admin.view_editor.resume.style_label')}</label>
 				<select id="style" bind:value={config.style} class="input">
-					<option value="chronological">{$t('admin.view_editor.resume.style_chronological')}</option
-					>
+					<option value="chronological">
+						{$t('admin.view_editor.resume.style_chronological')}
+					</option>
 					<option value="functional">{$t('admin.view_editor.resume.style_functional')}</option>
 					<option value="hybrid">{$t('admin.view_editor.resume.style_hybrid')}</option>
 				</select>

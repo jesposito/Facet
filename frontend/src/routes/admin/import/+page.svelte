@@ -692,9 +692,9 @@
 
 			{#if aiProviders.length > 1}
 				<div class="mt-4">
-					<label for="resumeProvider" class="label"
-						>{$t('admin.import.provider_select_label')}</label
-					>
+					<label for="resumeProvider" class="label">
+						{$t('admin.import.provider_select_label')}
+					</label>
 					<select id="resumeProvider" bind:value={resumeProviderId} class="input">
 						{#each aiProviders as p}
 							<option value={p.id}>{p.name} ({p.type})</option>
@@ -713,12 +713,12 @@
 							value="private"
 							class="text-primary-600"
 						/>
-						<span class="text-sm text-gray-700 dark:text-gray-300"
-							>{$t('admin.import.visibility_private')}</span
-						>
-						<span class="text-xs text-gray-500 dark:text-gray-400"
-							>{$t('admin.import.visibility_private_hint')}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							{$t('admin.import.visibility_private')}
+						</span>
+						<span class="text-xs text-gray-500 dark:text-gray-400">
+							{$t('admin.import.visibility_private_hint')}
+						</span>
 					</label>
 					<label class="flex items-center gap-2 cursor-pointer">
 						<input
@@ -727,12 +727,12 @@
 							value="unlisted"
 							class="text-primary-600"
 						/>
-						<span class="text-sm text-gray-700 dark:text-gray-300"
-							>{$t('admin.import.visibility_unlisted')}</span
-						>
-						<span class="text-xs text-gray-500 dark:text-gray-400"
-							>{$t('admin.import.visibility_unlisted_hint')}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							{$t('admin.import.visibility_unlisted')}
+						</span>
+						<span class="text-xs text-gray-500 dark:text-gray-400">
+							{$t('admin.import.visibility_unlisted_hint')}
+						</span>
 					</label>
 					<label class="flex items-center gap-2 cursor-pointer">
 						<input
@@ -741,12 +741,12 @@
 							value="public"
 							class="text-primary-600"
 						/>
-						<span class="text-sm text-gray-700 dark:text-gray-300"
-							>{$t('admin.import.visibility_public')}</span
-						>
-						<span class="text-xs text-gray-500 dark:text-gray-400"
-							>{$t('admin.import.visibility_public_hint')}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							{$t('admin.import.visibility_public')}
+						</span>
+						<span class="text-xs text-gray-500 dark:text-gray-400">
+							{$t('admin.import.visibility_public_hint')}
+						</span>
 					</label>
 				</div>
 				<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
@@ -770,9 +770,10 @@
 				<div class="mt-2 text-xs text-gray-500 dark:text-gray-400">
 					<span>{$t('admin.import.preview_filename')} <strong>{parsedFilename}</strong></span>
 					{#if parsedResume?.metadata?.confidence}
-						<span class="ml-3"
-							>{$t('admin.import.preview_confidence')} {parsedResume.metadata.confidence}</span
-						>
+						<span class="ml-3">
+							{$t('admin.import.preview_confidence')}
+							{parsedResume.metadata.confidence}
+						</span>
 					{/if}
 				</div>
 				{#if Array.isArray(parsedResume?.metadata?.warnings) && parsedResume.metadata.warnings.length > 0}
@@ -864,13 +865,13 @@
 														})}
 													/>
 													<label for={`item-${section}-${i}`} class="text-sm flex-1 cursor-pointer">
-														<span class="block font-medium text-gray-900 dark:text-white"
-															>{label}</span
-														>
+														<span class="block font-medium text-gray-900 dark:text-white">
+															{label}
+														</span>
 														{#if itemDetail(section, item)}
-															<span class="block text-xs text-gray-500 dark:text-gray-400"
-																>{itemDetail(section, item)}</span
-															>
+															<span class="block text-xs text-gray-500 dark:text-gray-400">
+																{itemDetail(section, item)}
+															</span>
 														{/if}
 													</label>
 												</li>
@@ -903,9 +904,9 @@
 						{$t('admin.import.start_over')}
 					</button>
 					{#if totalSelected() === 0}
-						<span class="text-xs text-gray-500 dark:text-gray-400"
-							>{$t('admin.import.import_nothing_selected')}</span
-						>
+						<span class="text-xs text-gray-500 dark:text-gray-400">
+							{$t('admin.import.import_nothing_selected')}
+						</span>
 					{/if}
 				</div>
 			</div>
@@ -924,9 +925,9 @@
 					})}
 				</p>
 				<div class="mt-3 flex gap-2">
-					<a href="/admin/experience" class="btn btn-sm btn-primary"
-						>{$t('admin.import.review_experience')}</a
-					>
+					<a href="/admin/experience" class="btn btn-sm btn-primary">
+						{$t('admin.import.review_experience')}
+					</a>
 					<button type="button" class="btn btn-sm btn-secondary" onclick={startOver}>
 						{$t('admin.import.start_over')}
 					</button>
@@ -991,9 +992,9 @@
 					<div>
 						<label for="token" class="label">
 							GitHub Token
-							<span class="text-gray-500 dark:text-gray-400 font-normal"
-								>(optional, for private repos)</span
-							>
+							<span class="text-gray-500 dark:text-gray-400 font-normal">
+								(optional, for private repos)
+							</span>
 						</label>
 						<input
 							type="password"
@@ -1058,8 +1059,9 @@
 					{#if preview.topics && Array.isArray(preview.topics) && preview.topics.length > 0}
 						<div class="flex flex-wrap gap-1 mt-3">
 							{#each preview.topics as topic}
-								<span class="px-2 py-0.5 text-xs bg-gray-200 dark:bg-gray-700 rounded">{topic}</span
-								>
+								<span class="px-2 py-0.5 text-xs bg-gray-200 dark:bg-gray-700 rounded">
+									{topic}
+								</span>
 							{/each}
 						</div>
 					{/if}
@@ -1094,8 +1096,9 @@
 								You can <a
 									href="/admin/settings#integrations"
 									class="text-primary-600 dark:text-primary-400 underline"
-									>configure an AI provider</a
-								> to automatically generate descriptions.
+								>
+									configure an AI provider
+								</a> to automatically generate descriptions.
 							</p>
 						{:else}
 							<div>
@@ -1128,9 +1131,9 @@
 					>
 						<p>{aiWarning}</p>
 						<div class="flex flex-wrap gap-3">
-							<a href={`/admin/review/${proposalId}`} class="btn btn-primary"
-								>Review imported project</a
-							>
+							<a href={`/admin/review/${proposalId}`} class="btn btn-primary">
+								Review imported project
+							</a>
 							<a href="/admin/settings#integrations" class="btn btn-secondary">Check AI provider</a>
 						</div>
 					</div>

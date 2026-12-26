@@ -155,9 +155,9 @@
 					>
 						<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
 					</svg>
-					<span class="text-green-600 dark:text-green-400 font-medium"
-						>{$t('shared.actions.copied')}</span
-					>
+					<span class="text-green-600 dark:text-green-400 font-medium">
+						{$t('shared.actions.copied')}
+					</span>
 				{:else}
 					<svg
 						class="w-5 h-5"

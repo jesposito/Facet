@@ -116,17 +116,17 @@
 					<g class="text-yellow-400" fill="currentColor" opacity="0.9">
 						<rect x="145" y="40" width="45" height="35" rx="2"></rect>
 
-						<text x="150" y="52" font-size="6" class="fill-gray-800" font-family="monospace"
-							>TODO:</text
-						>
+						<text x="150" y="52" font-size="6" class="fill-gray-800" font-family="monospace">
+							TODO:
+						</text>
 
-						<text x="150" y="60" font-size="6" class="fill-gray-800" font-family="monospace"
-							>Build</text
-						>
+						<text x="150" y="60" font-size="6" class="fill-gray-800" font-family="monospace">
+							Build
+						</text>
 
-						<text x="150" y="68" font-size="6" class="fill-gray-800" font-family="monospace"
-							>this!</text
-						>
+						<text x="150" y="68" font-size="6" class="fill-gray-800" font-family="monospace">
+							this!
+						</text>
 					</g>
 
 					<!-- Question marks -->
@@ -221,16 +221,20 @@
 							y="93"
 							font-size="6"
 							class="fill-gray-700 dark:fill-gray-300"
-							font-family="monospace">Should've</text
+							font-family="monospace"
 						>
+							Should've
+						</text>
 
 						<text
 							x="15"
 							y="99"
 							font-size="6"
 							class="fill-gray-700 dark:fill-gray-300"
-							font-family="monospace">added tests</text
+							font-family="monospace"
 						>
+							added tests
+						</text>
 					</g>
 				</svg>
 			</div>

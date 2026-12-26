@@ -612,13 +612,13 @@
 						placeholder="Write your post content here... (Markdown + media shortcodes)"
 					/>
 					<div class="mt-2 flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
-						<button type="button" class="btn btn-ghost btn-sm" onclick={toggleShortcodes}
-							>Media shortcodes</button
-						>
-						<span
-							>Use {'{{provider:url}}'} (youtube, vimeo, soundcloud, spotify, image, video, pdf, figma,
-							codepen)</span
-						>
+						<button type="button" class="btn btn-ghost btn-sm" onclick={toggleShortcodes}>
+							Media shortcodes
+						</button>
+						<span>
+							Use {'{{provider:url}}'} (youtube, vimeo, soundcloud, spotify, image, video, pdf, figma,
+							codepen)
+						</span>
 					</div>
 				</div>
 
@@ -973,13 +973,13 @@
 										<span>/posts/{post.slug}</span>
 									{/if}
 									{#if post.published_at}
-										<span
-											>Published: {formatDate(post.published_at, {
+										<span>
+											Published: {formatDate(post.published_at, {
 												month: 'short',
 												day: 'numeric',
 												year: 'numeric'
-											})}</span
-										>
+											})}
+										</span>
 									{/if}
 									{#if post.tags && post.tags.length > 0}
 										<span class="flex items-center gap-1">

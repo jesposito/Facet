@@ -145,9 +145,9 @@
 										itemscope
 										itemtype="https://schema.org/EducationalOccupationalCredential"
 									>
-										<span itemprop="credentialCategory"
-											>{[item.degree, item.field].filter(Boolean).join(' in ')}</span
-										>
+										<span itemprop="credentialCategory">
+											{[item.degree, item.field].filter(Boolean).join(' in ')}
+										</span>
 									</span>
 								</p>
 							{/if}

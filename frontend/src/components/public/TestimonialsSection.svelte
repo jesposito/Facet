@@ -134,9 +134,9 @@
 						{/if}
 						<div class="min-w-0">
 							<div class="flex items-center gap-2">
-								<span class="font-medium text-gray-900 dark:text-white truncate"
-									>{item.author_name}</span
-								>
+								<span class="font-medium text-gray-900 dark:text-white truncate">
+									{item.author_name}
+								</span>
 								{#if item.verification_method && item.verification_method !== 'none'}
 									<svg
 										class="w-4 h-4 text-green-500 shrink-0"
@@ -297,8 +297,9 @@
 					{/if}
 					<div class="text-center sm:text-left">
 						<div class="flex items-center justify-center sm:justify-start gap-2">
-							<span class="font-semibold text-gray-900 dark:text-white">{featured.author_name}</span
-							>
+							<span class="font-semibold text-gray-900 dark:text-white">
+								{featured.author_name}
+							</span>
 							{#if featured.verification_method && featured.verification_method !== 'none'}
 								<svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
 									<path

@@ -172,9 +172,9 @@
 								value="spam"
 								class="text-primary-600 focus:ring-primary-500"
 							/>
-							<span class="text-sm text-stone-700 dark:text-stone-300"
-								>{$t('comments.report_spam')}</span
-							>
+							<span class="text-sm text-stone-700 dark:text-stone-300">
+								{$t('comments.report_spam')}
+							</span>
 						</label>
 						<label class="flex items-center gap-2 cursor-pointer">
 							<input
@@ -183,9 +183,9 @@
 								value="harassment"
 								class="text-primary-600 focus:ring-primary-500"
 							/>
-							<span class="text-sm text-stone-700 dark:text-stone-300"
-								>{$t('comments.report_harassment')}</span
-							>
+							<span class="text-sm text-stone-700 dark:text-stone-300">
+								{$t('comments.report_harassment')}
+							</span>
 						</label>
 						<label class="flex items-center gap-2 cursor-pointer">
 							<input
@@ -194,9 +194,9 @@
 								value="off_topic"
 								class="text-primary-600 focus:ring-primary-500"
 							/>
-							<span class="text-sm text-stone-700 dark:text-stone-300"
-								>{$t('comments.report_off_topic')}</span
-							>
+							<span class="text-sm text-stone-700 dark:text-stone-300">
+								{$t('comments.report_off_topic')}
+							</span>
 						</label>
 						<label class="flex items-center gap-2 cursor-pointer">
 							<input
@@ -205,9 +205,9 @@
 								value="other"
 								class="text-primary-600 focus:ring-primary-500"
 							/>
-							<span class="text-sm text-stone-700 dark:text-stone-300"
-								>{$t('comments.report_other')}</span
-							>
+							<span class="text-sm text-stone-700 dark:text-stone-300">
+								{$t('comments.report_other')}
+							</span>
 						</label>
 					</div>
 				</fieldset>

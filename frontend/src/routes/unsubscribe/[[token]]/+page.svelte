@@ -58,9 +58,9 @@
 	<div role="status" aria-live="polite">
 		{#if view === 'confirm'}
 			<p>
-				{#if maskedEmail}{$t('public.commerce.unsubscribe.confirm_before')}<strong
-						>{maskedEmail}</strong
-					>{$t('public.commerce.unsubscribe.confirm_after')}{:else}{$t(
+				{#if maskedEmail}{$t('public.commerce.unsubscribe.confirm_before')}<strong>
+						{maskedEmail}
+					</strong>{$t('public.commerce.unsubscribe.confirm_after')}{:else}{$t(
 						'public.commerce.unsubscribe.confirm'
 					)}{/if}
 				{$t('public.commerce.unsubscribe.confirm_help')}
@@ -69,9 +69,9 @@
 			<p>{$t('public.commerce.unsubscribe.done')}</p>
 		{:else if view === 'already'}
 			<p>
-				{#if maskedEmail}{$t('public.commerce.unsubscribe.already_before')}<strong
-						>{maskedEmail}</strong
-					>{$t('public.commerce.unsubscribe.already_after')}{:else}{$t(
+				{#if maskedEmail}{$t('public.commerce.unsubscribe.already_before')}<strong>
+						{maskedEmail}
+					</strong>{$t('public.commerce.unsubscribe.already_after')}{:else}{$t(
 						'public.commerce.unsubscribe.already'
 					)}{/if}
 			</p>

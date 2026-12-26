@@ -270,9 +270,9 @@
 				</div>
 
 				<div>
-					<label for="coupon_discount_type" class="label text-xs"
-						>{$t('admin.coupons.discount_type')}</label
-					>
+					<label for="coupon_discount_type" class="label text-xs">
+						{$t('admin.coupons.discount_type')}
+					</label>
 					<select id="coupon_discount_type" bind:value={discountType} class="input text-sm">
 						<option value="percentage">{$t('admin.coupons.type_percentage')}</option>
 						<option value="fixed">{$t('admin.coupons.type_fixed')}</option>
@@ -280,9 +280,9 @@
 				</div>
 
 				<div>
-					<label for="coupon_value" class="label text-xs"
-						>{$t('admin.coupons.discount_value')}</label
-					>
+					<label for="coupon_value" class="label text-xs">
+						{$t('admin.coupons.discount_value')}
+					</label>
 					<div class="flex items-center gap-1">
 						{#if discountType === 'fixed'}
 							<span class="text-sm text-gray-500">$</span>
@@ -303,9 +303,9 @@
 				</div>
 
 				<div>
-					<label for="coupon_applies_to" class="label text-xs"
-						>{$t('admin.coupons.applies_to')}</label
-					>
+					<label for="coupon_applies_to" class="label text-xs">
+						{$t('admin.coupons.applies_to')}
+					</label>
 					<select id="coupon_applies_to" bind:value={appliesTo} class="input text-sm">
 						<option value="all">{$t('admin.coupons.applies_all')}</option>
 						{#if editingCoupon?.applicable_type === 'courses'}
@@ -318,9 +318,9 @@
 
 				{#if appliesTo !== 'all'}
 					<div class="md:col-span-2">
-						<label for="coupon_content_ids" class="label text-xs"
-							>{$t('admin.coupons.content_ids_label')}</label
-						>
+						<label for="coupon_content_ids" class="label text-xs">
+							{$t('admin.coupons.content_ids_label')}
+						</label>
 						<input
 							type="text"
 							id="coupon_content_ids"
@@ -366,9 +366,9 @@
 			</div>
 
 			<div class="flex gap-2 justify-end border-t border-gray-200 dark:border-gray-700 pt-4">
-				<button type="button" class="btn btn-ghost text-sm" onclick={closeForm}
-					>{$t('admin.coupons.cancel')}</button
-				>
+				<button type="button" class="btn btn-ghost text-sm" onclick={closeForm}>
+					{$t('admin.coupons.cancel')}
+				</button>
 				<button
 					type="button"
 					class="btn btn-primary text-sm"
@@ -429,30 +429,30 @@
 				<table class="w-full text-sm">
 					<thead>
 						<tr class="border-b border-gray-200 dark:border-gray-700">
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_code')}</th
-							>
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_type')}</th
-							>
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_discount')}</th
-							>
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_applies_to')}</th
-							>
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_uses')}</th
-							>
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_expires')}</th
-							>
-							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_status')}</th
-							>
-							<th class="text-right py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								>{$t('admin.coupons.col_actions')}</th
-							>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_code')}
+							</th>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_type')}
+							</th>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_discount')}
+							</th>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_applies_to')}
+							</th>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_uses')}
+							</th>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_expires')}
+							</th>
+							<th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_status')}
+							</th>
+							<th class="text-right py-3 px-4 font-medium text-gray-500 dark:text-gray-400">
+								{$t('admin.coupons.col_actions')}
+							</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -464,8 +464,9 @@
 								<td class="py-3 px-4">
 									<code
 										class="text-sm font-mono font-medium text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded"
-										>{coupon.code}</code
 									>
+										{coupon.code}
+									</code>
 								</td>
 								<td class="py-3 px-4 text-gray-600 dark:text-gray-400">
 									{coupon.discount_type === 'percentage' ? '%' : '$'}

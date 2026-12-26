@@ -322,9 +322,9 @@
 				<fieldset class="card p-6 space-y-6" disabled={loading || loadFailed}>
 					<!-- Secret Key -->
 					<div>
-						<label for="stripe-secret-key" class="label"
-							>{$t('admin.settings_page.payments.secret_key')}</label
-						>
+						<label for="stripe-secret-key" class="label">
+							{$t('admin.settings_page.payments.secret_key')}
+						</label>
 						{#if status.secret_key_set && !secretKeyEditing}
 							<div class="flex items-center gap-3">
 								<span class="text-sm text-green-700 dark:text-green-400 flex items-center gap-1.5">
@@ -392,9 +392,9 @@
 
 					<!-- Webhook Secret -->
 					<div>
-						<label for="stripe-webhook-secret" class="label"
-							>{$t('admin.settings_page.payments.webhook_secret')}</label
-						>
+						<label for="stripe-webhook-secret" class="label">
+							{$t('admin.settings_page.payments.webhook_secret')}
+						</label>
 						{#if status.webhook_secret_set && !webhookSecretEditing}
 							<div class="flex items-center gap-3">
 								<span class="text-sm text-green-700 dark:text-green-400 flex items-center gap-1.5">

@@ -509,9 +509,9 @@
 						class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
 					>
 						{$t('admin.about_page.backup_retention_warning')}
-						<a href="/admin/alerts" class="font-medium underline"
-							>{$t('admin.about_page.backup_view_alerts')}</a
-						>
+						<a href="/admin/alerts" class="font-medium underline">
+							{$t('admin.about_page.backup_view_alerts')}
+						</a>
 					</p>
 				{:else if backupFeedback === 'busy' || backupFeedback === 'failed'}
 					<p
@@ -545,9 +545,9 @@
 				<div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
 					<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.about_page.backup_last')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.about_page.backup_last')}
+							</span>
 							<p class="font-medium text-gray-900 dark:text-white mt-0.5">
 								{#if lastBackup}
 									{new Date(lastBackup.created).toLocaleString()}
@@ -557,15 +557,15 @@
 							</p>
 						</div>
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.about_page.backup_count')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.about_page.backup_count')}
+							</span>
 							<p class="font-medium text-gray-900 dark:text-white mt-0.5">{backupCount}</p>
 						</div>
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.about_page.backup_location')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.about_page.backup_location')}
+							</span>
 							<p class="font-medium font-mono text-xs text-gray-900 dark:text-white mt-0.5">
 								{backupDir || '/data/backups'}
 							</p>
@@ -616,8 +616,9 @@
 											<div class="flex-1 min-w-0">
 												<span
 													class="text-xs font-mono text-gray-700 dark:text-gray-300 truncate block"
-													>{backup.filename}</span
 												>
+													{backup.filename}
+												</span>
 												<span class="text-xs text-gray-500 dark:text-gray-400">
 													{new Date(backup.created).toLocaleString()} — {formatBytes(backup.size)}
 												</span>
@@ -660,8 +661,9 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						class="text-primary-600 dark:text-primary-400 hover:underline"
-						>{$t('admin.about_page.changelog_empty_link')}</a
 					>
+						{$t('admin.about_page.changelog_empty_link')}
+					</a>
 					{$t('admin.about_page.changelog_empty_after_link')}
 				</p>
 			{:else}
@@ -693,9 +695,9 @@
 
 							{#if entry.bugs.length > 0}
 								<div class="mb-2">
-									<span class="text-xs font-semibold text-red-600 dark:text-red-400 uppercase"
-										>{$t('admin.about_page.bug_fixes')}</span
-									>
+									<span class="text-xs font-semibold text-red-600 dark:text-red-400 uppercase">
+										{$t('admin.about_page.bug_fixes')}
+									</span>
 									<ul class="mt-1 text-sm text-gray-600 dark:text-gray-400 space-y-0.5">
 										{#each entry.bugs as bug}
 											<li class="flex items-start gap-2">
@@ -709,9 +711,9 @@
 
 							{#if entry.features.length > 0}
 								<div class="mb-2">
-									<span class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase"
-										>{$t('admin.about_page.new_features')}</span
-									>
+									<span class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase">
+										{$t('admin.about_page.new_features')}
+									</span>
 									<ul class="mt-1 text-sm text-gray-600 dark:text-gray-400 space-y-0.5">
 										{#each entry.features as feature}
 											<li class="flex items-start gap-2">
@@ -725,9 +727,9 @@
 
 							{#if entry.other.length > 0}
 								<div class="mb-2">
-									<span class="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase"
-										>{$t('admin.about_page.other_changes')}</span
-									>
+									<span class="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase">
+										{$t('admin.about_page.other_changes')}
+									</span>
 									<ul class="mt-1 text-sm text-gray-600 dark:text-gray-400 space-y-0.5">
 										{#each entry.other as item}
 											<li class="flex items-start gap-2">

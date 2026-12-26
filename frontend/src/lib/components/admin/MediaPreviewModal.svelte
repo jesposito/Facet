@@ -199,9 +199,9 @@
 				<div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
 					{#if item.filename}
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.media.preview_filename')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.media.preview_filename')}
+							</span>
 							<p class="text-gray-900 dark:text-white truncate" title={item.filename}>
 								{item.filename}
 							</p>
@@ -221,17 +221,17 @@
 					{/if}
 					{#if item.width && item.height}
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.media.preview_dimensions')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.media.preview_dimensions')}
+							</span>
 							<p class="text-gray-900 dark:text-white">{item.width}×{item.height}</p>
 						</div>
 					{/if}
 					{#if item.uploaded_at}
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.media.preview_uploaded')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.media.preview_uploaded')}
+							</span>
 							<p class="text-gray-900 dark:text-white">
 								{formatDate(item.uploaded_at, { month: 'short', day: 'numeric', year: 'numeric' })}
 							</p>
@@ -239,17 +239,17 @@
 					{/if}
 					{#if item.provider}
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.media.preview_provider')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.media.preview_provider')}
+							</span>
 							<p class="text-gray-900 dark:text-white capitalize">{item.provider}</p>
 						</div>
 					{/if}
 					{#if item.collection}
 						<div>
-							<span class="text-gray-500 dark:text-gray-400"
-								>{$t('admin.media.preview_collection')}</span
-							>
+							<span class="text-gray-500 dark:text-gray-400">
+								{$t('admin.media.preview_collection')}
+							</span>
 							<p class="text-gray-900 dark:text-white">{item.collection}</p>
 						</div>
 					{/if}
@@ -258,9 +258,9 @@
 				<!-- Used by section -->
 				{#if !item.orphan}
 					<div class="pt-3 border-t border-gray-200 dark:border-gray-700">
-						<span class="text-sm text-gray-500 dark:text-gray-400"
-							>{$t('admin.media.preview_used_by')}</span
-						>
+						<span class="text-sm text-gray-500 dark:text-gray-400">
+							{$t('admin.media.preview_used_by')}
+						</span>
 						{#if item.usage_count && item.usage_count > 0 && item.used_by && item.used_by.length > 0}
 							<ul class="mt-2 space-y-1">
 								{#each item.used_by as usage}

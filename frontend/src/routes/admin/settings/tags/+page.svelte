@@ -220,9 +220,9 @@
 			</div>
 
 			<div class="flex justify-end gap-3 pt-2">
-				<button type="button" class="btn btn-secondary" onclick={closeForm}
-					>{$t('admin.tags_page.cancel')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={closeForm}>
+					{$t('admin.tags_page.cancel')}
+				</button>
 				<button type="submit" class="btn btn-primary" disabled={saving}>
 					{#if saving}
 						<svg class="animate-spin -ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24">
