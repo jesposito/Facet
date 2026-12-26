@@ -113,9 +113,9 @@
 					</div>
 					<div class="space-y-3">
 						<div>
-							<label for="module_title" class="label text-sm"
-								>{$t('admin.courses.module_title')}</label
-							>
+							<label for="module_title" class="label text-sm">
+								{$t('admin.courses.module_title')}
+							</label>
 							<input
 								type="text"
 								id="module_title"
@@ -127,9 +127,9 @@
 						</div>
 						<div>
 							<div class="flex items-center justify-between mb-2">
-								<label for="module_description" class="label text-sm mb-0"
-									>{$t('admin.courses.module_description')}</label
-								>
+								<label for="module_description" class="label text-sm mb-0">
+									{$t('admin.courses.module_description')}
+								</label>
 								<AIContentHelper
 									fieldType="module_description"
 									content={editor.form.moduleDescription}
@@ -155,9 +155,9 @@
 							</p>
 							<div class="grid grid-cols-2 gap-3">
 								<div>
-									<label for="module_drip_days" class="label text-xs"
-										>{$t('admin.courses.module_drip_days')}</label
-									>
+									<label for="module_drip_days" class="label text-xs">
+										{$t('admin.courses.module_drip_days')}
+									</label>
 									<input
 										type="number"
 										id="module_drip_days"
@@ -169,9 +169,9 @@
 									/>
 								</div>
 								<div>
-									<label for="module_drip_date" class="label text-xs"
-										>{$t('admin.courses.module_drip_date')}</label
-									>
+									<label for="module_drip_date" class="label text-xs">
+										{$t('admin.courses.module_drip_date')}
+									</label>
 									<input
 										type="date"
 										id="module_drip_date"
@@ -186,9 +186,9 @@
 							</p>
 						</div>
 						<div class="flex gap-2 justify-end">
-							<button type="button" class="btn btn-ghost text-sm" onclick={editor.closeModuleForm}
-								>{$t('admin.courses.cancel')}</button
-							>
+							<button type="button" class="btn btn-ghost text-sm" onclick={editor.closeModuleForm}>
+								{$t('admin.courses.cancel')}
+							</button>
 							<button
 								type="button"
 								class="btn btn-primary text-sm"
@@ -259,9 +259,9 @@
 											d="M9 5l7 7-7 7"
 										></path>
 									</svg>
-									<span class="font-medium text-gray-900 dark:text-white text-sm"
-										>{module.title}</span
-									>
+									<span class="font-medium text-gray-900 dark:text-white text-sm">
+										{module.title}
+									</span>
 									<span class="text-xs text-gray-500">
 										{editor.form.courseLessons[module.id]?.length || 0}
 										{$t('admin.courses.lessons').toLowerCase()}
@@ -424,9 +424,9 @@
 														<span class="text-xs text-gray-500">{lesson.estimated_minutes}m</span>
 													{/if}
 													{#if lesson.is_preview}
-														<span class="text-xs text-primary-700 dark:text-primary-400"
-															>{$t('admin.courses.preview_badge')}</span
-														>
+														<span class="text-xs text-primary-700 dark:text-primary-400">
+															{$t('admin.courses.preview_badge')}
+														</span>
 													{/if}
 												</button>
 												<div class="flex items-center gap-1">
@@ -530,9 +530,9 @@
 												>
 													{#if lesson.video_url}
 														<div>
-															<span class="label text-xs"
-																>{$t('admin.courses.lesson_video_url')}</span
-															>
+															<span class="label text-xs">
+																{$t('admin.courses.lesson_video_url')}
+															</span>
 															<p class="text-sm text-gray-600 dark:text-gray-400 break-all">
 																{lesson.video_url}
 															</p>
@@ -540,8 +540,9 @@
 													{/if}
 													{#if lesson.content}
 														<div>
-															<span class="label text-xs">{$t('admin.courses.lesson_content')}</span
-															>
+															<span class="label text-xs">
+																{$t('admin.courses.lesson_content')}
+															</span>
 															<div
 																class="text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/30 rounded p-2 max-h-32 overflow-y-auto font-mono text-xs whitespace-pre-wrap"
 															>
@@ -594,9 +595,9 @@
 											</div>
 											<fieldset class="min-w-0 space-y-3" disabled={editor.form.lessonFormLocked}>
 												<div>
-													<label for="lesson_title" class="label text-xs"
-														>{$t('admin.courses.lesson_title')} *</label
-													>
+													<label for="lesson_title" class="label text-xs">
+														{$t('admin.courses.lesson_title')} *
+													</label>
 													<input
 														type="text"
 														id="lesson_title"
@@ -607,9 +608,9 @@
 												</div>
 												<div class="grid grid-cols-2 gap-3">
 													<div>
-														<label for="lesson_content_type" class="label text-xs"
-															>{$t('admin.courses.lesson_content_type')}</label
-														>
+														<label for="lesson_content_type" class="label text-xs">
+															{$t('admin.courses.lesson_content_type')}
+														</label>
 														<select
 															id="lesson_content_type"
 															bind:value={editor.form.lessonContentType}
@@ -622,9 +623,9 @@
 														</select>
 													</div>
 													<div>
-														<label for="lesson_minutes" class="label text-xs"
-															>{$t('admin.courses.lesson_estimated_minutes')}</label
-														>
+														<label for="lesson_minutes" class="label text-xs">
+															{$t('admin.courses.lesson_estimated_minutes')}
+														</label>
 														<input
 															type="number"
 															id="lesson_minutes"
@@ -636,9 +637,9 @@
 												</div>
 												{#if editor.form.lessonContentType === 'video' || editor.form.lessonContentType === 'mixed'}
 													<div>
-														<label for="lesson_video_url" class="label text-xs"
-															>{$t('admin.courses.lesson_video_url')}</label
-														>
+														<label for="lesson_video_url" class="label text-xs">
+															{$t('admin.courses.lesson_video_url')}
+														</label>
 														<input
 															type="url"
 															id="lesson_video_url"
@@ -656,9 +657,9 @@
 												{#if editor.form.lessonContentType === 'text' || editor.form.lessonContentType === 'mixed'}
 													<div>
 														<div class="flex items-center justify-between mb-1">
-															<label for="lesson_content" class="label text-xs"
-																>{$t('admin.courses.lesson_content')} (Markdown)</label
-															>
+															<label for="lesson_content" class="label text-xs">
+																{$t('admin.courses.lesson_content')} (Markdown)
+															</label>
 															<button
 																type="button"
 																class="text-xs text-primary-700 dark:text-primary-400 hover:underline"
@@ -784,9 +785,9 @@
 																{$t('admin.courses.quiz_title')}
 															</h4>
 															<div>
-																<label for="quiz_title" class="label text-xs"
-																	>{$t('admin.courses.quiz_title')}</label
-																>
+																<label for="quiz_title" class="label text-xs">
+																	{$t('admin.courses.quiz_title')}
+																</label>
 																<input
 																	type="text"
 																	id="quiz_title"
@@ -797,9 +798,9 @@
 															</div>
 															<div class="grid grid-cols-3 gap-3">
 																<div>
-																	<label for="quiz_passing_score" class="label text-xs"
-																		>{$t('admin.courses.quiz_passing_score')}</label
-																	>
+																	<label for="quiz_passing_score" class="label text-xs">
+																		{$t('admin.courses.quiz_passing_score')}
+																	</label>
 																	<div class="flex items-center gap-1">
 																		<input
 																			type="number"
@@ -813,9 +814,9 @@
 																	</div>
 																</div>
 																<div>
-																	<label for="quiz_max_attempts" class="label text-xs"
-																		>{$t('admin.courses.quiz_max_attempts')}</label
-																	>
+																	<label for="quiz_max_attempts" class="label text-xs">
+																		{$t('admin.courses.quiz_max_attempts')}
+																	</label>
 																	<input
 																		type="number"
 																		id="quiz_max_attempts"
@@ -842,9 +843,10 @@
 																		<div class="flex items-center justify-between">
 																			<span
 																				class="text-xs font-medium text-gray-500 dark:text-gray-400"
-																				>{$t('admin.courses.quiz_question_text')}
-																				{qIndex + 1}</span
 																			>
+																				{$t('admin.courses.quiz_question_text')}
+																				{qIndex + 1}
+																			</span>
 																			<div class="flex items-center gap-1">
 																				<button
 																					type="button"
@@ -915,9 +917,9 @@
 
 																		<div class="grid grid-cols-2 gap-3">
 																			<label class="block">
-																				<span class="label text-xs"
-																					>{$t('admin.courses.quiz_question_type')}</span
-																				>
+																				<span class="label text-xs">
+																					{$t('admin.courses.quiz_question_type')}
+																				</span>
 																				<select
 																					class="input text-sm"
 																					value={question.question_type}
@@ -928,18 +930,18 @@
 																								'multiple_choice' | 'true_false'
 																						)}
 																				>
-																					<option value="multiple_choice"
-																						>{$t('admin.courses.quiz_multiple_choice')}</option
-																					>
-																					<option value="true_false"
-																						>{$t('admin.courses.quiz_true_false')}</option
-																					>
+																					<option value="multiple_choice">
+																						{$t('admin.courses.quiz_multiple_choice')}
+																					</option>
+																					<option value="true_false">
+																						{$t('admin.courses.quiz_true_false')}
+																					</option>
 																				</select>
 																			</label>
 																			<label class="block">
-																				<span class="label text-xs"
-																					>{$t('admin.courses.quiz_points')}</span
-																				>
+																				<span class="label text-xs">
+																					{$t('admin.courses.quiz_points')}
+																				</span>
 																				<input
 																					type="number"
 																					bind:value={question.points}
@@ -950,9 +952,9 @@
 																		</div>
 
 																		<div>
-																			<label for="quiz-question-{qIndex}" class="label text-xs"
-																				>{$t('admin.courses.quiz_question_text')}</label
-																			>
+																			<label for="quiz-question-{qIndex}" class="label text-xs">
+																				{$t('admin.courses.quiz_question_text')}
+																			</label>
 																			<textarea
 																				id="quiz-question-{qIndex}"
 																				bind:value={question.question_text}
@@ -966,8 +968,9 @@
 																		<div class="space-y-2">
 																			<span
 																				class="text-xs font-medium text-gray-500 dark:text-gray-400"
-																				>{$t('admin.courses.quiz_correct_answer')}</span
 																			>
+																				{$t('admin.courses.quiz_correct_answer')}
+																			</span>
 																			{#each question.options as option, oIndex}
 																				<div class="flex items-center gap-2">
 																					<input
@@ -978,9 +981,9 @@
 																						class="text-primary-700 focus:ring-primary-500"
 																					/>
 																					{#if question.question_type === 'true_false'}
-																						<span class="text-sm text-gray-700 dark:text-gray-300"
-																							>{option.text}</span
-																						>
+																						<span class="text-sm text-gray-700 dark:text-gray-300">
+																							{option.text}
+																						</span>
 																					{:else}
 																						<input
 																							type="text"
@@ -1026,9 +1029,9 @@
 																		</div>
 
 																		<label class="block">
-																			<span class="label text-xs"
-																				>{$t('admin.courses.quiz_explanation')}</span
-																			>
+																			<span class="label text-xs">
+																				{$t('admin.courses.quiz_explanation')}
+																			</span>
 																			<textarea
 																				bind:value={question.explanation}
 																				class="input text-sm"
@@ -1057,9 +1060,9 @@
 												/>
 												<!-- Attachments -->
 												<div>
-													<label for="lesson_attachments" class="label text-xs"
-														>{$t('admin.courses.attachments_label')}</label
-													>
+													<label for="lesson_attachments" class="label text-xs">
+														{$t('admin.courses.attachments_label')}
+													</label>
 													<input
 														type="file"
 														id="lesson_attachments"
@@ -1085,9 +1088,9 @@
 															editor.form.editingLesson.lesson.attachments || []}
 														{#if existingAttachments.length > 0}
 															<div class="mt-2 space-y-1">
-																<span class="text-xs text-gray-500 dark:text-gray-400"
-																	>{$t('admin.courses.attachments_label')}:</span
-																>
+																<span class="text-xs text-gray-500 dark:text-gray-400">
+																	{$t('admin.courses.attachments_label')}:
+																</span>
 																{#each existingAttachments as attachment}
 																	<div
 																		class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400"
@@ -1141,8 +1144,10 @@
 												<button
 													type="button"
 													class="btn btn-ghost text-sm"
-													onclick={editor.closeLessonForm}>{$t('admin.courses.cancel')}</button
+													onclick={editor.closeLessonForm}
 												>
+													{$t('admin.courses.cancel')}
+												</button>
 												<button
 													type="button"
 													class="btn btn-primary text-sm"

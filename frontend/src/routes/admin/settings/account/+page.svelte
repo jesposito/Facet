@@ -250,9 +250,9 @@
 
 			<form onsubmit={preventDefault(changePassword)} class="space-y-4 max-w-md">
 				<div>
-					<label for="current-password-settings" class="label"
-						>{$t('admin.settings_page.account.current_password_label')}</label
-					>
+					<label for="current-password-settings" class="label">
+						{$t('admin.settings_page.account.current_password_label')}
+					</label>
 					<input
 						type="password"
 						id="current-password-settings"
@@ -264,9 +264,9 @@
 				</div>
 
 				<div>
-					<label for="new-password-settings" class="label"
-						>{$t('admin.settings_page.account.new_password_label')}</label
-					>
+					<label for="new-password-settings" class="label">
+						{$t('admin.settings_page.account.new_password_label')}
+					</label>
 					<input
 						type="password"
 						id="new-password-settings"
@@ -282,9 +282,9 @@
 				</div>
 
 				<div>
-					<label for="confirm-password-settings" class="label"
-						>{$t('admin.settings_page.account.confirm_password_label')}</label
-					>
+					<label for="confirm-password-settings" class="label">
+						{$t('admin.settings_page.account.confirm_password_label')}
+					</label>
 					<input
 						type="password"
 						id="confirm-password-settings"
@@ -437,9 +437,9 @@
 							<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">
 								{$t('admin.settings_page.two_factor.manual_entry')}
 							</p>
-							<code class="text-sm font-mono text-gray-900 dark:text-white break-all"
-								>{totpSetupData.secret}</code
-							>
+							<code class="text-sm font-mono text-gray-900 dark:text-white break-all">
+								{totpSetupData.secret}
+							</code>
 						</div>
 
 						{#if totpSetupError}
@@ -451,9 +451,9 @@
 						{/if}
 
 						<div>
-							<label for="totp-setup-code" class="label"
-								>{$t('admin.settings_page.two_factor.confirm_code_label')}</label
-							>
+							<label for="totp-setup-code" class="label">
+								{$t('admin.settings_page.two_factor.confirm_code_label')}
+							</label>
 							<input
 								type="text"
 								id="totp-setup-code"

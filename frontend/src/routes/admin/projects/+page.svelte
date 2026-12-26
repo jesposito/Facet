@@ -911,14 +911,16 @@
 							{#if item.is_featured}
 								<span
 									class="px-2 py-0.5 text-xs bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded"
-									>{$t('admin.content.common.badge_featured')}</span
 								>
+									{$t('admin.content.common.badge_featured')}
+								</span>
 							{/if}
 							{#if item.is_draft}
 								<span
 									class="px-2 py-0.5 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded"
-									>{$t('admin.content.common.badge_draft')}</span
 								>
+									{$t('admin.content.common.badge_draft')}
+								</span>
 							{/if}
 						</div>
 					{/each}
@@ -964,10 +966,10 @@
 				</div>
 
 				<div>
-					<label for="title" class="label"
-						>{$t('admin.content.projects.title_label')}
-						{$t('admin.content.common.required_field')}</label
-					>
+					<label for="title" class="label">
+						{$t('admin.content.projects.title_label')}
+						{$t('admin.content.common.required_field')}
+					</label>
 					<input
 						type="text"
 						id="title"
@@ -1000,9 +1002,9 @@
 
 				<div>
 					<div class="flex items-center justify-between mb-2">
-						<label for="summary" class="label mb-0"
-							>{$t('admin.content.projects.summary_label')}</label
-						>
+						<label for="summary" class="label mb-0">
+							{$t('admin.content.projects.summary_label')}
+						</label>
 						<AIContentHelper
 							fieldType="summary"
 							content={summary}
@@ -1020,9 +1022,9 @@
 
 				<div>
 					<div class="flex items-center justify-between mb-2">
-						<label for="description" class="label mb-0"
-							>{$t('admin.content.common.description_label')}</label
-						>
+						<label for="description" class="label mb-0">
+							{$t('admin.content.common.description_label')}
+						</label>
 						<AIContentHelper
 							fieldType="description"
 							content={description}
@@ -1037,9 +1039,9 @@
 						placeholder={$t('admin.content.projects.description_placeholder')}
 					/>
 					<div class="mt-2 flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
-						<button type="button" class="btn btn-ghost btn-sm" onclick={toggleShortcodes}
-							>{$t('admin.content.projects.media_toggle_shortcodes')}</button
-						>
+						<button type="button" class="btn btn-ghost btn-sm" onclick={toggleShortcodes}>
+							{$t('admin.content.projects.media_toggle_shortcodes')}
+						</button>
 						<span>{$t('admin.content.projects.shortcodes_hint')}</span>
 					</div>
 				</div>
@@ -1058,9 +1060,9 @@
 				</h2>
 
 				<div>
-					<label for="tech_stack" class="label"
-						>{$t('admin.content.projects.tech_stack_label')}</label
-					>
+					<label for="tech_stack" class="label">
+						{$t('admin.content.projects.tech_stack_label')}
+					</label>
 					<input
 						type="text"
 						id="tech_stack"
@@ -1072,9 +1074,9 @@
 				</div>
 
 				<div>
-					<label for="categories" class="label"
-						>{$t('admin.content.projects.categories_label')}</label
-					>
+					<label for="categories" class="label">
+						{$t('admin.content.projects.categories_label')}
+					</label>
 					<input
 						type="text"
 						id="categories"
@@ -1175,9 +1177,9 @@
 						{$t('admin.content.projects.related_help')}
 					</p>
 					<div>
-						<span id="related-experience-label" class="label"
-							>{$t('admin.content.projects.related_experience_label')}</span
-						>
+						<span id="related-experience-label" class="label">
+							{$t('admin.content.projects.related_experience_label')}
+						</span>
 						<AdminRecordSelector
 							bind:selectedIds={relatedExperienceIds}
 							options={availableExperience}
@@ -1193,9 +1195,9 @@
 						/>
 					</div>
 					<div>
-						<span id="related-education-label" class="label"
-							>{$t('admin.content.projects.related_education_label')}</span
-						>
+						<span id="related-education-label" class="label">
+							{$t('admin.content.projects.related_education_label')}
+						</span>
 						<AdminRecordSelector
 							bind:selectedIds={relatedEducationIds}
 							options={availableEducation}
@@ -1219,9 +1221,9 @@
 						<VisibilitySelector bind:value={visibility} />
 
 						<div>
-							<label for="sort_order" class="label"
-								>{$t('admin.content.common.sort_order_label')}</label
-							>
+							<label for="sort_order" class="label">
+								{$t('admin.content.common.sort_order_label')}
+							</label>
 							<input type="number" id="sort_order" bind:value={sortOrder} class="input" min="0" />
 						</div>
 					</div>
@@ -1265,9 +1267,9 @@
 					</div>
 
 					<div>
-						<span id="admin-tags-label" class="label"
-							>{$t('admin.content.common.admin_tags_label')}</span
-						>
+						<span id="admin-tags-label" class="label">
+							{$t('admin.content.common.admin_tags_label')}
+						</span>
 						<AdminTagSelector bind:selectedIds={adminTagIds} labelledBy="admin-tags-label" />
 						<p class="text-xs text-gray-500 mt-1">{$t('admin.content.common.admin_tags_help')}</p>
 					</div>
@@ -1275,9 +1277,9 @@
 			</AccordionSection>
 
 			<div class="flex justify-end gap-3">
-				<button type="button" class="btn btn-secondary" onclick={closeForm}
-					>{$t('shared.actions.cancel')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={closeForm}>
+					{$t('shared.actions.cancel')}
+				</button>
 				<button type="submit" class="btn btn-primary" disabled={saving || $listLoad.failed}>
 					{#if saving}
 						<svg class="animate-spin -ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -1323,9 +1325,9 @@
 						<h3 id="shortcodes-title" class="text-lg font-semibold text-gray-900 dark:text-white">
 							{$t('admin.content.projects.shortcodes_title')}
 						</h3>
-						<button class="btn btn-ghost btn-sm" onclick={toggleShortcodes}
-							>{$t('shared.actions.close')}</button
-						>
+						<button class="btn btn-ghost btn-sm" onclick={toggleShortcodes}>
+							{$t('shared.actions.close')}
+						</button>
 					</div>
 					<p class="text-sm text-gray-600 dark:text-gray-400">
 						{$t('admin.content.projects.shortcodes_description')}

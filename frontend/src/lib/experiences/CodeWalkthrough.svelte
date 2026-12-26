@@ -27,8 +27,10 @@
 					onclick={() => {
 						selected = step.id;
 						copyStatus = '';
-					}}><span>{i + 1}</span>{step.title || 'Untitled step'}</button
-				>{/each}
+					}}
+				>
+					<span>{i + 1}</span>{step.title || 'Untitled step'}
+				</button>{/each}
 		</div>
 		<h4>{active.title}</h4>
 		<div class="experience-prose">
@@ -36,9 +38,9 @@
 		</div>
 		{#if active.code}
 			<div class="experience-code-label">
-				<span>{active.language || 'Code'}</span><button type="button" onclick={copy}
-					>Copy code</button
-				><span role="status">{copyStatus}</span>
+				<span>{active.language || 'Code'}</span><button type="button" onclick={copy}>
+					Copy code
+				</button><span role="status">{copyStatus}</span>
 			</div>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable code must be reachable with a keyboard.) -->
 			<pre role="region" tabindex="0" aria-label={active.title + ' code'}><code>{active.code}</code

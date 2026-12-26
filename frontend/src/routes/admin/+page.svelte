@@ -527,18 +527,21 @@
 							<th
 								scope="col"
 								class="text-left py-2 pr-4 text-gray-500 dark:text-gray-400 font-medium"
-								>{$t('admin.dashboard.visitor_view_name')}</th
 							>
+								{$t('admin.dashboard.visitor_view_name')}
+							</th>
 							<th
 								scope="col"
 								class="text-right py-2 px-4 text-gray-500 dark:text-gray-400 font-medium"
-								>{$t('admin.dashboard.visitor_count')}</th
 							>
+								{$t('admin.dashboard.visitor_count')}
+							</th>
 							<th
 								scope="col"
 								class="text-right py-2 pl-4 text-gray-500 dark:text-gray-400 font-medium"
-								>{$t('admin.dashboard.visitor_last_visited')}</th
 							>
+								{$t('admin.dashboard.visitor_last_visited')}
+							</th>
 						</tr>
 					</thead>
 					<tbody>

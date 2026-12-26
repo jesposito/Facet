@@ -101,8 +101,9 @@
 					<label
 						for="{uid}-coupon"
 						class="block text-sm font-medium text-gray-700 dark:text-gray-200"
-						>{$t('public.commerce.purchase.coupon')}</label
 					>
+						{$t('public.commerce.purchase.coupon')}
+					</label>
 					<input
 						id="{uid}-coupon"
 						type="text"
@@ -131,9 +132,9 @@
 					? $t('public.commerce.purchase.starting')
 					: $t('public.commerce.purchase.buy_for', { values: { price: formattedPrice } })}
 			</button>
-			<span class="text-xs text-gray-500 dark:text-gray-400"
-				>{$t('public.commerce.purchase.stripe')}</span
-			>
+			<span class="text-xs text-gray-500 dark:text-gray-400">
+				{$t('public.commerce.purchase.stripe')}
+			</span>
 		</div>
 
 		{#if errorMessage}

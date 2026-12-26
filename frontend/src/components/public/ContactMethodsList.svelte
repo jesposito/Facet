@@ -215,9 +215,9 @@
 							<span class="captcha-unavailable" data-contact-unavailable>
 								<span class="icon" aria-hidden="true">{getIcon(contact)}</span>
 								<span>{getLabel(contact)}</span>
-								<span class="badge"
-									>{$t('public.contacts.unavailable', { default: 'Not available publicly' })}</span
-								>
+								<span class="badge">
+									{$t('public.contacts.unavailable', { default: 'Not available publicly' })}
+								</span>
 							</span>
 							{#if contact.is_primary}
 								<span class="primary-badge">{$t('public.contacts.primary')}</span>

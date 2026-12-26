@@ -59,8 +59,9 @@
 					<div class="flex-1 min-w-0">
 						<span
 							class="block text-sm font-semibold text-gray-900 dark:text-white sp:text-[var(--ink)]"
-							>{$t(card.labelKey)}</span
 						>
+							{$t(card.labelKey)}
+						</span>
 						{#if card.descKey}
 							<p
 								class="text-xs mt-0.5 leading-relaxed text-gray-500 dark:text-gray-400 sp:text-[var(--muted)]"

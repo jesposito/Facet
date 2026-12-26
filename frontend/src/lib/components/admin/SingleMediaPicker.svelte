@@ -380,9 +380,9 @@
 			>
 				{$t('admin.media.single_picker_select_from_library')}
 			</button>
-			<span class="text-sm text-gray-500 dark:text-gray-400"
-				>{$t('admin.media.single_picker_or')}</span
-			>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				{$t('admin.media.single_picker_or')}
+			</span>
 			<label
 				class="btn btn-secondary btn-sm cursor-pointer {uploading
 					? 'opacity-50 pointer-events-none'

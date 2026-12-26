@@ -98,11 +98,11 @@
 							d="M10 19l-7-7m0 0l7-7m-7 7h18"
 						/>
 					</svg>
-					<span
-						>{$t('public.nav.back_to', {
+					<span>
+						{$t('public.nav.back_to', {
 							values: { page: backUrl === '/' ? $t('public.nav.home') : backUrl.slice(1) }
-						})}</span
-					>
+						})}
+					</span>
 				</a>
 
 				<h1 class="text-3xl sm:text-4xl font-bold">

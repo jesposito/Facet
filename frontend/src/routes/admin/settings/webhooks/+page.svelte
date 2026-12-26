@@ -468,11 +468,11 @@
 											d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
 										/>
 									</svg>
-									<span
-										>{$t('admin.webhooks.dispatch_test_result_zero', {
+									<span>
+										{$t('admin.webhooks.dispatch_test_result_zero', {
 											values: { event: dispatchResult.event }
-										})}</span
-									>
+										})}
+									</span>
 								</p>
 							{:else}
 								<p
@@ -493,11 +493,11 @@
 											d="M5 13l4 4L19 7"
 										/>
 									</svg>
-									<span
-										>{$t('admin.webhooks.dispatch_test_result_success', {
+									<span>
+										{$t('admin.webhooks.dispatch_test_result_success', {
 											values: { event: dispatchResult.event, count: dispatchResult.enqueued }
-										})}</span
-									>
+										})}
+									</span>
 								</p>
 							{/if}
 						{/if}
@@ -540,41 +540,47 @@
 								<th
 									scope="col"
 									class="px-4 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
-									>{$t('admin.webhooks.col_label')}</th
 								>
+									{$t('admin.webhooks.col_label')}
+								</th>
 								<th
 									scope="col"
 									class="px-4 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
-									>{$t('admin.webhooks.col_url')}</th
 								>
+									{$t('admin.webhooks.col_url')}
+								</th>
 								<th
 									scope="col"
 									class="px-4 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
-									>{$t('admin.webhooks.col_events')}</th
 								>
+									{$t('admin.webhooks.col_events')}
+								</th>
 								<th
 									scope="col"
 									class="px-4 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
-									>{$t('admin.webhooks.col_status')}</th
 								>
+									{$t('admin.webhooks.col_status')}
+								</th>
 								<th
 									scope="col"
 									class="px-4 py-2 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
-									>{$t('admin.webhooks.col_last_delivered')}</th
 								>
+									{$t('admin.webhooks.col_last_delivered')}
+								</th>
 								<th
 									scope="col"
 									class="px-4 py-2 text-right text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
-									>{$t('admin.webhooks.col_actions')}</th
 								>
+									{$t('admin.webhooks.col_actions')}
+								</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
 							{#each webhooks as wh (wh.id)}
 								<tr class="bg-white dark:bg-gray-800">
-									<td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white"
-										>{wh.label}</td
-									>
+									<td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">
+										{wh.label}
+									</td>
 									<td class="px-4 py-3 text-sm text-gray-700 dark:text-gray-300 font-mono">
 										<span title={wh.url}>{truncate(wh.url, 48)}</span>
 									</td>
@@ -605,25 +611,28 @@
 													viewBox="0 0 24 24"
 													stroke="currentColor"
 													aria-hidden="true"
-													><path
+												>
+													<path
 														stroke-linecap="round"
 														stroke-linejoin="round"
 														stroke-width="2"
 														d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-													/></svg
-												>
+													/>
+												</svg>
 												{$t('admin.webhooks.status_auto_disabled')}
 											</span>
 										{:else if wh.is_active}
 											<span
 												class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
-												>{$t('admin.webhooks.status_active')}</span
 											>
+												{$t('admin.webhooks.status_active')}
+											</span>
 										{:else}
 											<span
 												class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200"
-												>{$t('admin.webhooks.status_disabled')}</span
 											>
+												{$t('admin.webhooks.status_disabled')}
+											</span>
 										{/if}
 										{#if wh.failure_count > 0}
 											<div class="mt-1">
@@ -635,12 +644,13 @@
 														fill="currentColor"
 														viewBox="0 0 20 20"
 														aria-hidden="true"
-														><path
+													>
+														<path
 															fill-rule="evenodd"
 															d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495z"
 															clip-rule="evenodd"
-														/></svg
-													>
+														/>
+													</svg>
 													{$t('admin.webhooks.failure_count', {
 														values: { count: wh.failure_count }
 													})}
@@ -648,9 +658,9 @@
 											</div>
 										{/if}
 									</td>
-									<td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-400"
-										>{fmtDate(wh.last_delivered_at)}</td
-									>
+									<td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
+										{fmtDate(wh.last_delivered_at)}
+									</td>
 									<td class="px-4 py-3 text-sm text-right">
 										<div class="inline-flex gap-2">
 											<button
@@ -702,11 +712,11 @@
 												role="status"
 												aria-live="polite"
 											>
-												<strong
-													>{$t('admin.webhooks.test_result_status', {
+												<strong>
+													{$t('admin.webhooks.test_result_status', {
 														values: { code: testResults[wh.id].status_code }
-													})}</strong
-												>
+													})}
+												</strong>
 												{#if testResults[wh.id].error}
 													<div>
 														{$t('admin.webhooks.test_error_prefix')}: {testResults[wh.id].error}
@@ -751,16 +761,18 @@
 							{$t('admin.webhooks.secret_warning')}
 						</p>
 						<div class="mt-2 flex items-center gap-2">
-							<code class="flex-1 p-2 bg-white dark:bg-gray-900 rounded text-xs font-mono break-all"
-								>{createdSecret}</code
+							<code
+								class="flex-1 p-2 bg-white dark:bg-gray-900 rounded text-xs font-mono break-all"
 							>
-							<button type="button" class="btn btn-sm btn-secondary" onclick={copySecret}
-								>{$t('shared.actions.copy')}</button
-							>
+								{createdSecret}
+							</code>
+							<button type="button" class="btn btn-sm btn-secondary" onclick={copySecret}>
+								{$t('shared.actions.copy')}
+							</button>
 						</div>
-						<button type="button" class="mt-3 btn btn-secondary" onclick={resetForm}
-							>{$t('shared.actions.close')}</button
-						>
+						<button type="button" class="mt-3 btn btn-secondary" onclick={resetForm}>
+							{$t('shared.actions.close')}
+						</button>
 					</div>
 				{:else}
 					<form onsubmit={createWebhook} novalidate>
@@ -768,8 +780,9 @@
 							<label
 								for="wh-label"
 								class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-								>{$t('admin.webhooks.label_field')}</label
 							>
+								{$t('admin.webhooks.label_field')}
+							</label>
 							<input
 								id="wh-label"
 								type="text"
@@ -785,8 +798,9 @@
 							<label
 								for="wh-url"
 								class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-								>{$t('admin.webhooks.url_field')}</label
 							>
+								{$t('admin.webhooks.url_field')}
+							</label>
 							<input
 								id="wh-url"
 								type="url"
@@ -809,9 +823,9 @@
 						</div>
 
 						<fieldset class="mb-4">
-							<legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-								>{$t('admin.webhooks.events_field')}</legend
-							>
+							<legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+								{$t('admin.webhooks.events_field')}
+							</legend>
 							{#if registeredEvents.length === 0}
 								<p class="text-sm text-gray-500">{$t('admin.webhooks.no_events_available')}</p>
 							{:else}
@@ -834,9 +848,9 @@
 						<div class="mb-4">
 							<label class="flex items-center gap-2 text-sm">
 								<input type="checkbox" bind:checked={newActive} class="rounded text-primary-600" />
-								<span class="text-gray-800 dark:text-gray-200"
-									>{$t('admin.webhooks.active_field')}</span
-								>
+								<span class="text-gray-800 dark:text-gray-200">
+									{$t('admin.webhooks.active_field')}
+								</span>
 							</label>
 						</div>
 
@@ -845,8 +859,10 @@
 								type="button"
 								class="btn btn-secondary"
 								onclick={resetForm}
-								disabled={creating}>{$t('shared.actions.cancel')}</button
+								disabled={creating}
 							>
+								{$t('shared.actions.cancel')}
+							</button>
 							<button type="submit" class="btn btn-primary" disabled={creating || !!urlError}>
 								{creating ? $t('admin.webhooks.creating') : $t('admin.webhooks.create')}
 							</button>
@@ -901,21 +917,21 @@
 					<table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
 						<thead class="bg-gray-50 dark:bg-gray-900">
 							<tr>
-								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase"
-									>{$t('admin.webhooks.col_event')}</th
-								>
-								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase"
-									>{$t('admin.webhooks.col_response_code')}</th
-								>
-								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase"
-									>{$t('admin.webhooks.col_attempts')}</th
-								>
-								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase"
-									>{$t('admin.webhooks.col_succeeded')}</th
-								>
-								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase"
-									>{$t('admin.webhooks.col_when')}</th
-								>
+								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase">
+									{$t('admin.webhooks.col_event')}
+								</th>
+								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase">
+									{$t('admin.webhooks.col_response_code')}
+								</th>
+								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase">
+									{$t('admin.webhooks.col_attempts')}
+								</th>
+								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase">
+									{$t('admin.webhooks.col_succeeded')}
+								</th>
+								<th scope="col" class="px-3 py-2 text-left text-xs font-semibold uppercase">
+									{$t('admin.webhooks.col_when')}
+								</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -934,13 +950,13 @@
 											<span class="text-sm">{d.attempt_count}</span>
 											<span class="text-sm">
 												{#if d.succeeded}
-													<span class="text-green-700 dark:text-green-400"
-														>{$t('admin.webhooks.succeeded')}</span
-													>
+													<span class="text-green-700 dark:text-green-400">
+														{$t('admin.webhooks.succeeded')}
+													</span>
 												{:else}
-													<span class="text-red-700 dark:text-red-400"
-														>{$t('admin.webhooks.failed')}</span
-													>
+													<span class="text-red-700 dark:text-red-400">
+														{$t('admin.webhooks.failed')}
+													</span>
 												{/if}
 											</span>
 											<span class="text-sm text-gray-500">{fmtDate(d.created)}</span>
@@ -985,9 +1001,9 @@
 						>
 							{$t('admin.webhooks.prev_page')}
 						</button>
-						<span class="text-sm text-gray-600 dark:text-gray-400"
-							>{$t('admin.webhooks.page_n', { values: { page: deliveryPage } })}</span
-						>
+						<span class="text-sm text-gray-600 dark:text-gray-400">
+							{$t('admin.webhooks.page_n', { values: { page: deliveryPage } })}
+						</span>
 						<button
 							type="button"
 							class="btn btn-sm btn-secondary"

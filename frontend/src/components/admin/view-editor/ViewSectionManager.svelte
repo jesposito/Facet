@@ -632,8 +632,9 @@
 										viewBox="0 0 24 24"
 										stroke="currentColor"
 										stroke-width="2"
-										><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg
 									>
+										<path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+									</svg>
 								</button>
 								<button
 									type="button"
@@ -650,8 +651,9 @@
 										viewBox="0 0 24 24"
 										stroke="currentColor"
 										stroke-width="2"
-										><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg
 									>
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+									</svg>
 								</button>
 							</div>
 							<button
@@ -741,9 +743,9 @@
 										})}
 									>
 										{#each layoutConfig.layouts as layoutOption}
-											<option value={layoutOption}
-												>{layoutConfig.labels[layoutOption] || layoutOption}</option
-											>
+											<option value={layoutOption}>
+												{layoutConfig.labels[layoutOption] || layoutOption}
+											</option>
 										{/each}
 									</select>
 								{/if}
@@ -848,8 +850,9 @@
 											<label
 												for="width-mobile-{sectionKey}"
 												class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1 block"
-												>{$t('admin.view_editor.sections.width_label')}</label
 											>
+												{$t('admin.view_editor.sections.width_label')}
+											</label>
 											<div class="flex items-center gap-2">
 												<div class="flex gap-0.5">
 													{#if sectionConfig.width === 'half'}
@@ -883,8 +886,9 @@
 											<label
 												for="layout-mobile-{sectionKey}"
 												class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1 block"
-												>{$t('admin.view_editor.sections.layout_label')}</label
 											>
+												{$t('admin.view_editor.sections.layout_label')}
+											</label>
 											<select
 												id="layout-mobile-{sectionKey}"
 												class="text-sm border border-gray-300 dark:border-gray-600 rounded px-2 py-1.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 w-full"
@@ -892,9 +896,9 @@
 												onchange={(e) => updateSectionLayout(sectionKey, e.currentTarget.value)}
 											>
 												{#each layoutConfig.layouts as layoutOption}
-													<option value={layoutOption}
-														>{layoutConfig.labels[layoutOption] || layoutOption}</option
-													>
+													<option value={layoutOption}>
+														{layoutConfig.labels[layoutOption] || layoutOption}
+													</option>
 												{/each}
 											</select>
 										</div>
@@ -1363,9 +1367,9 @@
 													updateSections();
 												}}
 											>
-												<option value=""
-													>{$t('admin.view_editor.sections.use_global_featured')}</option
-												>
+												<option value="">
+													{$t('admin.view_editor.sections.use_global_featured')}
+												</option>
 												{#each selectedTestimonials as testimonial}
 													<option value={testimonial.id}>{testimonial.label}</option>
 												{/each}

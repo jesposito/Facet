@@ -960,16 +960,16 @@
 							</p>
 						</div>
 						<div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mt-1">
-							<span
-								>{$t('admin.settings_page.appearance.custom_css_char_count', {
+							<span>
+								{$t('admin.settings_page.appearance.custom_css_char_count', {
 									values: { count: customCSSCount }
-								})}</span
-							>
+								})}
+							</span>
 							<button class="btn btn-ghost btn-sm px-2" onclick={() => (showCSSHelp = true)}>
 								{@html icon('info', 'w-4 h-4 mr-1')}
-								<span class="align-middle"
-									>{$t('admin.settings_page.appearance.custom_css_selectors')}</span
-								>
+								<span class="align-middle">
+									{$t('admin.settings_page.appearance.custom_css_selectors')}
+								</span>
 							</button>
 						</div>
 					</div>
@@ -1301,17 +1301,17 @@ body { font-family: 'Inter', sans-serif; }
 							class="w-4 h-4"
 							disabled={smtpSaving}
 						/>
-						<span class="font-medium text-gray-900 dark:text-white"
-							>{$t('admin.settings_page.email.enable_label')}</span
-						>
+						<span class="font-medium text-gray-900 dark:text-white">
+							{$t('admin.settings_page.email.enable_label')}
+						</span>
 					</label>
 
 					{#if smtpSettings.enabled}
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label for="smtp-host" class="label"
-									>{$t('admin.settings_page.email.host_label')}</label
-								>
+								<label for="smtp-host" class="label">
+									{$t('admin.settings_page.email.host_label')}
+								</label>
 								<input
 									type="text"
 									id="smtp-host"
@@ -1322,9 +1322,9 @@ body { font-family: 'Inter', sans-serif; }
 								/>
 							</div>
 							<div>
-								<label for="smtp-port" class="label"
-									>{$t('admin.settings_page.email.port_label')}</label
-								>
+								<label for="smtp-port" class="label">
+									{$t('admin.settings_page.email.port_label')}
+								</label>
 								<input
 									type="number"
 									id="smtp-port"
@@ -1340,9 +1340,9 @@ body { font-family: 'Inter', sans-serif; }
 
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label for="smtp-username" class="label"
-									>{$t('admin.settings_page.email.username_label')}</label
-								>
+								<label for="smtp-username" class="label">
+									{$t('admin.settings_page.email.username_label')}
+								</label>
 								<input
 									type="text"
 									id="smtp-username"
@@ -1353,9 +1353,9 @@ body { font-family: 'Inter', sans-serif; }
 								/>
 							</div>
 							<div>
-								<label for="smtp-password" class="label"
-									>{$t('admin.settings_page.email.password_label')}</label
-								>
+								<label for="smtp-password" class="label">
+									{$t('admin.settings_page.email.password_label')}
+								</label>
 								<input
 									type="password"
 									id="smtp-password"
@@ -1371,9 +1371,9 @@ body { font-family: 'Inter', sans-serif; }
 
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label for="smtp-auth" class="label"
-									>{$t('admin.settings_page.email.auth_method_label')}</label
-								>
+								<label for="smtp-auth" class="label">
+									{$t('admin.settings_page.email.auth_method_label')}
+								</label>
 								<select
 									id="smtp-auth"
 									bind:value={smtpSettings.auth_method}
@@ -1399,9 +1399,9 @@ body { font-family: 'Inter', sans-serif; }
 
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label for="smtp-sender-name" class="label"
-									>{$t('admin.settings_page.email.sender_name_label')}</label
-								>
+								<label for="smtp-sender-name" class="label">
+									{$t('admin.settings_page.email.sender_name_label')}
+								</label>
 								<input
 									type="text"
 									id="smtp-sender-name"
@@ -1412,9 +1412,9 @@ body { font-family: 'Inter', sans-serif; }
 								/>
 							</div>
 							<div>
-								<label for="smtp-sender-address" class="label"
-									>{$t('admin.settings_page.email.sender_address_label')}</label
-								>
+								<label for="smtp-sender-address" class="label">
+									{$t('admin.settings_page.email.sender_address_label')}
+								</label>
 								<input
 									type="email"
 									id="smtp-sender-address"
@@ -1438,9 +1438,9 @@ body { font-family: 'Inter', sans-serif; }
 
 							<div class="flex items-end gap-2">
 								<div>
-									<label for="smtp-test-recipient" class="label text-xs"
-										>{$t('admin.settings_page.email.test_recipient_label')}</label
-									>
+									<label for="smtp-test-recipient" class="label text-xs">
+										{$t('admin.settings_page.email.test_recipient_label')}
+									</label>
 									<input
 										type="email"
 										id="smtp-test-recipient"

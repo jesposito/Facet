@@ -102,14 +102,14 @@
 												: 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}"
 										>
 											{lesson.title}{#if completed.has(lesson.id)}<span class="sr-only">
-													{$t('public.commerce.learn.completed')}</span
-												><span aria-hidden="true"> ✓</span>{/if}
+													{$t('public.commerce.learn.completed')}
+												</span><span aria-hidden="true"> ✓</span>{/if}
 										</a>
 									{:else}
 										<span class="block px-2 py-1 text-sm text-gray-400 dark:text-gray-500">
 											{lesson.title}<span class="sr-only">
-												{$t('public.commerce.learn.locked')}</span
-											>
+												{$t('public.commerce.learn.locked')}
+											</span>
 										</span>
 									{/if}
 								</li>
@@ -125,9 +125,9 @@
 			{#if data.lesson.state === 'preview' && !course.has_access}
 				<p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
 					{$t('public.commerce.learn.preview')}
-					<a href="/courses/{course.slug}" class="text-primary-600 dark:text-primary-400 underline"
-						>{$t('public.commerce.learn.full_course')}</a
-					>
+					<a href="/courses/{course.slug}" class="text-primary-600 dark:text-primary-400 underline">
+						{$t('public.commerce.learn.full_course')}
+					</a>
 				</p>
 			{/if}
 
@@ -137,8 +137,10 @@
 						href={data.content.video_url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="btn btn-secondary">{$t('public.commerce.learn.watch_video')}</a
+						class="btn btn-secondary"
 					>
+						{$t('public.commerce.learn.watch_video')}
+					</a>
 				</p>
 			{/if}
 
@@ -171,9 +173,9 @@
 									intro={$t('public.commerce.learn.quiz_intro')}
 								/>
 							{:else}
-								<a href="/courses/{course.slug}" class="btn btn-primary"
-									>{$t('public.commerce.learn.full_course')}</a
-								>
+								<a href="/courses/{course.slug}" class="btn btn-primary">
+									{$t('public.commerce.learn.full_course')}
+								</a>
 							{/if}
 						{/snippet}
 					</LessonQuiz>
@@ -188,9 +190,9 @@
 					<ul class="mt-2 space-y-1">
 						{#each data.content.attachments as file (file.url)}
 							<li>
-								<a href={file.url} class="text-primary-600 dark:text-primary-400 underline"
-									>{file.filename}</a
-								>
+								<a href={file.url} class="text-primary-600 dark:text-primary-400 underline">
+									{file.filename}
+								</a>
 							</li>
 						{/each}
 					</ul>

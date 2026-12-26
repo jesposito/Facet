@@ -502,10 +502,10 @@
 				</div>
 
 				<div>
-					<label for="institution" class="label"
-						>{$t('admin.content.education.institution_label')}
-						{$t('admin.content.common.required_field')}</label
-					>
+					<label for="institution" class="label">
+						{$t('admin.content.education.institution_label')}
+						{$t('admin.content.common.required_field')}
+					</label>
 					<input
 						type="text"
 						id="institution"
@@ -532,18 +532,18 @@
 						/>
 					</div>
 					<div>
-						<label for="logo_background" class="label"
-							>{$t('admin.content.education.logo_background_label')}</label
-						>
+						<label for="logo_background" class="label">
+							{$t('admin.content.education.logo_background_label')}
+						</label>
 						<select id="logo_background" bind:value={logoBackground} class="input">
 							<option value="none">{$t('admin.content.common.logo_background.none')}</option>
 							<option value="white">{$t('admin.content.common.logo_background.white')}</option>
-							<option value="light-gray"
-								>{$t('admin.content.common.logo_background.light_gray')}</option
-							>
-							<option value="dark-gray"
-								>{$t('admin.content.common.logo_background.dark_gray')}</option
-							>
+							<option value="light-gray">
+								{$t('admin.content.common.logo_background.light_gray')}
+							</option>
+							<option value="dark-gray">
+								{$t('admin.content.common.logo_background.dark_gray')}
+							</option>
 							<option value="black">{$t('admin.content.common.logo_background.black')}</option>
 							<option value="accent">{$t('admin.content.common.logo_background.accent')}</option>
 						</select>
@@ -579,9 +579,9 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label for="start_date" class="label"
-							>{$t('admin.content.education.start_date_label')}</label
-						>
+						<label for="start_date" class="label">
+							{$t('admin.content.education.start_date_label')}
+						</label>
 						<input
 							type="text"
 							id="start_date"
@@ -592,9 +592,9 @@
 					</div>
 
 					<div>
-						<label for="end_date" class="label"
-							>{$t('admin.content.education.end_date_label')}</label
-						>
+						<label for="end_date" class="label">
+							{$t('admin.content.education.end_date_label')}
+						</label>
 						<input
 							type="text"
 							id="end_date"
@@ -608,9 +608,9 @@
 
 				<div>
 					<div class="flex items-center justify-between mb-2">
-						<label for="description" class="label mb-0"
-							>{$t('admin.content.common.description_label')}</label
-						>
+						<label for="description" class="label mb-0">
+							{$t('admin.content.common.description_label')}
+						</label>
 						<AIContentHelper
 							fieldType="description"
 							content={description}
@@ -634,9 +634,9 @@
 						<VisibilitySelector bind:value={visibility} />
 
 						<div>
-							<label for="sort_order" class="label"
-								>{$t('admin.content.common.sort_order_label')}</label
-							>
+							<label for="sort_order" class="label">
+								{$t('admin.content.common.sort_order_label')}
+							</label>
 							<input type="number" id="sort_order" bind:value={sortOrder} class="input" min="0" />
 							<p class="text-xs text-gray-500 mt-1">{$t('admin.content.common.sort_order_help')}</p>
 						</div>
@@ -657,9 +657,9 @@
 			</AccordionSection>
 
 			<div class="flex justify-end gap-3">
-				<button type="button" class="btn btn-secondary" onclick={closeForm}
-					>{$t('shared.actions.cancel')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={closeForm}>
+					{$t('shared.actions.cancel')}
+				</button>
 				<button type="submit" class="btn btn-primary" disabled={saving || $listLoad.failed}>
 					{#if saving}
 						<svg class="animate-spin -ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -769,9 +769,9 @@
 									<h3 class="font-medium text-gray-900 dark:text-white">
 										{edu.degree || 'Education'}
 										{#if edu.field}
-											<span class="text-gray-500 dark:text-gray-400 font-normal"
-												>in {edu.field}</span
-											>
+											<span class="text-gray-500 dark:text-gray-400 font-normal">
+												in {edu.field}
+											</span>
 										{/if}
 									</h3>
 									{#if edu.is_draft}

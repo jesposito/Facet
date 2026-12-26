@@ -97,14 +97,15 @@
 						class:chosen={active.id === lesson.id}
 						aria-pressed={active.id === lesson.id}
 						onclick={() => choose(lesson.id)}
-						>{#if safeExperienceUrl(lesson.poster)}<img
+					>
+						{#if safeExperienceUrl(lesson.poster)}<img
 								src={safeExperienceUrl(lesson.poster)}
 								alt=""
 								loading="lazy"
-							/>{/if}<span class="experience-chapter-label"
-							><span>{i + 1}</span>{lesson.title || 'Untitled chapter'}</span
-						></button
-					>{/each}
+							/>{/if}<span class="experience-chapter-label">
+							<span>{i + 1}</span>{lesson.title || 'Untitled chapter'}
+						</span>
+					</button>{/each}
 			</div>
 		{/if}
 		<h4>{active.title}</h4>

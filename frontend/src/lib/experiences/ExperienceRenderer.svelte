@@ -64,9 +64,10 @@
 							href={preview && experience.hero.action.href.startsWith('#')
 								? '#preview-' + experience.hero.action.href.slice(1)
 								: safeExperienceUrl(experience.hero.action.href, true)}
-							>{experience.hero.action.label || 'Explore the project'}
-							<span aria-hidden="true">↗</span></a
-						>{/if}
+						>
+							{experience.hero.action.label || 'Explore the project'}
+							<span aria-hidden="true">↗</span>
+						</a>{/if}
 				</div>
 				{#if experience.hero.image && safeExperienceUrl(experience.hero.image.src)}<figure>
 						<img
@@ -84,8 +85,10 @@
 	{#if experience.sections.length > 1}<nav class="experience-index" aria-label="In this project">
 			<div class="experience-width">
 				{#each experience.sections as section (section.id)}<a
-						href={'#' + (preview ? 'preview-' : '') + section.id}>{section.title || 'Section'}</a
-					>{/each}
+						href={'#' + (preview ? 'preview-' : '') + section.id}
+					>
+						{section.title || 'Section'}
+					</a>{/each}
 			</div>
 		</nav>{/if}
 	{#each experience.sections as section (section.id)}

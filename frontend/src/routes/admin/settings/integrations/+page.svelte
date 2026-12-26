@@ -395,9 +395,9 @@
 					<fieldset class="space-y-4" disabled={providersUnavailable()}>
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label for="name" class="label"
-									>{$t('admin.settings_page.integrations.ai_form_name_label')}</label
-								>
+								<label for="name" class="label">
+									{$t('admin.settings_page.integrations.ai_form_name_label')}
+								</label>
 								<input
 									type="text"
 									id="name"
@@ -408,22 +408,22 @@
 								/>
 							</div>
 							<div>
-								<label for="type" class="label"
-									>{$t('admin.settings_page.integrations.ai_form_type_label')}</label
-								>
+								<label for="type" class="label">
+									{$t('admin.settings_page.integrations.ai_form_type_label')}
+								</label>
 								<select id="type" bind:value={newProvider.type} class="input">
-									<option value="openai"
-										>{$t('admin.settings_page.integrations.ai_form_type_openai')}</option
-									>
-									<option value="anthropic"
-										>{$t('admin.settings_page.integrations.ai_form_type_anthropic')}</option
-									>
-									<option value="ollama"
-										>{$t('admin.settings_page.integrations.ai_form_type_ollama')}</option
-									>
-									<option value="custom"
-										>{$t('admin.settings_page.integrations.ai_form_type_custom')}</option
-									>
+									<option value="openai">
+										{$t('admin.settings_page.integrations.ai_form_type_openai')}
+									</option>
+									<option value="anthropic">
+										{$t('admin.settings_page.integrations.ai_form_type_anthropic')}
+									</option>
+									<option value="ollama">
+										{$t('admin.settings_page.integrations.ai_form_type_ollama')}
+									</option>
+									<option value="custom">
+										{$t('admin.settings_page.integrations.ai_form_type_custom')}
+									</option>
 								</select>
 							</div>
 						</div>
@@ -432,9 +432,9 @@
 							<label for="api_key" class="label">
 								{$t('admin.settings_page.integrations.ai_form_api_key_label')}
 								{#if newProvider.type === 'ollama'}
-									<span class="text-gray-500 font-normal"
-										>{$t('admin.settings_page.integrations.ai_form_api_key_not_required')}</span
-									>
+									<span class="text-gray-500 font-normal">
+										{$t('admin.settings_page.integrations.ai_form_api_key_not_required')}
+									</span>
 								{/if}
 							</label>
 							<input
@@ -451,9 +451,9 @@
 
 						{#if newProvider.type === 'ollama' || newProvider.type === 'custom'}
 							<div>
-								<label for="base_url" class="label"
-									>{$t('admin.settings_page.integrations.ai_form_base_url_label')}</label
-								>
+								<label for="base_url" class="label">
+									{$t('admin.settings_page.integrations.ai_form_base_url_label')}
+								</label>
 								<input
 									type="url"
 									id="base_url"
@@ -468,9 +468,9 @@
 
 						<div>
 							<div class="flex items-center justify-between mb-1">
-								<label for="model" class="label mb-0"
-									>{$t('admin.settings_page.integrations.ai_form_model_label')}</label
-								>
+								<label for="model" class="label mb-0">
+									{$t('admin.settings_page.integrations.ai_form_model_label')}
+								</label>
 								{#if newProvider.type !== 'custom' || newProvider.base_url}
 									<button
 										type="button"
@@ -552,9 +552,9 @@
 							</label>
 						</div>
 
-						<button type="submit" class="btn btn-primary"
-							>{$t('admin.settings_page.integrations.ai_form_submit')}</button
-						>
+						<button type="submit" class="btn btn-primary">
+							{$t('admin.settings_page.integrations.ai_form_submit')}
+						</button>
 					</fieldset>
 				</form>
 			{/if}

@@ -1174,8 +1174,10 @@
 					href="/"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="btn btn-secondary btn-sm sm:btn-md">View</a
+					class="btn btn-secondary btn-sm sm:btn-md"
 				>
+					View
+				</a>
 				<button
 					type="button"
 					class="btn btn-primary"
@@ -1329,9 +1331,9 @@
 										{viewsOverridingHeadline.length === 1 ? 'This view has' : 'These views have'} a custom
 										headline that overrides this value:
 										{#each viewsOverridingHeadline as view, i}
-											<a href="/admin/views/{view.id}" class="underline hover:no-underline"
-												>{view.name}</a
-											>{i < viewsOverridingHeadline.length - 1 ? ', ' : ''}
+											<a href="/admin/views/{view.id}" class="underline hover:no-underline">
+												{view.name}
+											</a>{i < viewsOverridingHeadline.length - 1 ? ', ' : ''}
 										{/each}
 									</p>
 								</div>
@@ -1378,9 +1380,9 @@
 										{viewsOverridingSummary.length === 1 ? 'This view has' : 'These views have'} a custom
 										summary that overrides this value:
 										{#each viewsOverridingSummary as view, i}
-											<a href="/admin/views/{view.id}" class="underline hover:no-underline"
-												>{view.name}</a
-											>{i < viewsOverridingSummary.length - 1 ? ', ' : ''}
+											<a href="/admin/views/{view.id}" class="underline hover:no-underline">
+												{view.name}
+											</a>{i < viewsOverridingSummary.length - 1 ? ', ' : ''}
 										{/each}
 									</p>
 								</div>
@@ -1472,8 +1474,10 @@
 											Add a prominent banner to your homepage and public facets.
 										{:else}
 											The call-to-action is <span
-												class="font-medium text-amber-600 dark:text-amber-400">hidden</span
-											> site-wide.
+												class="font-medium text-amber-600 dark:text-amber-400"
+											>
+												hidden
+											</span> site-wide.
 										{/if}
 									</p>
 								</div>
@@ -1590,9 +1594,9 @@
 							<TextColorPicker value={textColor} onchange={(hex) => saveTextColor(hex)} />
 						</div>
 						<div class="pt-4 border-t border-gray-200 dark:border-gray-700">
-							<span class="block text-sm font-semibold text-gray-900 dark:text-white mb-1"
-								>{$t('admin.homepage.font_pack_title')}</span
-							>
+							<span class="block text-sm font-semibold text-gray-900 dark:text-white mb-1">
+								{$t('admin.homepage.font_pack_title')}
+							</span>
 							<p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
 								{$t('admin.homepage.font_pack_description')}
 							</p>
@@ -1741,9 +1745,9 @@
 
 						<!-- Hero Layout -->
 						<div class="pt-4">
-							<span class="label mb-3 block"
-								>{$t('admin.settings_page.appearance.hero_layout_title')}</span
-							>
+							<span class="label mb-3 block">
+								{$t('admin.settings_page.appearance.hero_layout_title')}
+							</span>
 							<div
 								class="flex flex-wrap items-center gap-2"
 								role="group"
@@ -1797,9 +1801,9 @@
 
 						<!-- Hero Background Color (used when no hero image is set) -->
 						<div class="pt-4">
-							<label for="hero-bg-color" class="label mb-1 block"
-								>{$t('admin.homepage.hero_bg_color_title')}</label
-							>
+							<label for="hero-bg-color" class="label mb-1 block">
+								{$t('admin.homepage.hero_bg_color_title')}
+							</label>
 							<p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
 								{$t('admin.homepage.hero_bg_color_description')}
 							</p>
@@ -1883,14 +1887,14 @@
 							<div class="flex-1">
 								<p class="text-sm text-gray-600 dark:text-gray-400">
 									{#if siteNavEnabled}
-										Navigation is <span class="font-medium text-primary-700 dark:text-primary-400"
-											>enabled</span
-										>
+										Navigation is <span class="font-medium text-primary-700 dark:text-primary-400">
+											enabled
+										</span>
 										with {enabledNavCount} facet{enabledNavCount === 1 ? '' : 's'} active.
 									{:else}
-										Navigation is <span class="font-medium text-stone-500 dark:text-stone-400"
-											>disabled</span
-										>. Toggle to enable.
+										Navigation is <span class="font-medium text-stone-500 dark:text-stone-400">
+											disabled
+										</span>. Toggle to enable.
 									{/if}
 								</p>
 							</div>
@@ -1914,9 +1918,9 @@
 							<!-- Navigation Style (bar vs chips) -->
 							<div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
 								<div class="mb-6">
-									<span class="block text-sm font-medium text-gray-900 dark:text-white mb-1"
-										>{$t('admin.homepage.nav_mode_title')}</span
-									>
+									<span class="block text-sm font-medium text-gray-900 dark:text-white mb-1">
+										{$t('admin.homepage.nav_mode_title')}
+									</span>
 									<p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
 										{$t('admin.homepage.nav_mode_description')}
 									</p>
@@ -1939,12 +1943,12 @@
 													? 'bg-primary-700 text-white border-primary-700'
 													: 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
 											>
-												<span class="block font-medium"
-													>{$t(`admin.homepage.nav_mode_${modeOption}`)}</span
-												>
-												<span class="block text-xs"
-													>{$t(`admin.homepage.nav_mode_${modeOption}_description`)}</span
-												>
+												<span class="block font-medium">
+													{$t(`admin.homepage.nav_mode_${modeOption}`)}
+												</span>
+												<span class="block text-xs">
+													{$t(`admin.homepage.nav_mode_${modeOption}_description`)}
+												</span>
 											</button>
 										{/each}
 									</div>
@@ -1952,9 +1956,9 @@
 
 								<!-- Navigation Position (above vs below hero) -->
 								<div class="mb-4">
-									<span class="block text-sm font-medium text-gray-900 dark:text-white mb-1"
-										>{$t('admin.homepage.nav_position_title')}</span
-									>
+									<span class="block text-sm font-medium text-gray-900 dark:text-white mb-1">
+										{$t('admin.homepage.nav_position_title')}
+									</span>
 									<p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
 										{$t('admin.homepage.nav_position_description')}
 									</p>
@@ -1977,12 +1981,12 @@
 													? 'bg-primary-700 text-white border-primary-700'
 													: 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
 											>
-												<span class="block font-medium"
-													>{$t(`admin.homepage.nav_position_${positionOption}`)}</span
-												>
-												<span class="block text-xs"
-													>{$t(`admin.homepage.nav_position_${positionOption}_description`)}</span
-												>
+												<span class="block font-medium">
+													{$t(`admin.homepage.nav_position_${positionOption}`)}
+												</span>
+												<span class="block text-xs">
+													{$t(`admin.homepage.nav_position_${positionOption}_description`)}
+												</span>
 											</button>
 										{/each}
 									</div>
@@ -2150,12 +2154,14 @@
 															></div>
 														</label>
 														<div class="flex-1 min-w-0">
-															<span class="font-medium text-gray-900 dark:text-white truncate block"
-																>{item.view.name}</span
+															<span
+																class="font-medium text-gray-900 dark:text-white truncate block"
 															>
-															<span class="text-xs text-gray-500 dark:text-gray-400"
-																>/{item.view.slug}</span
-															>
+																{item.view.name}
+															</span>
+															<span class="text-xs text-gray-500 dark:text-gray-400">
+																/{item.view.slug}
+															</span>
 														</div>
 													</div>
 													<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -2238,13 +2244,13 @@
 								</h4>
 								<p class="text-sm text-gray-600 dark:text-gray-400">
 									{#if homepageEnabled}
-										Your homepage is <span class="font-medium text-green-600 dark:text-green-400"
-											>visible</span
-										>. Visitors can see your public profile and content.
+										Your homepage is <span class="font-medium text-green-600 dark:text-green-400">
+											visible
+										</span>. Visitors can see your public profile and content.
 									{:else}
-										Your homepage is <span class="font-medium text-amber-600 dark:text-amber-400"
-											>hidden</span
-										>. Visitors see a custom message instead.
+										Your homepage is <span class="font-medium text-amber-600 dark:text-amber-400">
+											hidden
+										</span>. Visitors see a custom message instead.
 									{/if}
 								</p>
 							</div>
@@ -2316,16 +2322,20 @@
 									<p class="text-sm text-gray-600 dark:text-gray-400">
 										{#if hideLoginButton}
 											The login button is <span
-												class="font-medium text-amber-600 dark:text-amber-400">hidden</span
+												class="font-medium text-amber-600 dark:text-amber-400"
 											>
+												hidden
+											</span>
 											from public visitors. You can still access
-											<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-xs"
-												>/admin/login</code
-											> directly.
+											<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-xs">
+												/admin/login
+											</code> directly.
 										{:else}
 											The login button is <span
-												class="font-medium text-green-600 dark:text-green-400">visible</span
-											> on your homepage.
+												class="font-medium text-green-600 dark:text-green-400"
+											>
+												visible
+											</span> on your homepage.
 										{/if}
 									</p>
 								</div>

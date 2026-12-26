@@ -1035,9 +1035,9 @@
 												class="mt-1 w-4 h-4 text-primary-600 rounded border-gray-300"
 											/>
 											<div>
-												<span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-													>Generate share link when creating this view</span
-												>
+												<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+													Generate share link when creating this view
+												</span>
 												<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
 													You'll be redirected to the view editor to copy the link
 												</p>
@@ -1244,9 +1244,9 @@
 										<div
 											class="w-5 h-5 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 border-2 border-white shadow-sm"
 										></div>
-										<span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-											>Use global</span
-										>
+										<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+											Use global
+										</span>
 										{#if accentColor === null}
 											<svg
 												class="w-4 h-4 text-gray-900 dark:text-white"
@@ -1522,12 +1522,13 @@
 															viewBox="0 0 24 24"
 															stroke="currentColor"
 															stroke-width="2"
-															><path
+														>
+															<path
 																stroke-linecap="round"
 																stroke-linejoin="round"
 																d="M5 15l7-7 7 7"
-															/></svg
-														>
+															/>
+														</svg>
 													</button>
 													<button
 														type="button"
@@ -1544,12 +1545,13 @@
 															viewBox="0 0 24 24"
 															stroke="currentColor"
 															stroke-width="2"
-															><path
+														>
+															<path
 																stroke-linecap="round"
 																stroke-linejoin="round"
 																d="M19 9l-7 7-7-7"
-															/></svg
-														>
+															/>
+														</svg>
 													</button>
 												</div>
 												<button
@@ -1566,8 +1568,9 @@
 											{sectionConfig.enabled ? 'left-5' : 'left-1'}"
 													></span>
 												</button>
-												<span class="font-medium text-gray-900 dark:text-white">{sectionLabel}</span
-												>
+												<span class="font-medium text-gray-900 dark:text-white">
+													{sectionLabel}
+												</span>
 												<span class="text-xs text-gray-500 dark:text-gray-400">
 													{#if isAllPublic}
 														{$t('admin.view_editor.sections.all_items', {
@@ -1646,9 +1649,9 @@
 														})}
 													>
 														{#each layoutConfig.layouts as layoutOption}
-															<option value={layoutOption}
-																>{layoutConfig.labels[layoutOption] || layoutOption}</option
-															>
+															<option value={layoutOption}>
+																{layoutConfig.labels[layoutOption] || layoutOption}
+															</option>
 														{/each}
 													</select>
 												{/if}

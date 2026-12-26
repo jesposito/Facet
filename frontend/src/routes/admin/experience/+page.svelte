@@ -593,10 +593,10 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label for="company" class="label"
-							>{$t('admin.content.experience.company_label')}
-							{$t('admin.content.common.required_field')}</label
-						>
+						<label for="company" class="label">
+							{$t('admin.content.experience.company_label')}
+							{$t('admin.content.common.required_field')}
+						</label>
 						<input
 							type="text"
 							id="company"
@@ -608,10 +608,10 @@
 					</div>
 
 					<div>
-						<label for="title" class="label"
-							>{$t('admin.content.experience.job_title_label')}
-							{$t('admin.content.common.required_field')}</label
-						>
+						<label for="title" class="label">
+							{$t('admin.content.experience.job_title_label')}
+							{$t('admin.content.common.required_field')}
+						</label>
 						<input
 							type="text"
 							id="title"
@@ -624,8 +624,9 @@
 				</div>
 
 				<div>
-					<label for="location" class="label">{$t('admin.content.experience.location_label')}</label
-					>
+					<label for="location" class="label">
+						{$t('admin.content.experience.location_label')}
+					</label>
 					<input
 						type="text"
 						id="location"
@@ -652,18 +653,18 @@
 						/>
 					</div>
 					<div>
-						<label for="logo_background" class="label"
-							>{$t('admin.content.experience.logo_background_label')}</label
-						>
+						<label for="logo_background" class="label">
+							{$t('admin.content.experience.logo_background_label')}
+						</label>
 						<select id="logo_background" bind:value={logoBackground} class="input">
 							<option value="none">{$t('admin.content.common.logo_background.none')}</option>
 							<option value="white">{$t('admin.content.common.logo_background.white')}</option>
-							<option value="light-gray"
-								>{$t('admin.content.common.logo_background.light_gray')}</option
-							>
-							<option value="dark-gray"
-								>{$t('admin.content.common.logo_background.dark_gray')}</option
-							>
+							<option value="light-gray">
+								{$t('admin.content.common.logo_background.light_gray')}
+							</option>
+							<option value="dark-gray">
+								{$t('admin.content.common.logo_background.dark_gray')}
+							</option>
 							<option value="black">{$t('admin.content.common.logo_background.black')}</option>
 							<option value="accent">{$t('admin.content.common.logo_background.accent')}</option>
 						</select>
@@ -675,9 +676,9 @@
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div>
-						<label for="start_date" class="label"
-							>{$t('admin.content.experience.start_date_label')}</label
-						>
+						<label for="start_date" class="label">
+							{$t('admin.content.experience.start_date_label')}
+						</label>
 						<input
 							type="text"
 							id="start_date"
@@ -688,9 +689,9 @@
 					</div>
 
 					<div>
-						<label for="end_date" class="label"
-							>{$t('admin.content.experience.end_date_label')}</label
-						>
+						<label for="end_date" class="label">
+							{$t('admin.content.experience.end_date_label')}
+						</label>
 						<input
 							type="text"
 							id="end_date"
@@ -710,9 +711,9 @@
 
 				<div>
 					<div class="flex items-center justify-between mb-2">
-						<label for="description" class="label mb-0"
-							>{$t('admin.content.common.description_label')}</label
-						>
+						<label for="description" class="label mb-0">
+							{$t('admin.content.common.description_label')}
+						</label>
 						<AIContentHelper
 							fieldType="description"
 							content={description}
@@ -731,9 +732,9 @@
 
 				<div>
 					<div class="flex items-center justify-between mb-2">
-						<label for="bullets" class="label mb-0"
-							>{$t('admin.content.experience.key_achievements_label')}</label
-						>
+						<label for="bullets" class="label mb-0">
+							{$t('admin.content.experience.key_achievements_label')}
+						</label>
 						<AIContentHelper
 							fieldType="bullets"
 							content={bulletsText}
@@ -771,9 +772,9 @@
 						<VisibilitySelector bind:value={visibility} />
 
 						<div>
-							<label for="sort_order" class="label"
-								>{$t('admin.content.common.sort_order_label')}</label
-							>
+							<label for="sort_order" class="label">
+								{$t('admin.content.common.sort_order_label')}
+							</label>
 							<input type="number" id="sort_order" bind:value={sortOrder} class="input" min="0" />
 							<p class="text-xs text-gray-500 mt-1">{$t('admin.content.common.sort_order_help')}</p>
 						</div>
@@ -792,9 +793,9 @@
 					</div>
 
 					<div>
-						<span id="admin-tags-label" class="label"
-							>{$t('admin.content.common.admin_tags_label')}</span
-						>
+						<span id="admin-tags-label" class="label">
+							{$t('admin.content.common.admin_tags_label')}
+						</span>
 						<AdminTagSelector bind:selectedIds={adminTagIds} labelledBy="admin-tags-label" />
 						<p class="text-xs text-gray-500 mt-1">{$t('admin.content.common.admin_tags_help')}</p>
 					</div>
@@ -802,9 +803,9 @@
 			</AccordionSection>
 
 			<div class="flex justify-end gap-3">
-				<button type="button" class="btn btn-secondary" onclick={closeForm}
-					>{$t('admin.content.common.cancel')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={closeForm}>
+					{$t('admin.content.common.cancel')}
+				</button>
 				{#if editingExp}
 					<button
 						type="button"
@@ -943,9 +944,9 @@
 										<h3 class="font-medium text-gray-900 dark:text-white">
 											{exp.title}
 										</h3>
-										<span class="text-gray-500 dark:text-gray-400"
-											>{$t('admin.content.experience.at')}</span
-										>
+										<span class="text-gray-500 dark:text-gray-400">
+											{$t('admin.content.experience.at')}
+										</span>
 										<span class="font-medium text-gray-800 dark:text-gray-200">{exp.company}</span>
 										{#if exp.is_draft}
 											<span

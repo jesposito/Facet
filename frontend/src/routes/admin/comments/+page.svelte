@@ -448,9 +448,9 @@
 					<div class="flex-1 min-w-0">
 						<!-- Author + meta row -->
 						<div class="flex items-center gap-2 mb-1 flex-wrap">
-							<span class="font-medium text-sm text-gray-900 dark:text-white"
-								>{comment.author_name}</span
-							>
+							<span class="font-medium text-sm text-gray-900 dark:text-white">
+								{comment.author_name}
+							</span>
 							<span class="text-xs text-gray-400 dark:text-gray-500">{comment.author_email}</span>
 							<span
 								class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium {getStatusClass(

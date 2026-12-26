@@ -78,27 +78,27 @@
 	<h3>{block.title || 'Make it your own'}</h3>
 	<div class="experience-story-fields">
 		{#each block.fields as field (field.key)}
-			<label
-				>{field.label}<input
+			<label>
+				{field.label}<input
 					maxlength="500"
 					value={values[field.key] ?? field.initial}
 					oninput={(e) => {
 						stop();
 						values[field.key] = e.currentTarget.value;
 					}}
-				/></label
-			>
+				/>
+			</label>
 		{/each}
 	</div>
 	<div class="experience-story-options">
-		<label
-			>Delivery <select bind:value={delivery} onchange={stop}
-				><option value="calm">Calm</option><option value="dramatic">Dramatic</option></select
-			></label
-		>
-		{#if block.pauseMs > 0 && block.template.includes('[[pause]]')}<label
-				><input type="checkbox" bind:checked={usePause} onchange={stop} /> Pause for effect</label
-			>{/if}
+		<label>
+			Delivery <select bind:value={delivery} onchange={stop}>
+				<option value="calm">Calm</option><option value="dramatic">Dramatic</option>
+			</select>
+		</label>
+		{#if block.pauseMs > 0 && block.template.includes('[[pause]]')}<label>
+				<input type="checkbox" bind:checked={usePause} onchange={stop} /> Pause for effect
+			</label>{/if}
 	</div>
 	<div class="experience-story-output" aria-label="Your story">{visibleStory}</div>
 	<div class="experience-actions">
@@ -109,8 +109,10 @@
 				stop();
 				status = 'Reading stopped';
 			}}
-			disabled={!speaking}>Stop</button
+			disabled={!speaking}
 		>
+			Stop
+		</button>
 		<button type="button" onclick={reset}>Reset</button>
 		<button type="button" onclick={() => window.print()}>Print</button>
 	</div>

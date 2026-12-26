@@ -591,8 +591,10 @@
 						? 'border-primary-500 bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-300 dark:border-primary-500'
 						: 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'}"
 					aria-pressed={selectedTemplate === ''}
-					onclick={() => (selectedTemplate = '')}>{$t('admin.newsletter.template_default')}</button
+					onclick={() => (selectedTemplate = '')}
 				>
+					{$t('admin.newsletter.template_default')}
+				</button>
 
 				{#each templates as tpl}
 					<button
@@ -775,8 +777,9 @@
 						type="button"
 						class="text-amber-900 underline hover:no-underline dark:text-amber-100"
 						onclick={() => (personalize = true)}
-						>{$t('admin.newsletter.placeholder_hint_enable')}</button
 					>
+						{$t('admin.newsletter.placeholder_hint_enable')}
+					</button>
 
 					<button
 						type="button"
@@ -882,28 +885,40 @@
 						<tr class="border-b border-gray-200 dark:border-gray-700">
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.newsletter.col_subject')}</th
+								scope="col"
 							>
+								{$t('admin.newsletter.col_subject')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.newsletter.col_status')}</th
+								scope="col"
 							>
+								{$t('admin.newsletter.col_status')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.newsletter.col_recipients')}</th
+								scope="col"
 							>
+								{$t('admin.newsletter.col_recipients')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.newsletter.col_engagement')}</th
+								scope="col"
 							>
+								{$t('admin.newsletter.col_engagement')}
+							</th>
 							<th
 								class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.newsletter.col_sent_at')}</th
+								scope="col"
 							>
+								{$t('admin.newsletter.col_sent_at')}
+							</th>
 							<th
 								class="text-right py-3 px-4 font-medium text-gray-500 dark:text-gray-400"
-								scope="col">{$t('admin.newsletter.col_actions')}</th
+								scope="col"
 							>
+								{$t('admin.newsletter.col_actions')}
+							</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -945,11 +960,9 @@
 											<span title="Opens">
 												{send.open_count || 0}
 												{$t('admin.newsletter.opens', { values: { count: send.open_count || 0 } })}
-												<span class="text-gray-400"
-													>({Math.round(
-														((send.open_count || 0) / send.recipient_count) * 100
-													)}%)</span
-												>
+												<span class="text-gray-400">
+													({Math.round(((send.open_count || 0) / send.recipient_count) * 100)}%)
+												</span>
 											</span>
 
 											<span title="Clicks">

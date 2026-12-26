@@ -103,18 +103,18 @@
 			</a>
 			<div class="flex flex-wrap items-center gap-2 mb-3">
 				{#if course.access_tier === 'free'}
-					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/80 text-white"
-						>{$t('public.commerce.course.free')}</span
-					>
+					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/80 text-white">
+						{$t('public.commerce.course.free')}
+					</span>
 				{:else}
-					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white"
-						>{$t('public.commerce.course.not_for_sale')}</span
-					>
+					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white">
+						{$t('public.commerce.course.not_for_sale')}
+					</span>
 				{/if}
 				{#if course.has_access && course.access_tier === 'paid'}
-					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-500/80 text-white"
-						>{$t('public.commerce.course.purchased')}</span
-					>
+					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-500/80 text-white">
+						{$t('public.commerce.course.purchased')}
+					</span>
 				{/if}
 				{#if course.visibility !== 'public' || course.is_draft}
 					<VisibilityBadge visibility={course.visibility} isDraft={course.is_draft} />
@@ -281,9 +281,10 @@
 													{lesson.title}
 												</a>
 											{:else}
-												<span class="text-gray-600 dark:text-gray-400"
-													>{mi + 1}.{li + 1} {lesson.title}</span
-												>
+												<span class="text-gray-600 dark:text-gray-400">
+													{mi + 1}.{li + 1}
+													{lesson.title}
+												</span>
 											{/if}
 											<span class="shrink-0 text-xs text-gray-500 dark:text-gray-400">
 												{#if lesson.estimated_minutes}{lesson.estimated_minutes} min ·

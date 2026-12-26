@@ -343,10 +343,11 @@
 											fill="none"
 											stroke="currentColor"
 											stroke-width="2"
-											><path
-												d="M10 6h8m0 0v8m0-8-9.5 9.5a3 3 0 0 1-4.243 0l-.757-.757a3 3 0 0 1 0-4.243L12 6Z"
-											/></svg
 										>
+											<path
+												d="M10 6h8m0 0v8m0-8-9.5 9.5a3 3 0 0 1-4.243 0l-.757-.757a3 3 0 0 1 0-4.243L12 6Z"
+											/>
+										</svg>
 										{media.title || getFileName(media.url)}
 									</a>
 								</div>

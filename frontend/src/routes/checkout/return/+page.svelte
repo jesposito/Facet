@@ -262,11 +262,11 @@
 				{:else if view === 'rate_limited' || view === 'error'}
 					{@render actionButton($t('public.commerce.common.check_again'), false, true)}
 				{/if}
-				<a href={data.href} class="btn btn-secondary"
-					>{$t('public.commerce.checkout.back_to', {
+				<a href={data.href} class="btn btn-secondary">
+					{$t('public.commerce.checkout.back_to', {
 						values: { item: data.title || $t('public.commerce.checkout.item') }
-					})}</a
-				>
+					})}
+				</a>
 			</div>
 		{:else if data.status === 'unlocked'}
 			<h1 id="return-heading" class="text-2xl font-semibold text-gray-900 dark:text-white">
@@ -279,11 +279,11 @@
 					}
 				})}
 			</p>
-			<a href={data.href} class="btn btn-primary mt-6"
-				>{$t('public.commerce.checkout.go_to', {
+			<a href={data.href} class="btn btn-primary mt-6">
+				{$t('public.commerce.checkout.go_to', {
 					values: { item: data.title || $t('public.commerce.checkout.your_purchase') }
-				})}</a
-			>
+				})}
+			</a>
 		{:else if data.status === 'locked'}
 			<h1 id="return-heading" class="text-2xl font-semibold text-gray-900 dark:text-white">
 				{$t('public.commerce.checkout.confirming')}
@@ -294,11 +294,11 @@
 			<p class="mt-3 text-gray-600 dark:text-gray-300">
 				{$t('public.commerce.checkout.locked_contact')}
 			</p>
-			<a href={data.href} class="btn btn-secondary mt-6"
-				>{$t('public.commerce.checkout.back_to', {
+			<a href={data.href} class="btn btn-secondary mt-6">
+				{$t('public.commerce.checkout.back_to', {
 					values: { item: data.title || $t('public.commerce.checkout.item') }
-				})}</a
-			>
+				})}
+			</a>
 		{:else if data.status === 'cancelled'}
 			<h1 id="return-heading" class="text-2xl font-semibold text-gray-900 dark:text-white">
 				{$t('public.commerce.checkout.cancelled')}
@@ -309,11 +309,11 @@
 			<p class="mt-3 text-gray-600 dark:text-gray-300">
 				{$t('public.commerce.checkout.cancelled_receipt')}
 			</p>
-			<a href={data.href} class="btn btn-primary mt-6"
-				>{$t('public.commerce.checkout.back_to', {
+			<a href={data.href} class="btn btn-primary mt-6">
+				{$t('public.commerce.checkout.back_to', {
 					values: { item: data.title || $t('public.commerce.checkout.item') }
-				})}</a
-			>
+				})}
+			</a>
 		{:else if data.status === 'unknown'}
 			<h1 id="return-heading" class="text-2xl font-semibold text-gray-900 dark:text-white">
 				{$t('public.commerce.checkout.unknown')}
@@ -322,14 +322,14 @@
 				{$t('public.commerce.checkout.unknown_help')}
 			</p>
 			<div class="mt-6 flex flex-wrap gap-3">
-				<a href="?type={data.type}&slug={data.slug}" class="btn btn-primary" data-sveltekit-reload
-					>{$t('public.commerce.common.check_again')}</a
-				>
-				<a href={data.href} class="btn btn-secondary"
-					>{$t('public.commerce.checkout.back_to', {
+				<a href="?type={data.type}&slug={data.slug}" class="btn btn-primary" data-sveltekit-reload>
+					{$t('public.commerce.common.check_again')}
+				</a>
+				<a href={data.href} class="btn btn-secondary">
+					{$t('public.commerce.checkout.back_to', {
 						values: { item: $t('public.commerce.checkout.item') }
-					})}</a
-				>
+					})}
+				</a>
 			</div>
 		{:else}
 			<h1 id="return-heading" class="text-2xl font-semibold text-gray-900 dark:text-white">

@@ -428,8 +428,9 @@
 					>
 						<kbd
 							class="px-1.5 py-0.5 rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 font-mono"
-							>/</kbd
 						>
+							/
+						</kbd>
 					</span>
 				</div>
 
@@ -564,9 +565,9 @@
 								{/if}
 							</div>
 							<div class="mt-1 flex flex-wrap items-center gap-1.5">
-								<code class="text-xs bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded"
-									>/{view.slug}</code
-								>
+								<code class="text-xs bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">
+									/{view.slug}
+								</code>
 								<span
 									class="px-2 py-0.5 text-xs rounded {visibilityPillClass(String(view.visibility))}"
 								>
@@ -674,26 +675,26 @@
 					class="bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs uppercase tracking-wide"
 				>
 					<tr>
-						<th scope="col" class="text-start font-medium px-4 py-2"
-							>{$t('admin.views.column_facet')}</th
-						>
-						<th scope="col" class="text-start font-medium px-4 py-2"
-							>{$t('admin.views.column_visibility')}</th
-						>
+						<th scope="col" class="text-start font-medium px-4 py-2">
+							{$t('admin.views.column_facet')}
+						</th>
+						<th scope="col" class="text-start font-medium px-4 py-2">
+							{$t('admin.views.column_visibility')}
+						</th>
 						{#if siteNavEnabled}
-							<th scope="col" class="text-start font-medium px-4 py-2"
-								>{$t('admin.views.column_nav')}</th
-							>
+							<th scope="col" class="text-start font-medium px-4 py-2">
+								{$t('admin.views.column_nav')}
+							</th>
 						{/if}
-						<th scope="col" class="text-start font-medium px-4 py-2"
-							>{$t('admin.views.column_share_links')}</th
-						>
-						<th scope="col" class="text-end font-medium px-4 py-2"
-							>{$t('admin.views.column_views')}</th
-						>
-						<th scope="col" class="text-start font-medium px-4 py-2 whitespace-nowrap"
-							>{$t('admin.views.column_last_viewed')}</th
-						>
+						<th scope="col" class="text-start font-medium px-4 py-2">
+							{$t('admin.views.column_share_links')}
+						</th>
+						<th scope="col" class="text-end font-medium px-4 py-2">
+							{$t('admin.views.column_views')}
+						</th>
+						<th scope="col" class="text-start font-medium px-4 py-2 whitespace-nowrap">
+							{$t('admin.views.column_last_viewed')}
+						</th>
 						<th scope="col" class="text-end font-medium px-4 py-2">
 							<span class="sr-only">{$t('admin.views.column_actions')}</span>
 						</th>
@@ -779,9 +780,9 @@
 										year: 'numeric'
 									})}
 								{:else}
-									<span class="text-gray-600 dark:text-gray-400"
-										>{$t('admin.views.never_viewed')}</span
-									>
+									<span class="text-gray-600 dark:text-gray-400">
+										{$t('admin.views.never_viewed')}
+									</span>
 								{/if}
 							</td>
 							<td class="px-4 py-3 align-top">

@@ -516,9 +516,9 @@
 								</svg>
 							</div>
 						{/if}
-						<span class="text-sm text-gray-700 dark:text-gray-300 truncate max-w-[120px]"
-							>{item.title}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300 truncate max-w-[120px]">
+							{item.title}
+						</span>
 						{#if selectedItems.length > 1}
 							<div class="flex items-center">
 								<button
@@ -612,9 +612,9 @@
 					? $t('admin.media.multi_picker_modify_selection')
 					: $t('admin.media.multi_picker_select_from_library')}
 			</button>
-			<span class="text-sm text-gray-500 dark:text-gray-400"
-				>{$t('admin.media.multi_picker_or')}</span
-			>
+			<span class="text-sm text-gray-500 dark:text-gray-400">
+				{$t('admin.media.multi_picker_or')}
+			</span>
 			<label
 				class="btn btn-secondary btn-sm cursor-pointer {uploading
 					? 'opacity-50 pointer-events-none'

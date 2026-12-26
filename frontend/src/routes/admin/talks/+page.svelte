@@ -600,12 +600,12 @@
 						placeholder="A brief description of your talk... (Markdown + media shortcodes)"
 					/>
 					<div class="mt-2 flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
-						<button type="button" class="btn btn-ghost btn-sm" onclick={toggleShortcodes}
-							>Media shortcodes</button
-						>
-						<span
-							>Use {'{{provider:url}}'} for embeds (YouTube, Vimeo, SoundCloud, images, etc.).</span
-						>
+						<button type="button" class="btn btn-ghost btn-sm" onclick={toggleShortcodes}>
+							Media shortcodes
+						</button>
+						<span>
+							Use {'{{provider:url}}'} for embeds (YouTube, Vimeo, SoundCloud, images, etc.).
+						</span>
 					</div>
 				</div>
 			</div>

@@ -75,13 +75,15 @@
 								{#if isExpired(cert)}
 									<span
 										class="px-2 py-0.5 text-xs bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 rounded flex-shrink-0"
-										>{$t('public.certifications.expired')}</span
 									>
+										{$t('public.certifications.expired')}
+									</span>
 								{:else if expiresSoon(cert)}
 									<span
 										class="px-2 py-0.5 text-xs bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded flex-shrink-0"
-										>{$t('public.certifications.expiring_soon')}</span
 									>
+										{$t('public.certifications.expiring_soon')}
+									</span>
 								{/if}
 							</div>
 							<p class="text-primary-600 dark:text-primary-400">
@@ -158,8 +160,9 @@
 								{#if isExpired(cert)}
 									<span
 										class="px-2 py-0.5 text-xs bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 rounded flex-shrink-0"
-										>{$t('public.certifications.expired')}</span
 									>
+										{$t('public.certifications.expired')}
+									</span>
 								{/if}
 							</div>
 							<p class="text-sm text-gray-600 dark:text-gray-400">
@@ -208,24 +211,26 @@
 										{#if isExpired(cert)}
 											<span
 												class="px-2 py-0.5 text-xs bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 rounded flex-shrink-0"
-												>{$t('public.certifications.expired')}</span
 											>
+												{$t('public.certifications.expired')}
+											</span>
 										{:else if expiresSoon(cert)}
 											<span
 												class="px-2 py-0.5 text-xs bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded flex-shrink-0"
-												>{$t('public.certifications.expiring_soon')}</span
 											>
+												{$t('public.certifications.expiring_soon')}
+											</span>
 										{/if}
 									</div>
 									<div class="mt-1 text-sm text-gray-600 dark:text-gray-400">
 										{#if cert.issue_date}
-											<span
-												>{$t('public.certifications.issued')}
+											<span>
+												{$t('public.certifications.issued')}
 												{formatCalendarDate(cert.issue_date, {
 													month: 'short',
 													year: 'numeric'
-												})}</span
-											>
+												})}
+											</span>
 										{/if}
 										{#if cert.expiry_date}
 											<span class="text-gray-400 dark:text-gray-500"> - </span>
@@ -240,9 +245,9 @@
 											</span>
 										{:else if cert.issue_date}
 											<span class="text-gray-400 dark:text-gray-500"> - </span>
-											<span class="text-green-700 dark:text-green-300"
-												>{$t('public.certifications.no_expiration')}</span
-											>
+											<span class="text-green-700 dark:text-green-300">
+												{$t('public.certifications.no_expiration')}
+											</span>
 										{/if}
 									</div>
 									{#if cert.credential_id}

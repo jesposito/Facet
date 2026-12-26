@@ -438,13 +438,13 @@
 															for={`resume-modal-item-${section}-${index}`}
 															class="text-sm flex-1 cursor-pointer"
 														>
-															<span class="block font-medium text-gray-900 dark:text-white"
-																>{label}</span
-															>
+															<span class="block font-medium text-gray-900 dark:text-white">
+																{label}
+															</span>
 															{#if itemDetail(section, item)}
-																<span class="block text-xs text-gray-500"
-																	>{itemDetail(section, item)}</span
-																>
+																<span class="block text-xs text-gray-500">
+																	{itemDetail(section, item)}
+																</span>
 															{/if}
 														</label>
 													</li>
@@ -464,23 +464,23 @@
 				<div class="flex flex-wrap gap-4">
 					<label class="flex items-center gap-2 cursor-pointer">
 						<input type="radio" bind:group={visibility} value="private" class="text-primary-600" />
-						<span class="text-sm text-gray-700 dark:text-gray-300"
-							>{$t('admin.import.visibility_private')}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							{$t('admin.import.visibility_private')}
+						</span>
 						<span class="text-xs text-gray-500">{$t('admin.import.visibility_private_hint')}</span>
 					</label>
 					<label class="flex items-center gap-2 cursor-pointer">
 						<input type="radio" bind:group={visibility} value="unlisted" class="text-primary-600" />
-						<span class="text-sm text-gray-700 dark:text-gray-300"
-							>{$t('admin.import.visibility_unlisted')}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							{$t('admin.import.visibility_unlisted')}
+						</span>
 						<span class="text-xs text-gray-500">{$t('admin.import.visibility_unlisted_hint')}</span>
 					</label>
 					<label class="flex items-center gap-2 cursor-pointer">
 						<input type="radio" bind:group={visibility} value="public" class="text-primary-600" />
-						<span class="text-sm text-gray-700 dark:text-gray-300"
-							>{$t('admin.import.visibility_public')}</span
-						>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							{$t('admin.import.visibility_public')}
+						</span>
 						<span class="text-xs text-gray-500">{$t('admin.import.visibility_public_hint')}</span>
 					</label>
 				</div>

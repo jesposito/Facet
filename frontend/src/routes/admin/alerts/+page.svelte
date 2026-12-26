@@ -377,8 +377,9 @@
 						{#if alert.acknowledged_at}
 							<p class="mt-1 text-xs text-gray-500 dark:text-gray-500">
 								{$t('admin.alerts_page.acknowledged_at_prefix')}
-								<time datetime={alert.acknowledged_at}>{formatRelative(alert.acknowledged_at)}</time
-								>
+								<time datetime={alert.acknowledged_at}>
+									{formatRelative(alert.acknowledged_at)}
+								</time>
 							</p>
 						{/if}
 					</div>

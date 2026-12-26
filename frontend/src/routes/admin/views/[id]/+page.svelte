@@ -1436,9 +1436,9 @@
 										</div>
 
 										<div class="flex justify-end gap-2 pt-2">
-											<button type="button" class="btn btn-sm btn-ghost" onclick={resetTokenForm}
-												>Cancel</button
-											>
+											<button type="button" class="btn btn-sm btn-ghost" onclick={resetTokenForm}>
+												Cancel
+											</button>
 
 											<button
 												type="button"
@@ -1518,11 +1518,12 @@
 																	stroke-width="2"
 																	stroke-linecap="round"
 																	stroke-linejoin="round"
-																	><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"
+																>
+																	<path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"
 																	></path><path d="M3 22v-6h6"></path><path
 																		d="M21 12a9 9 0 0 1-15 6.7L3 16"
-																	></path></svg
-																>
+																	></path>
+																</svg>
 															</button>
 															<button
 																type="button"
@@ -1539,9 +1540,9 @@
 											{#if viewTokens.length > 3}
 												<p class="text-xs text-gray-500 dark:text-gray-400 text-center">
 													+{viewTokens.length - 3} more —
-													<a href="/admin/tokens" class="text-primary-600 hover:underline"
-														>view all</a
-													>
+													<a href="/admin/tokens" class="text-primary-600 hover:underline">
+														view all
+													</a>
 												</p>
 											{/if}
 										</div>
@@ -1624,9 +1625,9 @@
 							/>
 							{#if profile?.headline}
 								<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-									Profile value: <span class="text-gray-700 dark:text-gray-300"
-										>{profile.headline}</span
-									>
+									Profile value: <span class="text-gray-700 dark:text-gray-300">
+										{profile.headline}
+									</span>
 								</p>
 							{/if}
 						</div>
@@ -1651,11 +1652,11 @@
 								placeholder="Leave empty to use profile summary (Markdown supported)"></textarea>
 							{#if profile?.summary}
 								<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-									Profile value: <span class="text-gray-700 dark:text-gray-300"
-										>{profile.summary.length > 100
+									Profile value: <span class="text-gray-700 dark:text-gray-300">
+										{profile.summary.length > 100
 											? profile.summary.substring(0, 100) + '...'
-											: profile.summary}</span
-									>
+											: profile.summary}
+									</span>
 								</p>
 							{/if}
 						</div>
@@ -1682,9 +1683,9 @@
 							/>
 							{#if profile?.location}
 								<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-									Profile value: <span class="text-gray-700 dark:text-gray-300"
-										>{profile.location}</span
-									>
+									Profile value: <span class="text-gray-700 dark:text-gray-300">
+										{profile.location}
+									</span>
 								</p>
 							{/if}
 						</div>
@@ -1782,9 +1783,9 @@
 									<div
 										class="w-5 h-5 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 border-2 border-white shadow-sm"
 									></div>
-									<span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-										>Use global</span
-									>
+									<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+										Use global
+									</span>
 									{#if accentColor === null}
 										<svg
 											class="w-4 h-4 text-gray-900 dark:text-white"

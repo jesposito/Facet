@@ -875,16 +875,17 @@
 				class="sticky bottom-0 z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700 -mx-6 px-6 py-3 mt-6 rounded-b-lg flex items-center justify-between"
 			>
 				<div class="flex items-center gap-3">
-					<button type="button" class="btn btn-ghost" onclick={closeForm}
-						>{$t('admin.courses.back_to_list')}</button
-					>
+					<button type="button" class="btn btn-ghost" onclick={closeForm}>
+						{$t('admin.courses.back_to_list')}
+					</button>
 					{#if editingCourse}
 						<button
 							type="button"
 							class="btn btn-danger-ghost"
 							onclick={() => editingCourse && deleteCourse(editingCourse)}
-							>{$t('admin.courses.delete_course')}</button
 						>
+							{$t('admin.courses.delete_course')}
+						</button>
 					{/if}
 				</div>
 				<button type="submit" class="btn btn-primary" disabled={saving || $listLoad.failed}>

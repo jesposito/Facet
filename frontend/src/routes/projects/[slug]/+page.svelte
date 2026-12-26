@@ -201,8 +201,10 @@
 			<nav aria-label="Project links" class="max-w-5xl mx-auto px-6 py-8 flex flex-wrap gap-6">
 				{#each data.project.links as link}{#if safeExperienceUrl(link.url, true)}<a
 							class="underline underline-offset-4"
-							href={safeExperienceUrl(link.url, true)}>{link.type || 'Related link'} ↗</a
-						>{/if}{/each}
+							href={safeExperienceUrl(link.url, true)}
+						>
+							{link.type || 'Related link'} ↗
+						</a>{/if}{/each}
 			</nav>
 		{/if}
 	{:else}
@@ -460,10 +462,11 @@
 												fill="none"
 												stroke="currentColor"
 												stroke-width="2"
-												><path
-													d="M10 6h8m0 0v8m0-8-9.5 9.5a3 3 0 0 1-4.243 0l-.757-.757a3 3 0 0 1 0-4.243L12 6Z"
-												/></svg
 											>
+												<path
+													d="M10 6h8m0 0v8m0-8-9.5 9.5a3 3 0 0 1-4.243 0l-.757-.757a3 3 0 0 1 0-4.243L12 6Z"
+												/>
+											</svg>
 											{media.title || getFileName(media.url)}
 										</a>
 									</div>

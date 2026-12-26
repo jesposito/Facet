@@ -149,15 +149,15 @@
 								onclick={() => toggle(record.id)}
 							>
 								<span class="flex-1 min-w-0">
-									<span class="block truncate text-gray-700 dark:text-gray-200"
-										>{getLabel(record)}</span
-									>
+									<span class="block truncate text-gray-700 dark:text-gray-200">
+										{getLabel(record)}
+									</span>
 									{#if getSubLabel}
 										{@const sub = getSubLabel(record)}
 										{#if sub}
-											<span class="block truncate text-xs text-gray-500 dark:text-gray-400"
-												>{sub}</span
-											>
+											<span class="block truncate text-xs text-gray-500 dark:text-gray-400">
+												{sub}
+											</span>
 										{/if}
 									{/if}
 								</span>

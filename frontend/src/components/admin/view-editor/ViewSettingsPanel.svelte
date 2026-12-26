@@ -136,9 +136,9 @@
 	</div>
 
 	<div>
-		<label for="description" class="label"
-			>{$t('admin.view_editor.basic_info.description_label')}</label
-		>
+		<label for="description" class="label">
+			{$t('admin.view_editor.basic_info.description_label')}
+		</label>
 		<MarkdownEditor
 			bind:value={description}
 			toolbar="compact"
@@ -149,9 +149,9 @@
 	</div>
 
 	<div>
-		<label for="visibility" class="label"
-			>{$t('admin.view_editor.basic_info.visibility_label')} *</label
-		>
+		<label for="visibility" class="label">
+			{$t('admin.view_editor.basic_info.visibility_label')} *
+		</label>
 		<select id="visibility" bind:value={visibility} class="input">
 			<option value="public">{$t('admin.view_editor.basic_info.visibility_public')}</option>
 			<option value="unlisted">{$t('admin.view_editor.basic_info.visibility_unlisted')}</option>
@@ -289,11 +289,11 @@
 		{#if profile?.summary}
 			<p class="text-xs text-gray-500 mt-1">
 				{$t('admin.view_editor.hero.profile_value')}
-				<span class="text-gray-700 dark:text-gray-300"
-					>{profile.summary.length > 100
+				<span class="text-gray-700 dark:text-gray-300">
+					{profile.summary.length > 100
 						? profile.summary.substring(0, 100) + '...'
-						: profile.summary}</span
-				>
+						: profile.summary}
+				</span>
 			</p>
 		{/if}
 	</div>
@@ -400,9 +400,9 @@
 				<div
 					class="w-5 h-5 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 border-2 border-white shadow-sm"
 				></div>
-				<span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-					>{$t('admin.view_editor.settings.accent_color_global')}</span
-				>
+				<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+					{$t('admin.view_editor.settings.accent_color_global')}
+				</span>
 				{#if accentColor === null}
 					<svg
 						class="w-4 h-4 text-gray-900 dark:text-white"
@@ -570,9 +570,9 @@
 				class="w-4 h-4 text-primary-600 rounded border-gray-300"
 			/>
 			<div>
-				<span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-					>{$t('admin.view_editor.settings.active_label')}</span
-				>
+				<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+					{$t('admin.view_editor.settings.active_label')}
+				</span>
 				<p class="text-xs text-gray-500">{$t('admin.view_editor.settings.active_help')}</p>
 			</div>
 		</label>

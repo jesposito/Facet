@@ -453,9 +453,9 @@
 				<p class="text-sm text-gray-500 dark:text-gray-300">
 					{$t('admin.tokens.views_load_failed')}
 				</p>
-				<button class="btn btn-secondary mt-3" onclick={loadViews}
-					>{$t('admin.tokens.retry')}</button
-				>
+				<button class="btn btn-secondary mt-3" onclick={loadViews}>
+					{$t('admin.tokens.retry')}
+				</button>
 			{:else if viewsLoading}
 				<p role="status">{$t('shared.status.loading')}</p>
 			{:else if views.length === 0}
@@ -553,13 +553,14 @@
 
 											{#if token.token_prefix}
 												<div>
-													<span class="text-gray-600 dark:text-gray-300"
-														>{$t('admin.tokens.prefix_label')}</span
-													>
+													<span class="text-gray-600 dark:text-gray-300">
+														{$t('admin.tokens.prefix_label')}
+													</span>
 													<code
 														class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1 rounded"
-														>{token.token_prefix}...</code
 													>
+														{token.token_prefix}...
+													</code>
 												</div>
 											{/if}
 										</div>
@@ -583,10 +584,11 @@
 													stroke-width="2"
 													stroke-linecap="round"
 													stroke-linejoin="round"
-													><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"
-													></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"
-													></path></svg
 												>
+													<path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"
+													></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"
+													></path>
+												</svg>
 											</button>
 											<button
 												class="btn btn-sm btn-ghost text-yellow-600 hover:bg-yellow-50 dark:hover:bg-yellow-900/20"

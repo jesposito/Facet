@@ -379,10 +379,11 @@
 						stroke-width="2.5"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" /><path
-							d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"
-						/></svg
 					>
+						<path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" /><path
+							d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"
+						/>
+					</svg>
 				</button>
 				<button
 					type="button"
@@ -399,13 +400,14 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><line x1="19" y1="4" x2="10" y2="4" /><line x1="14" y1="20" x2="5" y2="20" /><line
+					>
+						<line x1="19" y1="4" x2="10" y2="4" /><line x1="14" y1="20" x2="5" y2="20" /><line
 							x1="15"
 							y1="4"
 							x2="9"
 							y2="20"
-						/></svg
-					>
+						/>
+					</svg>
 				</button>
 
 				{#if toolbar === 'full'}
@@ -424,10 +426,11 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							><line x1="4" y1="12" x2="20" y2="12" /><path
-								d="M17.5 7.5c0-2-1.5-3.5-5.5-3.5S6.5 5 6.5 7.5c0 4 11 4 11 8 0 2.5-2 3.5-5.5 3.5S6 17.5 6 16"
-							/></svg
 						>
+							<line x1="4" y1="12" x2="20" y2="12" /><path
+								d="M17.5 7.5c0-2-1.5-3.5-5.5-3.5S6.5 5 6.5 7.5c0 4 11 4 11 8 0 2.5-2 3.5-5.5 3.5S6 17.5 6 16"
+							/>
+						</svg>
 					</button>
 				{/if}
 
@@ -480,7 +483,8 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><line x1="9" y1="6" x2="20" y2="6" /><line x1="9" y1="12" x2="20" y2="12" /><line
+					>
+						<line x1="9" y1="6" x2="20" y2="6" /><line x1="9" y1="12" x2="20" y2="12" /><line
 							x1="9"
 							y1="18"
 							x2="20"
@@ -490,8 +494,8 @@
 							cy="12"
 							r="1"
 							fill="currentColor"
-						/><circle cx="4" cy="18" r="1" fill="currentColor" /></svg
-					>
+						/><circle cx="4" cy="18" r="1" fill="currentColor" />
+					</svg>
 				</button>
 
 				{#if toolbar === 'full'}
@@ -510,7 +514,8 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							><line x1="10" y1="6" x2="21" y2="6" /><line x1="10" y1="12" x2="21" y2="12" /><line
+						>
+							<line x1="10" y1="6" x2="21" y2="6" /><line x1="10" y1="12" x2="21" y2="12" /><line
 								x1="10"
 								y1="18"
 								x2="21"
@@ -521,23 +526,29 @@
 								font-size="8"
 								fill="currentColor"
 								stroke="none"
-								font-family="sans-serif">1</text
-							><text
+								font-family="sans-serif"
+							>
+								1
+							</text><text
 								x="2"
 								y="14"
 								font-size="8"
 								fill="currentColor"
 								stroke="none"
-								font-family="sans-serif">2</text
-							><text
+								font-family="sans-serif"
+							>
+								2
+							</text><text
 								x="2"
 								y="20"
 								font-size="8"
 								fill="currentColor"
 								stroke="none"
-								font-family="sans-serif">3</text
-							></svg
-						>
+								font-family="sans-serif"
+							>
+								3
+							</text>
+						</svg>
 					</button>
 
 					<button
@@ -547,11 +558,11 @@
 						aria-label="Blockquote"
 						title="Blockquote"
 					>
-						<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
-							><path
+						<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+							<path
 								d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5 3.871 3.871 0 01-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5 3.871 3.871 0 01-2.748-1.179z"
-							/></svg
-						>
+							/>
+						</svg>
 					</button>
 				{/if}
 
@@ -572,8 +583,9 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg
 					>
+						<polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+					</svg>
 				</button>
 
 				{#if toolbar === 'full'}
@@ -592,10 +604,11 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							><rect x="3" y="3" width="18" height="18" rx="2" /><polyline
-								points="14 15 18 12 14 9"
-							/><polyline points="10 9 6 12 10 15" /></svg
 						>
+							<rect x="3" y="3" width="18" height="18" rx="2" /><polyline
+								points="14 15 18 12 14 9"
+							/><polyline points="10 9 6 12 10 15" />
+						</svg>
 					</button>
 				{/if}
 
@@ -614,10 +627,11 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path
-							d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"
-						/></svg
 					>
+						<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path
+							d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"
+						/>
+					</svg>
 				</button>
 
 				{#if toolbar === 'full'}
@@ -636,12 +650,13 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							><rect x="3" y="3" width="18" height="18" rx="2" /><circle
+						>
+							<rect x="3" y="3" width="18" height="18" rx="2" /><circle
 								cx="8.5"
 								cy="8.5"
 								r="1.5"
-							/><path d="M21 15l-5-5L5 21" /></svg
-						>
+							/><path d="M21 15l-5-5L5 21" />
+						</svg>
 					</button>
 
 					<button
@@ -659,7 +674,8 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							><rect x="3" y="3" width="18" height="18" rx="2" /><line
+						>
+							<rect x="3" y="3" width="18" height="18" rx="2" /><line
 								x1="3"
 								y1="9"
 								x2="21"
@@ -669,8 +685,8 @@
 								y1="3"
 								x2="15"
 								y2="21"
-							/></svg
-						>
+							/>
+						</svg>
 					</button>
 
 					<button
@@ -686,8 +702,10 @@
 							fill="none"
 							stroke="currentColor"
 							stroke-width="2"
-							stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12" /></svg
+							stroke-linecap="round"
 						>
+							<line x1="3" y1="12" x2="21" y2="12" />
+						</svg>
 					</button>
 				{/if}
 
@@ -708,8 +726,9 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><path d="M3 7v6h6" /><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" /></svg
 					>
+						<path d="M3 7v6h6" /><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" />
+					</svg>
 				</button>
 				<button
 					type="button"
@@ -726,8 +745,9 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><path d="M21 7v6h-6" /><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13" /></svg
 					>
+						<path d="M21 7v6h-6" /><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13" />
+					</svg>
 				</button>
 			{/if}
 
@@ -753,8 +773,9 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg
 					>
+						<polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+					</svg>
 					<span>Markdown</span>
 				{:else}
 					<svg
@@ -765,10 +786,9 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						><path d="M12 20h9" /><path
-							d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"
-						/></svg
 					>
+						<path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+					</svg>
 					<span>Rich text</span>
 				{/if}
 			</button>
@@ -816,8 +836,9 @@
 					{activeDialog === 'link' ? 'Insert Link' : 'Insert Image'}
 				</h3>
 				<div>
-					<label for="editor-dialog-url" class="text-xs text-gray-600 dark:text-gray-400">URL</label
-					>
+					<label for="editor-dialog-url" class="text-xs text-gray-600 dark:text-gray-400">
+						URL
+					</label>
 					<input
 						id="editor-dialog-url"
 						type="url"
@@ -845,8 +866,10 @@
 					<button
 						type="button"
 						class="px-3 py-1.5 text-sm font-medium rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-						onclick={closeDialog}>Cancel</button
+						onclick={closeDialog}
 					>
+						Cancel
+					</button>
 					<button
 						type="button"
 						class="px-3 py-1.5 text-sm font-medium rounded-md bg-primary-600 text-white hover:bg-primary-700 transition-colors"

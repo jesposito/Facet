@@ -136,11 +136,11 @@
 					/>
 				</svg>
 				<span class="hidden xl:inline">{$t('admin.header.live_preview_label')}</span>
-				<span aria-hidden="true" class="hidden xl:inline text-xs"
-					>{$userPreferences.livePreviewEnabled
+				<span aria-hidden="true" class="hidden xl:inline text-xs">
+					{$userPreferences.livePreviewEnabled
 						? $t('admin.header.live_preview_on')
-						: $t('admin.header.live_preview_off')}</span
-				>
+						: $t('admin.header.live_preview_off')}
+				</span>
 			</button>
 
 			<ThemeToggle />

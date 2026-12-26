@@ -77,9 +77,9 @@
 		aria-describedby={errorMessage ? `${uid}-error` : undefined}
 	>
 		<div>
-			<label for="{uid}-email" class="block text-sm font-medium text-gray-700 dark:text-gray-200"
-				>{$t('public.commerce.enrollment.email')}</label
-			>
+			<label for="{uid}-email" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
+				{$t('public.commerce.enrollment.email')}
+			</label>
 			<input
 				id="{uid}-email"
 				type="email"
@@ -95,9 +95,9 @@
 		<div>
 			<label for="{uid}-name" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
 				{$t('public.commerce.enrollment.name')}
-				<span class="font-normal text-gray-500 dark:text-gray-400"
-					>{$t('public.commerce.enrollment.name_hint')}</span
-				>
+				<span class="font-normal text-gray-500 dark:text-gray-400">
+					{$t('public.commerce.enrollment.name_hint')}
+				</span>
 			</label>
 			<input
 				id="{uid}-name"

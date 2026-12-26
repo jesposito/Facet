@@ -136,9 +136,9 @@
 			{#if loadError.kind === 'access' && accessHint}
 				<div class="mt-4">{@render accessHint()}</div>
 			{:else if loadError.kind === 'other'}
-				<button type="button" class="btn btn-secondary mt-4" onclick={load}
-					>{$t('public.commerce.common.try_again')}</button
-				>
+				<button type="button" class="btn btn-secondary mt-4" onclick={load}>
+					{$t('public.commerce.common.try_again')}
+				</button>
 			{/if}
 		</div>
 	{:else if quiz}
@@ -213,8 +213,8 @@
 									? $t('public.commerce.quiz.correct')
 									: $t('public.commerce.quiz.incorrect')}
 								{#if outcome.explanation}<span class="text-gray-700 dark:text-gray-300">
-										{outcome.explanation}</span
-									>{/if}
+										{outcome.explanation}
+									</span>{/if}
 							</p>
 						{/if}
 					</fieldset>
@@ -261,9 +261,9 @@
 						})}{/if}
 				</p>
 				{#if remaining !== 0}
-					<button type="button" class="btn btn-secondary mt-4" onclick={retry}
-						>{$t('public.commerce.quiz.retry')}</button
-					>
+					<button type="button" class="btn btn-secondary mt-4" onclick={retry}>
+						{$t('public.commerce.quiz.retry')}
+					</button>
 				{/if}
 			</div>
 		{/if}

@@ -83,9 +83,9 @@
 				/>
 			</div>
 			<div>
-				<label for="wizard-view-slug" class="label"
-					>{$t('admin.view_editor.basic_info.slug_label')}</label
-				>
+				<label for="wizard-view-slug" class="label">
+					{$t('admin.view_editor.basic_info.slug_label')}
+				</label>
 				<input
 					id="wizard-view-slug"
 					type="text"
@@ -101,9 +101,9 @@
 				{#if $setupWizard.newView.visibility === 'public'}
 					<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
 						{$t('admin.wizard.url_label')}
-						<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
-							>/{$setupWizard.newView.slug || 'your-facet'}</code
-						>
+						<code class="px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">
+							/{$setupWizard.newView.slug || 'your-facet'}
+						</code>
 					</p>
 				{/if}
 			</div>

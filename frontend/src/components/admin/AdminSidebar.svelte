@@ -558,8 +558,10 @@
 					class="ml-auto inline-flex items-center justify-center bg-gray-700 text-gray-300 text-[10px] font-semibold rounded-full h-5 min-w-5 px-1.5 sp:bg-[var(--chip)] sp:text-[var(--ink)] {$adminSidebarOpen
 						? ''
 						: 'sr-only'}"
-					aria-hidden="true">{contentBadge}</span
+					aria-hidden="true"
 				>
+					{contentBadge}
+				</span>
 			{/if}
 		</a>
 		<a
@@ -593,8 +595,10 @@
 					class="ml-auto inline-flex items-center justify-center bg-gray-700 text-gray-300 text-[10px] font-semibold rounded-full h-5 min-w-5 px-1.5 sp:bg-[var(--chip)] sp:text-[var(--ink)] {$adminSidebarOpen
 						? ''
 						: 'sr-only'}"
-					aria-hidden="true">{facetsTotalCount}</span
+					aria-hidden="true"
 				>
+					{facetsTotalCount}
+				</span>
 			{/if}
 		</a>
 		<a
@@ -628,8 +632,10 @@
 					class="ml-auto inline-flex items-center justify-center bg-gray-700 text-gray-300 text-[10px] font-semibold rounded-full h-5 min-w-5 px-1.5 sp:bg-[var(--chip)] sp:text-[var(--ink)] {$adminSidebarOpen
 						? ''
 						: 'sr-only'}"
-					aria-hidden="true">{audienceBadge}</span
+					aria-hidden="true"
 				>
+					{audienceBadge}
+				</span>
 			{/if}
 		</a>
 		<a

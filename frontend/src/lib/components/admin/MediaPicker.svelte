@@ -460,14 +460,18 @@
 							<span
 								class="text-xs line-clamp-2 {isSelected
 									? 'text-primary-700 dark:text-primary-300'
-									: 'text-gray-600 dark:text-gray-300'}">{opt.description}</span
+									: 'text-gray-600 dark:text-gray-300'}"
 							>
+								{opt.description}
+							</span>
 						{:else if opt.provider}
 							<span
 								class="text-xs {isSelected
 									? 'text-primary-600 dark:text-primary-300'
-									: 'text-gray-500 dark:text-gray-400'}">{opt.provider}</span
+									: 'text-gray-500 dark:text-gray-400'}"
 							>
+								{opt.provider}
+							</span>
 						{/if}
 					</div>
 				</label>

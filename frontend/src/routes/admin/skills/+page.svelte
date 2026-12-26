@@ -907,9 +907,9 @@
 													</svg>
 												</button>
 											</div>
-											<span class="flex-1 font-medium text-gray-900 dark:text-white"
-												>{item.name}</span
-											>
+											<span class="flex-1 font-medium text-gray-900 dark:text-white">
+												{item.name}
+											</span>
 										</div>
 									{/each}
 								</div>
@@ -958,10 +958,10 @@
 				</div>
 
 				<div>
-					<label for="name" class="label"
-						>{$t('admin.content.skills.name_label')}
-						{$t('admin.content.common.required_field')}</label
-					>
+					<label for="name" class="label">
+						{$t('admin.content.skills.name_label')}
+						{$t('admin.content.common.required_field')}
+					</label>
 					<input
 						type="text"
 						id="name"
@@ -991,9 +991,9 @@
 				</div>
 
 				<div>
-					<label for="proficiency" class="label"
-						>{$t('admin.content.skills.proficiency_label')}</label
-					>
+					<label for="proficiency" class="label">
+						{$t('admin.content.skills.proficiency_label')}
+					</label>
 					<select id="proficiency" bind:value={proficiency} class="input">
 						<option value="expert">{$t('admin.content.skills.proficiency_expert')}</option>
 						<option value="proficient">{$t('admin.content.skills.proficiency_proficient')}</option>
@@ -1005,9 +1005,9 @@
 					<VisibilitySelector bind:value={visibility} />
 
 					<div>
-						<label for="sort_order" class="label"
-							>{$t('admin.content.common.sort_order_label')}</label
-						>
+						<label for="sort_order" class="label">
+							{$t('admin.content.common.sort_order_label')}
+						</label>
 						<input type="number" id="sort_order" bind:value={sortOrder} class="input" min="0" />
 						<p class="text-xs text-gray-500 mt-1">{$t('admin.content.common.sort_order_help')}</p>
 					</div>
@@ -1015,9 +1015,9 @@
 			</div>
 
 			<div class="flex justify-end gap-3">
-				<button type="button" class="btn btn-secondary" onclick={closeForm}
-					>{$t('admin.content.common.cancel')}</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={closeForm}>
+					{$t('admin.content.common.cancel')}
+				</button>
 				<button type="submit" class="btn btn-primary" disabled={saving || $listLoad.failed}>
 					{#if saving}
 						<svg class="animate-spin -ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -1153,8 +1153,9 @@
 										<span
 											class="px-1.5 py-0.5 text-xs rounded bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 ml-1 cursor-help"
 											title="Used in: {memberships[skill.id].map((v) => v.name).join(', ')}"
-											>👁 {memberships[skill.id].length}</span
 										>
+											👁 {memberships[skill.id].length}
+										</span>
 									{/if}
 
 									<!-- Reserve action space so pointer entry never moves the selection control. -->

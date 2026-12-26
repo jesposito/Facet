@@ -144,17 +144,17 @@
 													d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 												/>
 											</svg>
-											<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-												>{$t('public.commerce.course.not_for_sale')}</span
-											>
+											<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+												{$t('public.commerce.course.not_for_sale')}
+											</span>
 										</div>
 									{:else if featuredCourse.access_tier === 'free'}
 										<div
 											class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 										>
-											<span class="text-xs font-semibold text-white"
-												>{$t('public.courses.free')}</span
-											>
+											<span class="text-xs font-semibold text-white">
+												{$t('public.courses.free')}
+											</span>
 										</div>
 									{/if}
 
@@ -217,17 +217,17 @@
 													d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 												/>
 											</svg>
-											<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-												>{$t('public.commerce.course.not_for_sale')}</span
-											>
+											<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+												{$t('public.commerce.course.not_for_sale')}
+											</span>
 										</div>
 									{:else if featuredCourse.access_tier === 'free'}
 										<div
 											class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 										>
-											<span class="text-xs font-semibold text-white"
-												>{$t('public.courses.free')}</span
-											>
+											<span class="text-xs font-semibold text-white">
+												{$t('public.courses.free')}
+											</span>
 										</div>
 									{/if}
 								</div>
@@ -385,17 +385,17 @@
 														d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 													/>
 												</svg>
-												<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-													>{$t('public.commerce.course.not_for_sale')}</span
-												>
+												<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+													{$t('public.commerce.course.not_for_sale')}
+												</span>
 											</div>
 										{:else if course.access_tier === 'free'}
 											<div
 												class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 											>
-												<span class="text-xs font-semibold text-white"
-													>{$t('public.courses.free')}</span
-												>
+												<span class="text-xs font-semibold text-white">
+													{$t('public.courses.free')}
+												</span>
 											</div>
 										{/if}
 
@@ -456,17 +456,17 @@
 														d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 													/>
 												</svg>
-												<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-													>{$t('public.commerce.course.not_for_sale')}</span
-												>
+												<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+													{$t('public.commerce.course.not_for_sale')}
+												</span>
 											</div>
 										{:else if course.access_tier === 'free'}
 											<div
 												class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 											>
-												<span class="text-xs font-semibold text-white"
-													>{$t('public.courses.free')}</span
-												>
+												<span class="text-xs font-semibold text-white">
+													{$t('public.courses.free')}
+												</span>
 											</div>
 										{/if}
 									</div>
@@ -627,16 +627,17 @@
 												d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 											/>
 										</svg>
-										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-											>{$t('public.commerce.course.not_for_sale')}</span
-										>
+										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+											{$t('public.commerce.course.not_for_sale')}
+										</span>
 									</div>
 								{:else if course.access_tier === 'free'}
 									<div
 										class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 									>
-										<span class="text-xs font-semibold text-white">{$t('public.courses.free')}</span
-										>
+										<span class="text-xs font-semibold text-white">
+											{$t('public.courses.free')}
+										</span>
 									</div>
 								{/if}
 
@@ -694,16 +695,17 @@
 												d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 											/>
 										</svg>
-										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-											>{$t('public.commerce.course.not_for_sale')}</span
-										>
+										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+											{$t('public.commerce.course.not_for_sale')}
+										</span>
 									</div>
 								{:else if course.access_tier === 'free'}
 									<div
 										class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 									>
-										<span class="text-xs font-semibold text-white">{$t('public.courses.free')}</span
-										>
+										<span class="text-xs font-semibold text-white">
+											{$t('public.courses.free')}
+										</span>
 									</div>
 								{/if}
 							</div>
@@ -864,16 +866,17 @@
 												d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 											/>
 										</svg>
-										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-											>{$t('public.commerce.course.not_for_sale')}</span
-										>
+										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+											{$t('public.commerce.course.not_for_sale')}
+										</span>
 									</div>
 								{:else if course.access_tier === 'free'}
 									<div
 										class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 									>
-										<span class="text-xs font-semibold text-white">{$t('public.courses.free')}</span
-										>
+										<span class="text-xs font-semibold text-white">
+											{$t('public.courses.free')}
+										</span>
 									</div>
 								{/if}
 
@@ -933,16 +936,17 @@
 												d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
 											/>
 										</svg>
-										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200"
-											>{$t('public.commerce.course.not_for_sale')}</span
-										>
+										<span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
+											{$t('public.commerce.course.not_for_sale')}
+										</span>
 									</div>
 								{:else if course.access_tier === 'free'}
 									<div
 										class="absolute top-3 right-3 backdrop-blur-md bg-emerald-500/80 dark:bg-emerald-600/80 rounded-full px-2.5 py-1 shadow-lg border border-emerald-400/30"
 									>
-										<span class="text-xs font-semibold text-white">{$t('public.courses.free')}</span
-										>
+										<span class="text-xs font-semibold text-white">
+											{$t('public.courses.free')}
+										</span>
 									</div>
 								{/if}
 							</div>
