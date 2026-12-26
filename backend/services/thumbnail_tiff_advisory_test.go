@@ -15,7 +15,7 @@ package services
 // modern x/image already neutralises the malformed palette before imaging ever
 // sees an out-of-range index. golang/image commit 3bbf4a6 (June 2024,
 // "tiff: Validate palette indices when parsing palette-color images") added
-// that guard; x/image v0.47.0 post-dates it.
+// that guard; x/image v0.49.0 post-dates it.
 //
 // The decode+resize happens in a re-exec'd child process with a hard timeout.
 // A panic raised inside imaging's worker goroutines cannot be recovered by the
@@ -205,7 +205,7 @@ func runChild(t *testing.T, mode string) (survived bool, output string) {
 }
 
 // TestMalformedPaletteTIFFDoesNotCrash is the real assertion. With the pinned
-// x/image v0.47.0 the malformed palette must not panic the decode/resize path.
+// x/image v0.49.0 the malformed palette must not panic the decode/resize path.
 // If this ever starts failing (child crashes), the advisory is live against
 // our dependency set and the recommended mitigation in FACET-PATCH territory
 // must change from "documented, already fixed upstream" to an active patch.
