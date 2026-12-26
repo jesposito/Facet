@@ -14,9 +14,9 @@ import (
 	"go.step.sm/crypto/jose"
 )
 
-// Caddy's PKI app reaches go-jose v3 through go.step.sm/crypto/jose. These
-// tests exercise that path so they fail if the GHSA-mgcc-cww5-fp2q backport in
-// third_party/go-jose-v3 stops being used.
+// Caddy's PKI app reaches go-jose through go.step.sm/crypto/jose. These tests
+// exercise that path so they fail if a dependency change brings back a go-jose
+// without the GHSA-mgcc-cww5-fp2q fix.
 
 // oversizedRSAJWK is a private RSA JWK with a 64 Kibit modulus where n = p*q
 // and d < n, so rsa.PrivateKey.Validate cannot reject it cheaply. Without the
@@ -31,16 +31,24 @@ func oversizedRSAJWK() string {
 		enc(n), enc(d), enc(p), enc(p))
 }
 
+// oversizedPublicRSAJWK is the same size key without private members, which
+// go-jose rejects in a protected header before it looks at the size.
+func oversizedPublicRSAJWK() string {
+	n := new(big.Int).Lsh(big.NewInt(1), 65535)
+	n.Or(n, big.NewInt(1))
+	return fmt.Sprintf(`{"kty":"RSA","n":%q,"e":"AQAB"}`, base64.RawURLEncoding.EncodeToString(n.Bytes()))
+}
+
 func wantModulusTooLarge(t *testing.T, err error) {
 	t.Helper()
 	if err == nil {
 		t.Fatal("oversized RSA JWK accepted")
 	}
-	if msg := err.Error(); !strings.Contains(msg, "modulus too large") {
+	if msg := err.Error(); !strings.Contains(msg, "RSA modulus size") {
 		if len(msg) > 200 {
 			msg = msg[:200] + "..."
 		}
-		t.Fatalf("got %q, want modulus too large", msg)
+		t.Fatalf("got %q, want an RSA modulus size error", msg)
 	}
 }
 
@@ -53,7 +61,7 @@ func TestStepJoseRejectsOversizedEmbeddedJWK(t *testing.T) {
 	// ACME clients embed their account key in the JWS protected header, so a
 	// request body is enough to reach JWK parsing.
 	enc := base64.RawURLEncoding.EncodeToString
-	header := fmt.Sprintf(`{"alg":"RS256","jwk":%s}`, oversizedRSAJWK())
+	header := fmt.Sprintf(`{"alg":"RS256","jwk":%s}`, oversizedPublicRSAJWK())
 	token := enc([]byte(header)) + "." + enc([]byte("{}")) + "." + enc([]byte("sig"))
 
 	_, err := jose.ParseJWS(token)
@@ -84,7 +92,7 @@ func TestStepJoseRSAJWTRoundTrip(t *testing.T) {
 		Audience: jose.Audience{"caddy"},
 		IssuedAt: jose.NewNumericDate(now),
 		Expiry:   jose.NewNumericDate(now.Add(time.Minute)),
-	}).CompactSerialize()
+	}).Serialize()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -98,7 +106,7 @@ func TestStepJoseRSAJWTRoundTrip(t *testing.T) {
 	if err := parsed.Claims(&pub, &claims); err != nil {
 		t.Fatalf("verify: %v", err)
 	}
-	if err := claims.Validate(jose.Expected{Subject: "facet", Audience: jose.Audience{"caddy"}, Time: now}); err != nil {
+	if err := claims.Validate(jose.Expected{Subject: "facet", AnyAudience: jose.Audience{"caddy"}, Time: now}); err != nil {
 		t.Fatalf("claims: %v", err)
 	}
 }

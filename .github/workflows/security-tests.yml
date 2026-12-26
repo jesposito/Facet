@@ -34,7 +34,7 @@ jobs:
           cache-dependency-path: backend/go.sum
       - name: Check Go formatting
         run: |
-          git ls-files -z 'backend/*.go' 'docker/caddy/*.go' ':!backend/third_party/**' ':!docker/caddy/third_party/**' | xargs -0 gofmt -l > "$RUNNER_TEMP/gofmt.txt"
+          git ls-files -z 'backend/*.go' 'docker/caddy/*.go' ':!backend/third_party/**' | xargs -0 gofmt -l > "$RUNNER_TEMP/gofmt.txt"
           cat "$RUNNER_TEMP/gofmt.txt"
           test ! -s "$RUNNER_TEMP/gofmt.txt"
       # go-fitz links its bundled MuPDF archive; no distro MuPDF install is needed.
@@ -52,7 +52,7 @@ jobs:
       - name: Proxy tests and reachable vulnerabilities
         working-directory: docker/caddy
         run: |
-          go test ./... github.com/go-jose/go-jose/v3/...
+          go test ./...
           go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
 
   frontend:

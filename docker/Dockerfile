@@ -13,7 +13,7 @@ ARG GIT_COMMIT=unknown
 # ============================================
 # Stage 1: Build Go backend
 # ============================================
-FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS backend-builder
+FROM golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS backend-builder
 
 ARG FACET_VERSION=dev
 ARG BUILD_DATE=unknown
@@ -37,7 +37,7 @@ RUN CGO_ENABLED=1 GOOS=linux go build \
 # ============================================
 # Stage 2: Build SvelteKit frontend
 # ============================================
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS frontend-builder
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS frontend-builder
 
 ARG FACET_VERSION=dev
 
@@ -54,11 +54,9 @@ RUN npm run build
 
 # Build the proxy from pinned modules with the patched Go toolchain. The distro
 # Caddy package otherwise retains the old Go runtime embedded in its binary.
-FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS caddy-builder
+FROM golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS caddy-builder
 WORKDIR /caddy-build
 COPY docker/caddy/go.mod docker/caddy/go.sum ./
-# go.mod replaces go-jose v3 with this patched local copy.
-COPY docker/caddy/third_party ./third_party
 RUN go mod download
 COPY docker/caddy/main.go ./
 RUN CGO_ENABLED=0 go build -trimpath -o /caddy .
@@ -66,7 +64,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /caddy .
 # ============================================
 # Stage 3: Final runtime image
 # ============================================
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # Refresh inherited packages with Debian security fixes newer than the base image.
 RUN apt-get update && apt-get install -y --no-install-recommends \

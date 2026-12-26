@@ -1,17 +1,16 @@
 version: 2
 
-# One routine dependency PR across the app, proxy, images, and CI.
-multi-ecosystem-groups:
-  maintenance:
-    schedule:
-      interval: weekly
-
+# One routine PR per ecosystem. The shared multi-ecosystem group has opened no
+# routine PR since October 2026, although its jobs report creating one.
 updates:
   - package-ecosystem: npm
     directory: /frontend
-    patterns: ['*']
-    multi-ecosystem-group: maintenance
+    schedule:
+      interval: weekly
     groups:
+      maintenance:
+        applies-to: version-updates
+        patterns: ['*']
       security:
         applies-to: security-updates
         patterns: ['*']
@@ -27,21 +26,37 @@ updates:
         versions: ['>=7']
   - package-ecosystem: gomod
     directories: [/backend, /docker/caddy]
-    patterns: ['*']
-    multi-ecosystem-group: maintenance
+    schedule:
+      interval: weekly
     groups:
+      maintenance:
+        applies-to: version-updates
+        patterns: ['*']
       security:
         applies-to: security-updates
         patterns: ['*']
+    ignore:
+      # Move the SQLite driver with PocketBase, which tests against one version.
+      - dependency-name: 'modernc.org/*'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
   - package-ecosystem: docker
     directory: /docker
-    patterns: ['*']
-    multi-ecosystem-group: maintenance
+    schedule:
+      interval: weekly
+    groups:
+      maintenance:
+        patterns: ['*']
     ignore:
       # Stay on Node 24 LTS; runtime major upgrades are deliberate.
       - dependency-name: node
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
-    patterns: ['*']
-    multi-ecosystem-group: maintenance
+    schedule:
+      interval: weekly
+    groups:
+      maintenance:
+        patterns: ['*']
