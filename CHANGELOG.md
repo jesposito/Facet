@@ -3,6 +3,22 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.9.2 - December 26, 2026
+
+**Bugs Fixed:**
+- Prevent rejected admin saves from signing the owner out and closing the open editor
+
+**Other Changes:**
+- Update frontend packages, including SvelteKit, Vite, marked, and PocketBase JS
+- Restyle 89 Svelte files for prettier-plugin-svelte 4.2
+- Update cosign-installer from 3.9.1 to 4.1.4
+- Skip signing in pull request checks
+
+**Pull Requests:** [#556](https://github.com/jesposito/Facet/pull/556),
+
+---
+
+
 ## v3.9.1 - December 26, 2026
 
 **Bugs Fixed:**
