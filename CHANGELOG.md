@@ -3,6 +3,22 @@
 All notable changes to Facet will be documented in this file.
 
 
+## v3.9.1 - December 26, 2026
+
+**Bugs Fixed:**
+- Update parse5 to 8.1.1 to prevent nested HTML from overflowing the stack during sanitization
+- Replace the patched go-jose v3 copy with go-jose v4 to address the reported security vulnerability
+- Refresh the base image to install the fixed libexpat1 package
+
+**Other Changes:**
+- Update frontend and backend dependencies to current releases within their existing major versions
+- Split Dependabot into separate weekly groups for each ecosystem
+
+**Pull Requests:** [#553](https://github.com/jesposito/Facet/pull/553),
+
+---
+
+
 ## v3.9.0 - December 18, 2026
 
 **Bugs Fixed:**
